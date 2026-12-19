@@ -108,7 +108,7 @@ registrado — ver
 
 ![A seção do catálogo de skills](docs/screenshots/catalog-1280.png)
 
-São capturas reais do site atual (pacote 0.7.9), renderizadas em Chromium
+São capturas reais do site atual (pacote 0.7.10), renderizadas em Chromium
 headless — não são montagens.
 
 ## Verificando
@@ -149,7 +149,7 @@ continuam sob suas próprias licenças e não são relicenciados aqui — ver
 
 ## Status
 
-Pacote `0.7.9`, snapshot de conhecimento `2026-12-17`. Experimental. Ver
+Pacote `0.7.10`, snapshot de conhecimento `2026-12-17`. Experimental. Ver
 [`CHANGELOG.md`](CHANGELOG.md) e [`COMPATIBILITY.md`](COMPATIBILITY.md)
 (as integrações de host continuam DEMO até um teste reproduzível ser
 registrado lá).

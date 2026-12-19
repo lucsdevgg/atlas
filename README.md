@@ -98,7 +98,7 @@ reproducible test is recorded — see
 
 ![The skill catalog section](docs/screenshots/catalog-1280.png)
 
-These are real captures of the current site (pack 0.7.9), rendered in headless
+These are real captures of the current site (pack 0.7.10), rendered in headless
 Chromium — not mockups.
 
 ## Verifying
@@ -137,6 +137,6 @@ redistribute them.
 
 ## Status
 
-Pack `0.7.9`, knowledge snapshot `2026-12-17`. Experimental. See
+Pack `0.7.10`, knowledge snapshot `2026-12-17`. Experimental. See
 [`CHANGELOG.md`](CHANGELOG.md) and [`COMPATIBILITY.md`](COMPATIBILITY.md)
 (host integrations stay DEMO until a reproducible test is recorded there).
