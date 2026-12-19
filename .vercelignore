@@ -17,6 +17,12 @@ __pycache__/
 *.pyc
 .DS_Store
 
+# Process docs (specs/plans) and npm packaging metadata are not part of the
+# published site. Anchor these patterns so agent-pack/bin/ stays published.
+/docs/superpowers/
+/package.json
+/bin/
+
 # Repository documentation is not part of the published site.
 # Keep DEPLOY.md private: it describes the release procedure, not the product.
 DEPLOY.md

@@ -19,7 +19,7 @@ work. The agent you already use stays in control.
 **See it:** https://atlas-lg.vercel.app (or open `index.html` directly).
 **How it works:** [HOW-IT-WORKS.md](HOW-IT-WORKS.md) — the mechanism, and its weak points.
 **Point an agent here:** copy the phrase in [`BOOTSTRAP.md`](BOOTSTRAP.md) — one entry (`AGENTS.md`) for Claude Code, Codex, Gemini, a custom harness, or a web agent via [`llms.txt`](llms.txt).
-**Get the pack:** download the repository archive from GitHub (Code → Download ZIP) or clone it; the pack is the `agent-pack/` folder. No account, no build.
+**Get the pack:** download the repository archive from GitHub (Code → Download ZIP), clone it (the pack is the `agent-pack/` folder), or use the npm package — `npx -p atlas-agent-pack atlas version` or `npm install -g atlas-agent-pack`. No account, no build.
 
 ## What is in here
 
@@ -32,13 +32,23 @@ work. The agent you already use stays in control.
 | `AGENTS.md` / `BOOTSTRAP.md` / `llms.txt` | The single entry: bootstrap, copy-paste phrase per host, machine index. |
 | `CHANGELOG.md` / `COMPATIBILITY.md` | Version history; dated per-host status (DEMO until a reproducible test is recorded). |
 | `scripts/` | Verification. See [Verifying](#verifying). |
+| `package.json` / `bin/` | npm packaging for `atlas-agent-pack`: the manifest and thin Node wrappers around the Python CLI/MCP. |
 | `docs/archive/` | Historical documents and the earlier PT-BR catalog (`docs/archive/legacy/`). Kept for provenance, not current rules. |
 | `read/` | Generated human-readable pages for the Markdown documents. Do not edit; `scripts/build_site.py` regenerates them. |
 
 ## Using the pack
 
 ```bash
-# Read it with any editor, or query it locally:
+# Via npm (Node 18+ and Python 3.8+ on your PATH):
+npx -p atlas-agent-pack atlas list
+npx -p atlas-agent-pack atlas search "skill discovery"
+npx -p atlas-agent-pack atlas mcp-config
+# or install it globally: npm install -g atlas-agent-pack
+# then use `atlas` and `atlas-mcp` directly.
+```
+
+```bash
+# Read it with any editor, or query it locally from a clone:
 python3 agent-pack/bin/atlas.py list
 python3 agent-pack/bin/atlas.py search "skill discovery"
 python3 agent-pack/bin/atlas.py read protocols/security-and-consent
@@ -47,6 +57,9 @@ python3 agent-pack/bin/atlas.py verify          # structural self-check
 # Optional local MCP server (stdio, read-only):
 python3 agent-pack/bin/atlas.py mcp-config
 ```
+
+The npm wrappers call the bundled Python scripts; `ATLAS_PYTHON` overrides
+the interpreter if `python3` is not the right name on your machine.
 
 That prints a ready-to-paste config for hosts that read an `mcpServers`
 JSON block (check your host's docs — some use TOML or a settings UI; the
@@ -95,10 +108,12 @@ python3 scripts/build_agent_pack.py   # regenerate index + zip
 bash scripts/check_all.sh             # must end with "All checks passed"
 ```
 
-Nine steps: pack structure, runtime self-check, index freshness, zip fidelity,
-runtime tests, site checks, skill mirror, eval fixture, and — when WebKitGTK
-is available — browser checks in a real layout engine (including the live
-search demo, catalog search and filters, and the no-JavaScript path).
+Ten steps: pack structure, runtime self-check, index freshness, zip fidelity,
+runtime tests, site checks, skill mirror, eval fixture, npm package tarball
+and wrapper smoke tests, and — when WebKitGTK is available — browser checks in
+a real layout engine (including the live search demo, catalog search and
+filters, and the no-JavaScript path). Run `build_agent_pack.py` first after
+editing the pack; the suite only verifies.
 
 `scripts/check_site.py` is static analysis; `scripts/test_browser.py` renders
 in WebKitGTK. Neither is a screen-reader test. Do not read "checks passed" as

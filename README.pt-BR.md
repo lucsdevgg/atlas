@@ -24,8 +24,10 @@ pontos fracos.
 — uma entrada única (`AGENTS.md`) para Claude Code, Codex, Gemini, harness
 próprio ou agente web via [`llms.txt`](llms.txt). A busca entende português:
 `python3 agent-pack/bin/atlas.py search "verificação"`.
-**Baixe o pacote:** archive do repositório no GitHub (Code → Download ZIP)
-ou clone; o pacote é a pasta `agent-pack/`. Sem conta, sem build.
+**Baixe o pacote:** archive do repositório no GitHub (Code → Download ZIP),
+clone (o pacote é a pasta `agent-pack/`) ou use o pacote npm —
+`npx -p atlas-agent-pack atlas version` ou `npm install -g atlas-agent-pack`. Sem
+conta, sem build.
 
 ## O que tem aqui
 
@@ -39,12 +41,22 @@ ou clone; o pacote é a pasta `agent-pack/`. Sem conta, sem build.
 | `AGENTS.md` / `BOOTSTRAP.md` / `llms.txt` | A entrada única: bootstrap, frase pronta por host e índice para máquinas. |
 | `CHANGELOG.md` / `COMPATIBILITY.md` | Histórico de versões; status datado por host (DEMO até existir teste reproduzível registrado). |
 | `scripts/` | Verificação. Ver [Verificando](#verificando). |
+| `package.json` / `bin/` | Empacotamento npm do `atlas-agent-pack`: o manifest e wrappers Node finos em volta da CLI/MCP Python. |
 | `docs/archive/` | Documentos históricos e o catálogo pt-BR anterior (`docs/archive/legacy/`). Guardados por proveniência, não são regras atuais. |
 
 ## Usando o pacote
 
 ```bash
-# Leia com qualquer editor, ou consulte localmente:
+# Via npm (Node 18+ e Python 3.8+ no PATH):
+npx -p atlas-agent-pack atlas list
+npx -p atlas-agent-pack atlas search "skill discovery"
+npx -p atlas-agent-pack atlas mcp-config
+# ou instale globalmente: npm install -g atlas-agent-pack
+# e use `atlas` e `atlas-mcp` diretamente.
+```
+
+```bash
+# Leia com qualquer editor, ou consulte localmente a partir de um clone:
 python3 agent-pack/bin/atlas.py list
 python3 agent-pack/bin/atlas.py search "skill discovery"
 python3 agent-pack/bin/atlas.py read protocols/security-and-consent
@@ -53,6 +65,9 @@ python3 agent-pack/bin/atlas.py verify          # checagem estrutural
 # Servidor MCP local opcional (stdio, somente-leitura):
 python3 agent-pack/bin/atlas.py mcp-config
 ```
+
+Os wrappers npm chamam os scripts Python incluídos no pacote; `ATLAS_PYTHON`
+sobrescreve o interpretador se `python3` não for o nome certo na sua máquina.
 
 Isso imprime uma configuração pronta para colar nos hosts que leem um bloco
 JSON `mcpServers` (confira a documentação do seu host — alguns usam TOML ou
@@ -103,11 +118,13 @@ python3 scripts/build_agent_pack.py   # regenera índice + zip
 bash scripts/check_all.sh             # deve terminar com "All checks passed"
 ```
 
-Nove etapas: estrutura do pacote, autochecagem do runtime, frescor do
+Dez etapas: estrutura do pacote, autochecagem do runtime, frescor do
 índice, fidelidade do zip, testes de runtime, checks do site, espelho de
-skills, fixture de evals e — quando o WebKitGTK está disponível — checks
-de navegador num motor de layout real (incluindo a busca ao vivo, a busca
-e os filtros do catálogo e o caminho sem JavaScript).
+skills, fixture de evals, tarball npm e smoke tests dos wrappers e — quando o
+WebKitGTK está disponível — checks de navegador num motor de layout real
+(incluindo a busca ao vivo, a busca e os filtros do catálogo e o caminho sem
+JavaScript). Rode `build_agent_pack.py` primeiro depois de editar o pacote; a
+suíte só verifica.
 
 `scripts/check_site.py` é análise estática; `scripts/test_browser.py`
 renderiza no WebKitGTK. Nenhum dos dois é teste com leitor de tela. Não
