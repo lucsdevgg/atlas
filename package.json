@@ -1,6 +1,6 @@
 {
   "name": "atlas-agent-pack",
-  "version": "0.7.9",
+  "version": "0.7.10",
   "description": "A local-first orientation layer for AI agents: a portable knowledge pack, a read-only Python CLI, and an optional stdio MCP server.",
   "license": "CC-BY-4.0",
   "author": "Lucas Gabriel (lucsdevgg)",
