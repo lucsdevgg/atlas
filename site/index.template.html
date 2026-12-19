@@ -627,6 +627,22 @@ p code, li code, td code {
 pre .c { color: var(--text-muted); }
 pre .k { color: var(--accent-primary); }
 pre .s { color: var(--accent-secondary); }
+/* --- copyable command (npm entry in #start) ------------------------------ */
+.cmd-copy { margin-block-start: 2rem; max-inline-size: var(--measure); }
+.cmd-copy h3 { font-size: 1.0625rem; font-weight: 600; margin-block-end: .375rem; }
+.cmd-copy p { font-size: .875rem; color: var(--text-secondary); line-height: 1.6; }
+.cmd-row { display: flex; flex-wrap: wrap; gap: .625rem; align-items: stretch; margin-block-start: .875rem; }
+.cmd-row pre { flex: 1 1 20rem; min-inline-size: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cmd-row .btn { flex: 0 0 auto; align-self: center; min-block-size: 2.75rem; }
+.cmd-status { display: block; margin-block-start: .5rem; font-family: var(--font-mono); font-size: .75rem; color: var(--text-muted); min-block-size: 1.125rem; }
+@media (max-width: 40rem) {
+  .cmd-row { flex-direction: column; }
+  .cmd-row .btn { inline-size: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmd-row .btn { transition: none; }
+  .cmd-row .btn:active { transform: none; }
+}
 
 /* --- table ---------------------------------------------------------------- */
 .table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: .625rem; background: var(--bg-surface); }
@@ -1000,6 +1016,23 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
         <button class="btn btn-primary copy-bootstrap" type="button" id="copyBootstrap">Copy pt-BR bootstrap phrase</button>
         <span id="copyStatus" role="status" aria-live="polite"></span>
       </p>
+
+      <div class="cmd-copy">
+        <h3>Or run the pack without cloning</h3>
+        <p>The pack is published on npm as <code>atlas-agent-pack</code>. This
+          command searches the knowledge notes right away — no account, no
+          global install. It needs Node 18+ and Python 3.8+; the first run
+          downloads the package, then the pack itself runs locally and makes
+          no network calls.</p>
+        <div class="cmd-row">
+          <pre id="npmCommand">npx -p atlas-agent-pack atlas search "verification"</pre>
+          <button class="btn btn-ghost" type="button" id="copyNpmCommand"
+                  data-copy-target="npmCommand" data-copy-status="npmCopyStatus"
+                  data-copy-message="Copied — paste it into your terminal."
+                  aria-label="Copy the npx command">Copy</button>
+        </div>
+        <span class="cmd-status" id="npmCopyStatus" role="status" aria-live="polite"></span>
+      </div>
       <p class="hero-note" style="margin-block-start:1rem">
         Machine index for agents: <a href="llms.txt">llms.txt</a> ·
         Per-host snippets and the no-web fallback: <a href="read/root/BOOTSTRAP.html">BOOTSTRAP.md</a> ·
@@ -1679,17 +1712,33 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
     });
   }
 
-  /* ---- bootstrap copy --------------------------------------------------- */
-  document.querySelectorAll('.copy-bootstrap').forEach((copyBtn) => {
+  /* ---- copy buttons (bootstrap phrase, npm command) -------------------- */
+  document.querySelectorAll('.copy-bootstrap, [data-copy-target]').forEach((copyBtn) => {
     copyBtn.addEventListener('click', async () => {
-      const text = ($('#bootstrapText') || {}).textContent || '';
-      const status = $('#copyStatus');
+      const target = document.getElementById(copyBtn.dataset.copyTarget || 'bootstrapText');
+      const status = document.getElementById(copyBtn.dataset.copyStatus || 'copyStatus');
+      const text = target ? target.textContent.trim() : '';
+      const originalLabel = copyBtn.dataset.copyLabel || copyBtn.textContent;
+      copyBtn.dataset.copyLabel = originalLabel;
       try {
-        await navigator.clipboard.writeText(text.trim());
-        if (status) status.textContent = 'Copied — paste it into your agent.';
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          throw new Error('clipboard unavailable');
+        }
+        await navigator.clipboard.writeText(text);
+        if (status) {
+          status.textContent = copyBtn.dataset.copyMessage || 'Copied — paste it into your agent.';
+        }
         copyBtn.textContent = 'Copied ✓';
+        setTimeout(() => { copyBtn.textContent = originalLabel; }, 2500);
       } catch (err) {
-        if (status) status.textContent = 'Copy failed; select the text above manually.';
+        const selection = target ? window.getSelection() : null;
+        if (target && selection) {
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        if (status) status.textContent = 'Copy failed; the text is selected — copy it manually.';
       }
     });
   });
