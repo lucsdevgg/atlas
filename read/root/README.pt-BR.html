@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <p><img src="../../assets/social-preview.png" alt="ATLAS — um guia de conhecimento para agentes de IA"></p>
 <p>Uma camada local de orientação para agentes de IA: um pacote de conhecimento portátil mais um site estático que o explica.</p>
 <p>O ATLAS <strong>não</strong> é um chatbot, não é um modelo e não é um serviço. É um conjunto de arquivos Markdown, uma CLI Python somente-leitura e um servidor MCP local opcional que ajudam um agente a decidir o que consultar, em quem confiar e como verificar o próprio trabalho. O agente que você já usa continua no controle.</p>
-<p><strong>Veja:</strong> https://atlas-lg.vercel.app (ou abra <code>index.html</code> direto). <strong>Como funciona:</strong> <a href="HOW-IT-WORKS.html">HOW-IT-WORKS.md</a> — o mecanismo e seus pontos fracos. <strong>Aponte um agente para cá:</strong> copie a frase de <a href="BOOTSTRAP.html"><code>BOOTSTRAP.md</code></a> — uma entrada única (<code>AGENTS.md</code>) para Claude Code, Codex, Gemini, harness próprio ou agente web via <a href="../../llms.txt"><code>llms.txt</code></a>. A busca entende português: <code>python3 agent-pack/bin/atlas.py search &quot;verificação&quot;</code>. <strong>Baixe o pacote:</strong> archive do repositório no GitHub (Code → Download ZIP) ou clone; o pacote é a pasta <code>agent-pack/</code>. Sem conta, sem build.</p>
+<p><strong>Veja:</strong> https://atlas-lg.vercel.app (ou abra <code>index.html</code> direto). <strong>Como funciona:</strong> <a href="HOW-IT-WORKS.html">HOW-IT-WORKS.md</a> — o mecanismo e seus pontos fracos. <strong>Aponte um agente para cá:</strong> copie a frase de <a href="BOOTSTRAP.html"><code>BOOTSTRAP.md</code></a> — uma entrada única (<code>AGENTS.md</code>) para Claude Code, Codex, Gemini, harness próprio ou agente web via <a href="../../llms.txt"><code>llms.txt</code></a>. A busca entende português: <code>python3 agent-pack/bin/atlas.py search &quot;verificação&quot;</code>. <strong>Baixe o pacote:</strong> archive do repositório no GitHub (Code → Download ZIP), clone (o pacote é a pasta <code>agent-pack/</code>) ou use o pacote npm — <code>npx -p atlas-agent-pack atlas version</code> ou <code>npm install -g atlas-agent-pack</code>. Sem conta, sem build.</p>
 <h2 id="o-que-tem-aqui">O que tem aqui</h2>
 <div class="table-wrap"><table><thead><tr>
 <th scope="col">Caminho</th>
@@ -57,10 +57,17 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <tr><td><code>AGENTS.md</code> / <code>BOOTSTRAP.md</code> / <code>llms.txt</code></td><td>A entrada única: bootstrap, frase pronta por host e índice para máquinas.</td></tr>
 <tr><td><code>CHANGELOG.md</code> / <code>COMPATIBILITY.md</code></td><td>Histórico de versões; status datado por host (DEMO até existir teste reproduzível registrado).</td></tr>
 <tr><td><code>scripts/</code></td><td>Verificação. Ver <a href="#verificando">Verificando</a>.</td></tr>
+<tr><td><code>package.json</code> / <code>bin/</code></td><td>Empacotamento npm do <code>atlas-agent-pack</code>: o manifest e wrappers Node finos em volta da CLI/MCP Python.</td></tr>
 <tr><td><code>docs/archive/</code></td><td>Documentos históricos e o catálogo pt-BR anterior (<code>docs/archive/legacy/</code>). Guardados por proveniência, não são regras atuais.</td></tr>
 </tbody></table></div>
 <h2 id="usando-o-pacote">Usando o pacote</h2>
-<pre><code class="language-bash"># Leia com qualquer editor, ou consulte localmente:
+<pre><code class="language-bash"># Via npm (Node 18+ e Python 3.8+ no PATH):
+npx -p atlas-agent-pack atlas list
+npx -p atlas-agent-pack atlas search &quot;skill discovery&quot;
+npx -p atlas-agent-pack atlas mcp-config
+# ou instale globalmente: npm install -g atlas-agent-pack
+# e use `atlas` e `atlas-mcp` diretamente.</code></pre>
+<pre><code class="language-bash"># Leia com qualquer editor, ou consulte localmente a partir de um clone:
 python3 agent-pack/bin/atlas.py list
 python3 agent-pack/bin/atlas.py search &quot;skill discovery&quot;
 python3 agent-pack/bin/atlas.py read protocols/security-and-consent
@@ -68,6 +75,7 @@ python3 agent-pack/bin/atlas.py verify          # checagem estrutural
 
 # Servidor MCP local opcional (stdio, somente-leitura):
 python3 agent-pack/bin/atlas.py mcp-config</code></pre>
+<p>Os wrappers npm chamam os scripts Python incluídos no pacote; <code>ATLAS_PYTHON</code> sobrescreve o interpretador se <code>python3</code> não for o nome certo na sua máquina.</p>
 <p>Isso imprime uma configuração pronta para colar nos hosts que leem um bloco JSON <code>mcpServers</code> (confira a documentação do seu host — alguns usam TOML ou uma tela de configurações; o comando e os argumentos são os mesmos). O caminho do servidor é absoluto por padrão porque vários hosts ignoram um campo <code>cwd</code>; <code>--relative</code> escolhe a forma portátil:</p>
 <pre><code class="language-json">{
   &quot;mcpServers&quot;: {
@@ -92,7 +100,7 @@ python3 agent-pack/bin/atlas.py mcp-config</code></pre>
 <h2 id="verificando">Verificando</h2>
 <pre><code class="language-bash">python3 scripts/build_agent_pack.py   # regenera índice + zip
 bash scripts/check_all.sh             # deve terminar com &quot;All checks passed&quot;</code></pre>
-<p>Nove etapas: estrutura do pacote, autochecagem do runtime, frescor do índice, fidelidade do zip, testes de runtime, checks do site, espelho de skills, fixture de evals e — quando o WebKitGTK está disponível — checks de navegador num motor de layout real (incluindo a busca ao vivo, a busca e os filtros do catálogo e o caminho sem JavaScript).</p>
+<p>Dez etapas: estrutura do pacote, autochecagem do runtime, frescor do índice, fidelidade do zip, testes de runtime, checks do site, espelho de skills, fixture de evals, tarball npm e smoke tests dos wrappers e — quando o WebKitGTK está disponível — checks de navegador num motor de layout real (incluindo a busca ao vivo, a busca e os filtros do catálogo e o caminho sem JavaScript). Rode <code>build_agent_pack.py</code> primeiro depois de editar o pacote; a suíte só verifica.</p>
 <p><code>scripts/check_site.py</code> é análise estática; <code>scripts/test_browser.py</code> renderiza no WebKitGTK. Nenhum dos dois é teste com leitor de tela. Não leia &quot;checks passed&quot; como &quot;acessível e verificado em todo lugar&quot;.</p>
 <h2 id="pol-tica-de-afirma-es">Política de afirmações</h2>
 <p>Este repositório não afirma que o ATLAS elimina alucinações, garante segurança ou melhora a precisão em qualquer porcentagem. Nenhuma avaliação que sustente isso existe aqui. <code>agent-pack/evals/manager-cases.json</code> especifica testes de comportamento; <code>scripts/run_evals.py</code> valida uma gravação deles. Ele não chama nenhum modelo.</p>
