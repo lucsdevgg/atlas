@@ -41,9 +41,16 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <p>Pack contract versions. Version source of truth: <code>agent-pack/version.json</code>. Each entry says what changed and what an agent/human should do differently. Deprecated rules are announced here one version before removal.</p>
 <h2 id="unreleased">Unreleased</h2>
 <h3 id="added">Added</h3>
-<ul><li>Professional Standard protocol (<code>agent-pack/protocols/professional-standard.md</code>): owner&#x27;s shipping standard distilled from https://github.com/lucsdevgg/professional-standard (S77, CC-BY-4.0; anti-algorithm method mankidev MIT). Catalog 50 -&gt; 51 entries, sources 76 -&gt; 77. Pack version 0.7.10.
+<ul><li><strong>npm distribution</strong>: the pack is published as <code>atlas-agent-pack</code> (version
+ matches <code>agent-pack/version.json</code>). The tarball ships <code>agent-pack/</code> plus thin
+ Node wrappers (<code>atlas</code>, <code>atlas-mcp</code>) that run the existing Python CLI/MCP, so
+ <code>npx -p atlas-agent-pack atlas …</code> or a global install works without cloning the repo.
+ <code>scripts/check_npm_package.py</code> validates the manifest, builds the real
+ tarball and smoke-tests CLI/MCP from it (wired as step 9/10 of
+ <code>scripts/check_all.sh</code>). Process docs under <code>docs/superpowers/</code> stay out of
+ the published site.
+</li><li>Professional Standard protocol (<code>agent-pack/protocols/professional-standard.md</code>): owner&#x27;s shipping standard distilled from https://github.com/lucsdevgg/professional-standard (S77, CC-BY-4.0; anti-algorithm method mankidev MIT). Catalog 50 -&gt; 51 entries, sources 76 -&gt; 77. Pack version 0.7.10.
 </li></ul>
-<h2 id="unreleased">Unreleased</h2>
 <ul><li>Anti-Algorithm skill adapted into the pack (MIT, credit mankidev):
  name the obvious default, escape through the specific.
 </li><li>Site-launch protocol: technical checklist, proportional legal
@@ -53,7 +60,6 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
  no telemetry, no analytics.
 </li><li>Catalog 48 -&gt; 50 entries. Pack version 0.7.9.
 </li></ul>
-<h2 id="unreleased">Unreleased</h2>
 <h3 id="fixed">Fixed</h3>
 <ul><li><strong>Reader-page review fixes</strong>: the README screenshots embedded by the
  <code>read/</code> pages are published again (<code>.vercelignore</code> re-includes only
