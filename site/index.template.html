@@ -631,17 +631,47 @@ pre .s { color: var(--accent-secondary); }
 .cmd-copy { margin-block-start: 2rem; max-inline-size: var(--measure); }
 .cmd-copy h3 { font-size: 1.0625rem; font-weight: 600; margin-block-end: .375rem; }
 .cmd-copy p { font-size: .875rem; color: var(--text-secondary); line-height: 1.6; }
-.cmd-row { display: flex; flex-wrap: wrap; gap: .625rem; align-items: stretch; margin-block-start: .875rem; }
-.cmd-row pre { flex: 1 1 20rem; min-inline-size: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.cmd-row .btn { flex: 0 0 auto; align-self: center; min-block-size: 2.75rem; }
-.cmd-status { display: block; margin-block-start: .5rem; font-family: var(--font-mono); font-size: .75rem; color: var(--text-muted); min-block-size: 1.125rem; }
-@media (max-width: 40rem) {
-  .cmd-row { flex-direction: column; }
-  .cmd-row .btn { inline-size: 100%; justify-content: center; }
+.cmd-bar {
+  display: flex; align-items: center; gap: .75rem;
+  block-size: 3rem; margin-block-start: .875rem;
+  padding-inline: 1rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: .5rem;
 }
+.cmd-prompt {
+  flex: 0 0 auto;
+  font-family: var(--font-mono); font-size: .875rem; color: var(--text-muted);
+  user-select: none;
+}
+.cmd-text {
+  flex: 1 1 auto; min-inline-size: 0;
+  font-family: var(--font-mono); font-size: .875rem; line-height: 1.4;
+  color: var(--text-primary);
+  white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+}
+.cmd-text::-webkit-scrollbar { display: none; }
+.cmd-copy-btn {
+  flex: 0 0 auto;
+  inline-size: 2.75rem; block-size: 2.75rem;
+  display: grid; place-items: center;
+  margin-inline-end: -.625rem;
+  background: transparent; color: var(--text-secondary);
+  border: 0; border-radius: .5rem; cursor: pointer;
+}
+.cmd-copy-btn:hover { background: var(--bg-elevated); color: var(--text-primary); }
+.cmd-copy-btn svg { inline-size: 1.125rem; block-size: 1.125rem; }
+.cmd-copy-btn .cmd-icon-check { display: none; }
+.cmd-copy-btn.is-copied { color: var(--accent-secondary); }
+.cmd-copy-btn.is-copied .cmd-icon-copy { display: none; }
+.cmd-copy-btn.is-copied .cmd-icon-check { display: block; }
+.cmd-status { display: block; margin-block-start: .5rem; font-family: var(--font-mono); font-size: .75rem; color: var(--text-muted); min-block-size: 1.125rem; }
 @media (prefers-reduced-motion: reduce) {
-  .cmd-row .btn { transition: none; }
-  .cmd-row .btn:active { transform: none; }
+  .cmd-copy-btn { transition: none; }
+}
+@media (forced-colors: active) {
+  .cmd-bar { border-color: ButtonText; }
+  .cmd-copy-btn { color: ButtonText; }
 }
 
 /* --- bootstrap phrase submenu (English / Portuguese) -------------------- */
@@ -1134,15 +1164,19 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
           global install. It needs Node 18+ and Python 3.8+; the first run
           downloads the package, then the pack itself runs locally and makes
           no network calls.</p>
-        <div class="cmd-row">
-          <pre id="npmCommand">npx -p atlas-agent-pack atlas search "verification"</pre>
-          <button class="btn btn-ghost" type="button" id="copyNpmCommand"
+        <div class="cmd-bar">
+          <span class="cmd-prompt" aria-hidden="true">$</span>
+          <code class="cmd-text" id="npmCommand">npx -p atlas-agent-pack atlas search "verification"</code>
+          <button class="cmd-copy-btn" type="button" id="copyNpmCommand"
                   data-copy-target="npmCommand" data-copy-status="npmCopyStatus"
                   data-copy-message="Copied — paste it into your terminal."
                   data-copy-fail-message="Copy failed; the command is shown and selected — copy it manually."
-                  aria-label="Copy the npx command">Copy</button>
+                  aria-label="Copy the npx command">
+            <svg class="cmd-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg class="cmd-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
         </div>
-        <span class="cmd-status" id="npmCopyStatus" role="status" aria-live="polite"></span>
+        <span class="visually-hidden" id="npmCopyStatus" role="status" aria-live="polite"></span>
       </div>
       <p class="hero-note" style="margin-block-start:1rem">
         Machine index for agents: <a href="llms.txt">llms.txt</a> ·
@@ -1916,9 +1950,20 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
         }
         await navigator.clipboard.writeText(text);
         announce(copyBtn.dataset.copyMessage || 'Copied — paste it into your agent.');
-        copyBtn.textContent = 'Copied \u2713';
         clearTimeout(labelTimer);
-        labelTimer = setTimeout(() => { copyBtn.textContent = originalLabel; }, 2500);
+        if (copyBtn.classList.contains('cmd-copy-btn')) {
+          const originalAria = copyBtn.dataset.copyAriaLabel || copyBtn.getAttribute('aria-label') || '';
+          copyBtn.dataset.copyAriaLabel = originalAria;
+          copyBtn.classList.add('is-copied');
+          copyBtn.setAttribute('aria-label', 'Copied');
+          labelTimer = setTimeout(() => {
+            copyBtn.classList.remove('is-copied');
+            copyBtn.setAttribute('aria-label', originalAria);
+          }, 2500);
+        } else {
+          copyBtn.textContent = 'Copied \u2713';
+          labelTimer = setTimeout(() => { copyBtn.textContent = originalLabel; }, 2500);
+        }
       } catch (err) {
         /* Show and select the local preview so manual copy works in place. */
         const preview = document.getElementById(copyBtn.dataset.copySelect || '') || target;
