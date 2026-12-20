@@ -644,6 +644,17 @@ pre .s { color: var(--accent-secondary); }
   .cmd-row .btn:active { transform: none; }
 }
 
+/* --- bootstrap phrases (EN + pt-BR, side by side) ----------------------- */
+.bootstrap-grid { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 60rem) {
+  .bootstrap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.bootstrap-card { display: flex; flex-direction: column; gap: .875rem; min-inline-size: 0; }
+.bootstrap-card h3 { font-size: 1.0625rem; font-weight: 600; }
+.bootstrap-card pre { flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bootstrap-card .btn { justify-content: center; }
+.bootstrap-card .cmd-status { margin-block-start: 0; }
+
 /* --- table ---------------------------------------------------------------- */
 .table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: .625rem; background: var(--bg-surface); }
 table { inline-size: 100%; border-collapse: collapse; font-size: .8125rem; }
@@ -991,18 +1002,38 @@ td strong { color: var(--text-primary); font-weight: 600; }
         </div>
         <div>
           <p class="section-lede">
-            Paste this phrase into any agent — Claude Code, Codex, Gemini, a custom
+            Paste one of these phrases into any agent — Claude Code, Codex, Gemini, a custom
             harness, or a web chat. It reads the bootstrap, confirms the pack
             version, inventories its own capabilities, checks the catalog first,
             and summarizes in at most 5 lines before acting. If it cannot access
             the link, it must stop and say so — never invent the protocol.
-            The phrase below is in pt-BR, the owners working language; the site
-            itself is in English.
+            The bootstrap phrase is available in English and pt-BR; choose the
+            language you work in. The site itself is in English.
           </p>
         </div>
       </div>
 
-      <pre id="bootstrapText" lang="pt-BR">Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack {{PACK_VERSION}}).
+      <div class="bootstrap-grid">
+        <div class="bootstrap-card">
+          <h3>Bootstrap phrase — English</h3>
+          <pre id="bootstrapTextEn" lang="en">You will work following Atlas, my reference protocol (pack {{PACK_VERSION}}).
+1. Read the bootstrap at https://raw.githubusercontent.com/lucsdevgg/atlas/main/AGENTS.md
+   If you cannot access it, say so and stop — do not invent its contents.
+2. Check the version in agent-pack/version.json; if it is not {{PACK_VERSION}}, let me know before acting.
+3. Follow its laws and index: inventory your capabilities
+   (agent-pack/protocols/agent-awareness.md), check the catalog before acting
+   and load only the skill/protocol and the category formation (agent-pack/professions/) that the task requires.
+4. Before acting, summarize in at most 5 lines: what you understood, which skill/protocol
+   you will use, and how you will verify it. Wait for my OK if anything is irreversible.
+Task: &lt;describe the task&gt;</pre>
+          <button class="btn btn-primary" type="button" id="copyBootstrapEn"
+                  data-copy-target="bootstrapTextEn" data-copy-status="copyStatusEn"
+                  data-copy-message="Copied the English bootstrap phrase — paste it into your agent.">Copy English bootstrap phrase</button>
+          <span class="cmd-status" id="copyStatusEn" role="status" aria-live="polite"></span>
+        </div>
+        <div class="bootstrap-card">
+          <h3>Bootstrap phrase — <span lang="pt-BR">português brasileiro</span> (pt-BR)</h3>
+          <pre id="bootstrapText" lang="pt-BR">Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack {{PACK_VERSION}}).
 1. Leia o bootstrap em https://raw.githubusercontent.com/lucsdevgg/atlas/main/AGENTS.md
    Se não conseguir acessar, diga isso e pare — não invente o conteúdo.
 2. Confira a versão em agent-pack/version.json; se não for {{PACK_VERSION}}, avise antes de agir.
@@ -1012,10 +1043,12 @@ td strong { color: var(--text-primary); font-weight: 600; }
 4. Antes de agir, resuma em até 5 linhas: o que entendeu, qual skill/protocolo
    vai usar e como vai verificar. Espere meu ok se algo for irreversível.
 Tarefa: &lt;descreva a tarefa&gt;</pre>
-      <p style="margin-block-start:1rem">
-        <button class="btn btn-primary copy-bootstrap" type="button" id="copyBootstrap">Copy pt-BR bootstrap phrase</button>
-        <span id="copyStatus" role="status" aria-live="polite"></span>
-      </p>
+          <button class="btn btn-primary copy-bootstrap" type="button" id="copyBootstrap"
+                  data-copy-target="bootstrapText" data-copy-status="copyStatus"
+                  data-copy-message="Copied the pt-BR bootstrap phrase — paste it into your agent.">Copy pt-BR bootstrap phrase</button>
+          <span class="cmd-status" id="copyStatus" role="status" aria-live="polite"></span>
+        </div>
+      </div>
 
       <div class="cmd-copy">
         <h3>Or run the pack without cloning</h3>
