@@ -149,7 +149,7 @@ continuam sob suas próprias licenças e não são relicenciados aqui — ver
 
 ## Status
 
-Pacote `0.7.10`, snapshot de conhecimento `2026-12-17`. Experimental. Ver
+Pacote `0.8.0`, snapshot de conhecimento `2026-12-20`. Experimental. Ver
 [`CHANGELOG.md`](CHANGELOG.md) e [`COMPATIBILITY.md`](COMPATIBILITY.md)
 (as integrações de host continuam DEMO até um teste reproduzível ser
 registrado lá).

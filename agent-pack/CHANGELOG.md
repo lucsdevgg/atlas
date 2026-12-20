@@ -7,6 +7,7 @@ Deprecated rules are announced here one version before removal.
 ## Unreleased
 
 ### Added
+- **Skills over MCP** (`io.modelcontextprotocol/skills`, SEP-2640): skill-discovery protocol + ai-agents note on server-served skills and their security law (unsigned digest is not a safety boundary, manifest change voids approval, origin stays marked). Sources 77 -> 79 (S78 ext-skills Apache-2.0, S79 Postman/Claude Code GA). Pack version 0.8.0 (minor: new capability area), snapshot 2026-12-20.
 - **npm distribution**: the pack is published as `atlas-agent-pack` (version
   matches `agent-pack/version.json`). The tarball ships `agent-pack/` plus thin
   Node wrappers (`atlas`, `atlas-mcp`) that run the existing Python CLI/MCP, so

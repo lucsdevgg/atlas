@@ -37,6 +37,32 @@ read `plugin.json`, each `SKILL.md`, every bundled script, and `mcp.json`
 entry is executable capability with the client's permissions — approve it
 explicitly, never as a side effect of installing the skills beside it.
 
+## Skills served by an MCP server (Skills over MCP)
+
+An MCP server can now serve Agent Skills beside its tools through the
+official `io.modelcontextprotocol/skills` extension (SEP-2640 Final;
+extension specification still Beta over MCP 2026-07-28; registry S78).
+The server declares the extension plus `resources`; `skills/list` and
+`skills/get` return metadata only (skill:// URI, frontmatter, and a file
+manifest with SHA-256 digest and size per file), and the body is read on
+demand via `resources/read`. Real clients shipped it in Dec 2026
+(Postman support 2026-12-11; Claude Code generally available in
+v2.1.353, 2026-12-18; S79).
+
+Security law — a served skill is remote instructions, not local config:
+
+- The manifest digest comes from the same server, unsigned: a matching
+  digest proves consistency with what the server declared, never that
+  the skill is safe or authentic.
+- Approval is per manifest/version: if the manifest changes, prior
+  approval is void — re-audit and re-approve before loading.
+- A served skill must stay visibly marked with its origin server, never
+  indistinguishable from a local, owner-reviewed skill.
+- The server can change the skill at any time, and a skill can direct
+  the agent to run code: connect only to trusted servers, audit
+  `SKILL.md` and bundled files before approving, and apply the same
+  rubric below as for any third-party skill.
+
 ## Assessment rubric (qualitative, evidence-backed)
 
 Assess each item; do not manufacture a numeric “trust score”:

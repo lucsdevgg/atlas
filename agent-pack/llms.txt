@@ -1,6 +1,6 @@
 # ATLAS
 
-> Reference home for AI agents (pack 0.7.10, knowledge snapshot 2026-12-17,
+> Reference home for AI agents (pack 0.8.0, knowledge snapshot 2026-12-20,
 > experimental). Guidance, protocols, skills catalog and verification rules
 > for any agent Lucas Gabriel points here. Start with AGENTS.md; load only
 > what the task needs. Host integrations are DEMO until tested and recorded.
