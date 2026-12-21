@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>ATLAS Changelog — ATLAS reader</title>
-<meta name="description" content="Human-readable rendering of agent-pack/CHANGELOG.md from the ATLAS pack v0.8.0. The raw Markdown stays the normative source for agents.">
+<meta name="description" content="Human-readable rendering of agent-pack/CHANGELOG.md from the ATLAS pack v0.8.1. The raw Markdown stays the normative source for agents.">
 <link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/CHANGELOG.html">
 <style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
 --muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
@@ -34,15 +34,22 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <div class="wrap">
 <nav class="reader-nav" aria-label="Reader">
   <a href="../../index.html">&larr; Back to ATLAS</a>
-  <span>pack v0.8.0 · <a href="../../agent-pack/CHANGELOG.md">raw Markdown</a></span>
+  <span>pack v0.8.1 · <a href="../../agent-pack/CHANGELOG.md">raw Markdown</a></span>
 </nav>
 <main>
 <h1 id="atlas-changelog">ATLAS Changelog</h1>
 <p>Pack contract versions. Version source of truth: <code>agent-pack/version.json</code>. Each entry says what changed and what an agent/human should do differently. Deprecated rules are announced here one version before removal.</p>
 <h2 id="unreleased">Unreleased</h2>
+<h2 id="0-8-1-2026-12-21">0.8.1 — 2026-12-21</h2>
+<h3 id="fixed">Fixed</h3>
+<ul><li><strong>CLI blind-test fixes</strong> (fresh agent via <code>npx -p atlas-agent-pack atlas</code>, 2026-12-20): command hints now match how the copy was reached (npx form under npm/npx, real script path otherwise) instead of hardcoding <code>python3 bin/atlas.py</code>; <code>list</code>/<code>search</code> summaries no longer leak raw frontmatter (<code>description: &quot;...&quot;</code>, <code>title: &quot;...&quot;</code>) and truncate at word boundaries; unknown <code>--area</code> errors with the valid areas and exit 2 instead of silent &quot;0 pack entries&quot;; <code>--help</code> is a scannable command list and running with no arguments shows a first-step example; <code>mcp-config</code> under the npx cache resolves through <code>npx</code> with a warning instead of pointing into <code>~/.npm/_npx</code>; <code>skills find</code> ranks name matches first, shows match reasons, and cuts tangential description-only hits; Portuguese search gained <code>acessivel</code>/<code>accessible</code> synonyms so &quot;landing page acessível&quot; finds the accessibility content.
+</li></ul>
 <h3 id="added">Added</h3>
-<ul><li>n8n agent skills catalog entry (<code>n8n-agent-skills</code>, tmolavi/n8n-agent-skills, MIT read at pinned ref b95b940 on 2026-12-19; source S81): 16-skill router pack for designing, building, linting, debugging and operating n8n workflows. Catalog 52 -&gt; 53 entries, sources 80 -&gt; 81. No pack version bump; entry only.
-</li><li><strong>Skills over MCP</strong> (<code>io.modelcontextprotocol/skills</code>, SEP-2640): skill-discovery protocol + ai-agents note on server-served skills and their security law (unsigned digest is not a safety boundary, manifest change voids approval, origin stays marked). Sources 77 -&gt; 79 (S78 ext-skills Apache-2.0, S79 Postman/Claude Code GA). Pack version 0.8.0 (minor: new capability area), snapshot 2026-12-20.
+<ul><li>n8n agent skills catalog entry (<code>n8n-agent-skills</code>, tmolavi/n8n-agent-skills, MIT read at pinned ref b95b940 on 2026-12-19; source S81): 16-skill router pack for designing, building, linting, debugging and operating n8n workflows. Catalog 52 -&gt; 53 entries, sources 80 -&gt; 81.
+</li><li>Ponytail catalog entry (<code>ponytail</code>, DietrichGebert/ponytail, MIT read at pinned ref c018488 on 2026-12-20; source S80): 7-skill lazy-senior-dev pack (YAGNI, stdlib before custom code, native features before dependencies) with review/audit/debt companions. Catalog 51 -&gt; 52 entries, sources 79 -&gt; 80.
+</li></ul>
+<h3 id="added">Added</h3>
+<ul><li><strong>Skills over MCP</strong> (<code>io.modelcontextprotocol/skills</code>, SEP-2640): skill-discovery protocol + ai-agents note on server-served skills and their security law (unsigned digest is not a safety boundary, manifest change voids approval, origin stays marked). Sources 77 -&gt; 79 (S78 ext-skills Apache-2.0, S79 Postman/Claude Code GA). Pack version 0.8.0 (minor: new capability area), snapshot 2026-12-20.
 </li><li><strong>npm distribution</strong>: the pack is published as <code>atlas-agent-pack</code> (version
  matches <code>agent-pack/version.json</code>). The tarball ships <code>agent-pack/</code> plus thin
  Node wrappers (<code>atlas</code>, <code>atlas-mcp</code>) that run the existing Python CLI/MCP, so

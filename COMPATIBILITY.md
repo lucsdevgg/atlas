@@ -4,7 +4,7 @@ Dated claims only. A host leaves `DEMO` when a reproducible test is recorded
 here: host version, OS, date, entry surface used, and what was observed.
 Until then, "should work" is a hypothesis, not support.
 
-Last updated: **2026-12-18** · Pack: **0.8.0**
+Last updated: **2026-12-21** · Pack: **0.8.1**
 
 | Host | Entry surface | Skills | Local MCP (stdio) | Status |
 |---|---|---|---|---|
