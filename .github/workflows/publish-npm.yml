@@ -1,0 +1,88 @@
+name: publish-npm
+
+# Manual publish of atlas-agent-pack to npm via trusted publishing (OIDC).
+# No npm token anywhere: npm verifies this workflow's identity directly.
+# Configure once on npmjs.com (package settings -> Trusted Publisher):
+#   GitHub Actions, organization lucsdevgg, repository atlas,
+#   workflow filename publish-npm.yml, allowed action: npm publish
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # RELEASE.md: publish only from merged main.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+
+      - name: Update npm (trusted publishing needs >= 11.5.1)
+        run: |
+          npm install -g npm@latest
+          npm --version
+
+      - name: Fail early if this version is already on npm
+        run: |
+          version="$(python3 -c "import json; print(json.load(open('agent-pack/version.json'))['version'])")"
+          echo "pack version: $version"
+          if npm view "atlas-agent-pack@$version" version >/dev/null 2>&1; then
+            echo "::error::atlas-agent-pack@$version is already published; npm versions are immutable. Bump the patch version first."
+            exit 1
+          fi
+
+      - name: Build the distributable pack
+        run: python scripts/build_agent_pack.py
+
+      - name: Fail if generated artifacts are not committed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Generated files changed. Commit the result of scripts/build_agent_pack.py."
+            git --no-pager status --short
+            exit 1
+          fi
+
+      - name: Install WebKit render engine
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1 \
+            libwebkit2gtk-4.1-0 xvfb
+          # Ubuntu's system python matches the gi bindings; the setup-python
+          # interpreter would not see them, so checks run via /usr/bin/python3.
+
+      - name: Run every check
+        run: bash scripts/check_all.sh
+        env:
+          PYTHON: /usr/bin/python3
+
+      - name: Show exactly what would ship
+        run: npm pack --dry-run
+
+      - name: Publish to npm (OIDC trusted publishing, no token)
+        run: npm publish --access public
+
+      - name: Verify the registry and smoke-test the published artifact
+        run: |
+          npm view atlas-agent-pack version dist-tags
+          cd "$(mktemp -d)"
+          npx -y -p atlas-agent-pack atlas version --json
