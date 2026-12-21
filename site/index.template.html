@@ -627,6 +627,87 @@ p code, li code, td code {
 pre .c { color: var(--text-muted); }
 pre .k { color: var(--accent-primary); }
 pre .s { color: var(--accent-secondary); }
+/* --- copyable command (npm entry in #start) ------------------------------ */
+.cmd-copy { margin-block-start: 2rem; max-inline-size: var(--measure); }
+.cmd-copy h3 { font-size: 1.0625rem; font-weight: 600; margin-block-end: .375rem; }
+.cmd-copy p { font-size: .875rem; color: var(--text-secondary); line-height: 1.6; }
+.cmd-bar {
+  display: flex; align-items: center; gap: .75rem;
+  block-size: 3rem; margin-block-start: .875rem;
+  padding-inline: 1rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: .5rem;
+}
+.cmd-prompt {
+  flex: 0 0 auto;
+  font-family: var(--font-mono); font-size: .875rem; color: var(--text-muted);
+  user-select: none;
+}
+.cmd-text {
+  flex: 1 1 auto; min-inline-size: 0;
+  font-family: var(--font-mono); font-size: .875rem; line-height: 1.4;
+  color: var(--text-primary);
+  white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+}
+.cmd-text::-webkit-scrollbar { display: none; }
+.cmd-copy-btn {
+  flex: 0 0 auto;
+  inline-size: 2.75rem; block-size: 2.75rem;
+  display: grid; place-items: center;
+  margin-inline-end: -.625rem;
+  background: transparent; color: var(--text-secondary);
+  border: 0; border-radius: .5rem; cursor: pointer;
+}
+.cmd-copy-btn:hover { background: var(--bg-elevated); color: var(--text-primary); }
+.cmd-copy-btn svg { inline-size: 1.125rem; block-size: 1.125rem; }
+.cmd-copy-btn .cmd-icon-check { display: none; }
+.cmd-copy-btn.is-copied { color: var(--accent-secondary); }
+.cmd-copy-btn.is-copied .cmd-icon-copy { display: none; }
+.cmd-copy-btn.is-copied .cmd-icon-check { display: block; }
+.cmd-status { display: block; margin-block-start: .5rem; font-family: var(--font-mono); font-size: .75rem; color: var(--text-muted); min-block-size: 1.125rem; }
+@media (prefers-reduced-motion: reduce) {
+  .cmd-copy-btn { transition: none; }
+}
+@media (forced-colors: active) {
+  .cmd-bar { border-color: ButtonText; }
+  .cmd-copy-btn { color: ButtonText; }
+}
+
+/* --- bootstrap phrase submenu (English / Portuguese) -------------------- */
+.bootstrap-menu { display: flex; flex-direction: column; align-items: flex-start; gap: .625rem; min-inline-size: 0; }
+.bootstrap-menu [hidden] { display: none !important; }
+.bootstrap-trigger { white-space: normal; text-align: start; }
+.bootstrap-trigger svg, .bootstrap-chevron svg { inline-size: .75rem; block-size: .75rem; flex: 0 0 auto; transition: transform 160ms var(--ease); }
+.bootstrap-trigger[aria-expanded="true"] svg, .bootstrap-chevron[aria-expanded="true"] svg { transform: rotate(180deg); }
+.bootstrap-panel {
+  inline-size: min(34rem, calc(100vw - 2rem)); max-inline-size: 100%;
+  background: var(--bg-surface); border: 1px solid var(--border-default);
+  border-radius: .75rem; box-shadow: var(--shadow);
+  padding: .75rem; display: flex; flex-direction: column; gap: .5rem;
+}
+.bootstrap-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .5rem; }
+.bootstrap-lang { font-weight: 600; font-size: 1rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.bootstrap-lang small { font-family: var(--font-mono); font-size: .75rem; font-weight: 400; color: var(--text-muted); }
+.bootstrap-row .btn { min-block-size: 2.75rem; justify-content: center; }
+.bootstrap-chevron {
+  inline-size: 2.75rem; block-size: 2.75rem; display: grid; place-items: center;
+  background: transparent; color: var(--text-primary);
+  border: 1px solid var(--border-default); border-radius: .375rem; cursor: pointer;
+}
+.bootstrap-chevron:hover { border-color: var(--text-muted); background: var(--bg-subtle); }
+.bootstrap-preview { white-space: pre-wrap; overflow-wrap: anywhere; }
+.bootstrap-panel .cmd-status { margin-block-start: 0; min-block-size: 0; }
+@media (max-width: 15rem) {
+  .bootstrap-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .bootstrap-lang { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bootstrap-trigger svg, .bootstrap-chevron svg { transition: none; }
+}
+@media (forced-colors: active) {
+  .bootstrap-panel, .bootstrap-chevron { border-color: ButtonText; }
+}
 
 /* --- table ---------------------------------------------------------------- */
 .table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: .625rem; background: var(--bg-surface); }
@@ -710,7 +791,11 @@ td strong { color: var(--text-primary); font-weight: 600; }
 
 /* --- print ---------------------------------------------------------------- */
 @media print {
-  .site-header, .progress, .nav-toggle, .hero::before, .demo { display: none !important; }
+  .site-header, .progress, .nav-toggle, .hero::before, .demo, .bootstrap-menu-hero { display: none !important; }
+  .bootstrap-menu-start .bootstrap-trigger, .bootstrap-menu-start .bootstrap-chevron,
+  .bootstrap-menu-start .bootstrap-row .btn { display: none !important; }
+  .bootstrap-menu-start .bootstrap-panel { display: flex !important; box-shadow: none; }
+  .bootstrap-menu-start .bootstrap-preview { display: block !important; }
   body { background: #fff; color: #000; }
   .section { break-inside: avoid; }
 }
@@ -858,6 +943,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
 @media (max-width:40rem){.hero-route{opacity:.5;inset-block-end:52px}.hero-route .waypoint{rx:15px;ry:6px}.marquee{position:relative;z-index:1}}
 .brand-mark,.nav-toggle{flex:none;aspect-ratio:1}
 </style>
+<noscript><style>.bootstrap-trigger, .bootstrap-chevron, .bootstrap-row .btn { display: none !important; }</style></noscript>
 </head>
 <body>
 
@@ -928,7 +1014,39 @@ td strong { color: var(--text-primary); font-weight: 600; }
             <a href="#professions">profession formation</a> your task needs,
             summarize in at most 5 lines, and verify with evidence before claiming done.</p>
           <div class="hero-actions">
-            <button class="btn btn-primary copy-bootstrap" type="button">Copy pt-BR bootstrap prompt</button>
+            <div class="bootstrap-menu bootstrap-menu-hero">
+            <button class="btn btn-primary bootstrap-trigger" type="button" id="bootstrapTriggerHero"
+                    aria-expanded="true" aria-controls="bootstrapPanelHero"
+                    aria-describedby="bootstrapHintHero">Copy bootstrap phrase <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+            <span class="visually-hidden" id="bootstrapHintHero">Choose English or Portuguese</span>
+            <div class="bootstrap-panel" id="bootstrapPanelHero" role="group" aria-label="Bootstrap phrase language">
+              <div class="bootstrap-row">
+                <span class="bootstrap-lang">English</span>
+                <button class="btn btn-ghost" type="button" id="copyBootstrapHeroEn"
+                        data-copy-target="bootstrapTextEn" data-copy-select="bootstrapPreviewHeroEn"
+                        data-copy-status="bootstrapStatusHero"
+                        data-copy-message="Copied the English bootstrap phrase — paste it into your agent."
+                        aria-label="Copy English bootstrap phrase">Copy</button>
+                <button class="bootstrap-chevron" type="button" id="bootstrapChevronHeroEn"
+                        aria-expanded="true" aria-controls="bootstrapPreviewHeroEn"
+                        aria-label="English bootstrap phrase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+              </div>
+              <pre class="bootstrap-preview" id="bootstrapPreviewHeroEn" lang="en" data-preview-source="bootstrapTextEn">The English bootstrap phrase loads here; without JavaScript, read it in the Start here section below.</pre>
+              <div class="bootstrap-row">
+                <span class="bootstrap-lang">Portuguese <small>pt-BR</small></span>
+                <button class="btn btn-ghost" type="button" id="copyBootstrapHeroPt"
+                        data-copy-target="bootstrapText" data-copy-select="bootstrapPreviewHeroPt"
+                        data-copy-status="bootstrapStatusHero"
+                        data-copy-message="Copied the Portuguese bootstrap phrase — paste it into your agent."
+                        aria-label="Copy Portuguese bootstrap phrase">Copy</button>
+                <button class="bootstrap-chevron" type="button" id="bootstrapChevronHeroPt"
+                        aria-expanded="true" aria-controls="bootstrapPreviewHeroPt"
+                        aria-label="Portuguese bootstrap phrase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+              </div>
+              <pre class="bootstrap-preview" id="bootstrapPreviewHeroPt" lang="pt-BR" data-preview-source="bootstrapText">A frase de bootstrap em português carrega aqui; sem JavaScript, leia na seção Start here abaixo.</pre>
+        <span class="cmd-status" id="bootstrapStatusHero" role="status" aria-live="polite" aria-atomic="true"></span>
+            </div>
+          </div>
             <a class="btn btn-ghost" href="#catalog">Browse the catalog</a>
             <a class="btn btn-ghost" href="#start">Point your agent here</a>
             <a class="btn btn-ghost" href="https://github.com/lucsdevgg/atlas/archive/refs/heads/main.zip">Download repo (.zip)</a>
@@ -975,18 +1093,56 @@ td strong { color: var(--text-primary); font-weight: 600; }
         </div>
         <div>
           <p class="section-lede">
-            Paste this phrase into any agent — Claude Code, Codex, Gemini, a custom
+            Paste one of these phrases into any agent — Claude Code, Codex, Gemini, a custom
             harness, or a web chat. It reads the bootstrap, confirms the pack
             version, inventories its own capabilities, checks the catalog first,
             and summarizes in at most 5 lines before acting. If it cannot access
             the link, it must stop and say so — never invent the protocol.
-            The phrase below is in pt-BR, the owners working language; the site
-            itself is in English.
+            Use the Copy bootstrap phrase button and choose English or
+            Portuguese. The site itself is in English.
           </p>
         </div>
       </div>
 
-      <pre id="bootstrapText" lang="pt-BR">Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack {{PACK_VERSION}}).
+      <div class="bootstrap-menu bootstrap-menu-start">
+            <button class="btn btn-primary bootstrap-trigger" type="button" id="bootstrapTriggerStart"
+                    aria-expanded="true" aria-controls="bootstrapPanelStart"
+                    aria-describedby="bootstrapHintStart">Copy bootstrap phrase <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+            <span class="visually-hidden" id="bootstrapHintStart">Choose English or Portuguese</span>
+            <div class="bootstrap-panel" id="bootstrapPanelStart" role="group" aria-label="Bootstrap phrase language">
+              <div class="bootstrap-row">
+                <span class="bootstrap-lang">English</span>
+                <button class="btn btn-ghost" type="button" id="copyBootstrapEn"
+                        data-copy-target="bootstrapTextEn" data-copy-select="bootstrapTextEn"
+                        data-copy-status="copyStatusEn"
+                        data-copy-message="Copied the English bootstrap phrase — paste it into your agent."
+                        aria-label="Copy English bootstrap phrase">Copy</button>
+                <button class="bootstrap-chevron" type="button" id="bootstrapChevronStartEn"
+                        aria-expanded="true" aria-controls="bootstrapTextEn"
+                        aria-label="English bootstrap phrase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+              </div>
+              <pre class="bootstrap-preview" id="bootstrapTextEn" lang="en">You will work following Atlas, my reference protocol (pack {{PACK_VERSION}}).
+1. Read the bootstrap at https://raw.githubusercontent.com/lucsdevgg/atlas/main/AGENTS.md
+   If you cannot access it, say so and stop — do not invent its contents.
+2. Check the version in agent-pack/version.json; if it is not {{PACK_VERSION}}, let me know before acting.
+3. Follow its laws and index: inventory your capabilities
+   (agent-pack/protocols/agent-awareness.md), check the catalog before acting
+   and load only the skill/protocol and the category formation (agent-pack/professions/) that the task requires.
+4. Before acting, summarize in at most 5 lines: what you understood, which skill/protocol
+   you will use, and how you will verify it. Wait for my OK if anything is irreversible.
+Task: &lt;describe the task&gt;</pre>
+              <div class="bootstrap-row">
+                <span class="bootstrap-lang">Portuguese <small>pt-BR</small></span>
+                <button class="btn btn-ghost" type="button" id="copyBootstrap"
+                        data-copy-target="bootstrapText" data-copy-select="bootstrapText"
+                        data-copy-status="copyStatus"
+                        data-copy-message="Copied the Portuguese bootstrap phrase — paste it into your agent."
+                        aria-label="Copy Portuguese bootstrap phrase">Copy</button>
+                <button class="bootstrap-chevron" type="button" id="bootstrapChevronStartPt"
+                        aria-expanded="true" aria-controls="bootstrapText"
+                        aria-label="Portuguese bootstrap phrase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+              </div>
+              <pre class="bootstrap-preview" id="bootstrapText" lang="pt-BR">Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack {{PACK_VERSION}}).
 1. Leia o bootstrap em https://raw.githubusercontent.com/lucsdevgg/atlas/main/AGENTS.md
    Se não conseguir acessar, diga isso e pare — não invente o conteúdo.
 2. Confira a versão em agent-pack/version.json; se não for {{PACK_VERSION}}, avise antes de agir.
@@ -996,10 +1152,32 @@ td strong { color: var(--text-primary); font-weight: 600; }
 4. Antes de agir, resuma em até 5 linhas: o que entendeu, qual skill/protocolo
    vai usar e como vai verificar. Espere meu ok se algo for irreversível.
 Tarefa: &lt;descreva a tarefa&gt;</pre>
-      <p style="margin-block-start:1rem">
-        <button class="btn btn-primary copy-bootstrap" type="button" id="copyBootstrap">Copy pt-BR bootstrap phrase</button>
-        <span id="copyStatus" role="status" aria-live="polite"></span>
-      </p>
+        <span class="cmd-status" id="copyStatusEn" role="status" aria-live="polite" aria-atomic="true"></span>
+        <span class="cmd-status" id="copyStatus" role="status" aria-live="polite" aria-atomic="true"></span>
+            </div>
+          </div>
+
+      <div class="cmd-copy">
+        <h3>Or run the pack without cloning</h3>
+        <p>The pack is published on npm as <code>atlas-agent-pack</code>. This
+          command searches the knowledge notes right away — no account, no
+          global install. It needs Node 18+ and Python 3.8+; the first run
+          downloads the package, then the pack itself runs locally and makes
+          no network calls.</p>
+        <div class="cmd-bar">
+          <span class="cmd-prompt" aria-hidden="true">$</span>
+          <code class="cmd-text" id="npmCommand">npx -p atlas-agent-pack atlas search "verification"</code>
+          <button class="cmd-copy-btn" type="button" id="copyNpmCommand"
+                  data-copy-target="npmCommand" data-copy-status="npmCopyStatus"
+                  data-copy-message="Copied — paste it into your terminal."
+                  data-copy-fail-message="Copy failed; the command is shown and selected — copy it manually."
+                  aria-label="Copy the npx command">
+            <svg class="cmd-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg class="cmd-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+        </div>
+        <span class="visually-hidden" id="npmCopyStatus" role="status" aria-live="polite"></span>
+      </div>
       <p class="hero-note" style="margin-block-start:1rem">
         Machine index for agents: <a href="llms.txt">llms.txt</a> ·
         Per-host snippets and the no-web fallback: <a href="read/root/BOOTSTRAP.html">BOOTSTRAP.md</a> ·
@@ -1679,17 +1857,131 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
     });
   }
 
-  /* ---- bootstrap copy --------------------------------------------------- */
-  document.querySelectorAll('.copy-bootstrap').forEach((copyBtn) => {
+  /* ---- bootstrap phrase submenu + copy buttons ------------------------- */
+  /* Canonical phrases live in #start; hero previews clone them (no drift).
+     Without JS the panels/previews stay visible; JS collapses them here. */
+  document.querySelectorAll('[data-preview-source]').forEach((preview) => {
+    const source = document.getElementById(preview.dataset.previewSource);
+    if (source) preview.textContent = source.textContent;
+  });
+
+  const bootstrapMenus = [...document.querySelectorAll('.bootstrap-menu')].map((menu) => ({
+    menu,
+    trigger: menu.querySelector('.bootstrap-trigger'),
+    panel: menu.querySelector('.bootstrap-panel'),
+  })).filter((m) => m.trigger && m.panel);
+
+  const setPreview = (chevron, open) => {
+    const preview = document.getElementById(chevron.getAttribute('aria-controls'));
+    if (!preview) return;
+    preview.hidden = !open;
+    chevron.setAttribute('aria-expanded', String(open));
+  };
+  const closeMenu = (entry, refocus) => {
+    if (entry.panel.hidden) return;
+    if (entry.panel.contains(document.activeElement)) entry.trigger.focus();
+    entry.panel.hidden = true;
+    entry.trigger.setAttribute('aria-expanded', 'false');
+    entry.panel.querySelectorAll('.bootstrap-chevron').forEach((c) => setPreview(c, false));
+    entry.panel.querySelectorAll('.cmd-status').forEach((st) => { st.textContent = ''; });
+    if (refocus) entry.trigger.focus();
+  };
+  const openMenu = (entry) => {
+    bootstrapMenus.forEach((other) => { if (other !== entry) closeMenu(other, false); });
+    entry.panel.hidden = false;
+    entry.trigger.setAttribute('aria-expanded', 'true');
+  };
+
+  bootstrapMenus.forEach((entry) => {
+    entry.panel.querySelectorAll('.bootstrap-chevron').forEach((chevron) => {
+      setPreview(chevron, false);
+      chevron.addEventListener('click', () => {
+        setPreview(chevron, chevron.getAttribute('aria-expanded') !== 'true');
+      });
+    });
+    entry.panel.hidden = true;
+    entry.trigger.setAttribute('aria-expanded', 'false');
+    entry.trigger.addEventListener('click', () => {
+      if (entry.panel.hidden) openMenu(entry); else closeMenu(entry, false);
+    });
+    entry.menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || entry.panel.hidden) return;
+      event.stopPropagation();
+      const openChevrons = [...entry.panel.querySelectorAll(
+        '.bootstrap-chevron[aria-expanded="true"]')];
+      if (openChevrons.length) {
+        openChevrons.forEach((c) => setPreview(c, false));
+      } else {
+        closeMenu(entry, true);
+      }
+    });
+  });
+  let pointerStartedInMenu = false;
+  document.addEventListener('pointerdown', (event) => {
+    pointerStartedInMenu = bootstrapMenus.some((entry) => entry.menu.contains(event.target));
+  });
+  document.addEventListener('click', (event) => {
+    if (pointerStartedInMenu) { pointerStartedInMenu = false; return; }
+    bootstrapMenus.forEach((entry) => {
+      if (!entry.panel.hidden && !entry.menu.contains(event.target)) closeMenu(entry, false);
+    });
+  });
+
+  document.querySelectorAll('[data-copy-target]').forEach((copyBtn) => {
+    let labelTimer = 0;
     copyBtn.addEventListener('click', async () => {
-      const text = ($('#bootstrapText') || {}).textContent || '';
-      const status = $('#copyStatus');
+      const target = document.getElementById(copyBtn.dataset.copyTarget);
+      const status = document.getElementById(copyBtn.dataset.copyStatus || '');
+      const text = target ? target.textContent.trim() : '';
+      const originalLabel = copyBtn.dataset.copyLabel || copyBtn.textContent;
+      copyBtn.dataset.copyLabel = originalLabel;
+      const announce = (message) => {
+        if (!status) return;
+        const panel = status.closest('.bootstrap-panel');
+        if (panel) panel.querySelectorAll('.cmd-status').forEach((st) => {
+          if (st !== status) st.textContent = '';
+        });
+        status.textContent = '';
+        requestAnimationFrame(() => { status.textContent = message; });
+      };
       try {
-        await navigator.clipboard.writeText(text.trim());
-        if (status) status.textContent = 'Copied — paste it into your agent.';
-        copyBtn.textContent = 'Copied ✓';
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          throw new Error('clipboard unavailable');
+        }
+        await navigator.clipboard.writeText(text);
+        announce(copyBtn.dataset.copyMessage || 'Copied — paste it into your agent.');
+        clearTimeout(labelTimer);
+        if (copyBtn.classList.contains('cmd-copy-btn')) {
+          const originalAria = copyBtn.dataset.copyAriaLabel || copyBtn.getAttribute('aria-label') || '';
+          copyBtn.dataset.copyAriaLabel = originalAria;
+          copyBtn.classList.add('is-copied');
+          copyBtn.setAttribute('aria-label', 'Copied');
+          labelTimer = setTimeout(() => {
+            copyBtn.classList.remove('is-copied');
+            copyBtn.setAttribute('aria-label', originalAria);
+          }, 2500);
+        } else {
+          copyBtn.textContent = 'Copied \u2713';
+          labelTimer = setTimeout(() => { copyBtn.textContent = originalLabel; }, 2500);
+        }
       } catch (err) {
-        if (status) status.textContent = 'Copy failed; select the text above manually.';
+        /* Show and select the local preview so manual copy works in place. */
+        const preview = document.getElementById(copyBtn.dataset.copySelect || '') || target;
+        if (preview) {
+          const menu = preview.closest('.bootstrap-menu');
+          const chevron = menu && menu.querySelector(
+            `.bootstrap-chevron[aria-controls="${preview.id}"]`);
+          if (chevron) setPreview(chevron, true); else preview.hidden = false;
+          const selection = window.getSelection();
+          if (selection) {
+            const range = document.createRange();
+            range.selectNodeContents(preview);
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+        }
+        announce(copyBtn.dataset.copyFailMessage ||
+          'Copy failed; the phrase is shown and selected — copy it manually.');
       }
     });
   });
@@ -1873,7 +2165,7 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
       const card = event.target.closest && event.target.closest('.card, .registry-card');
       if (card && !card.contains(event.relatedTarget)) card.style.transform = '';
     }, { passive: true });
-    document.querySelectorAll('.hero-actions .btn').forEach((btn) => {
+    document.querySelectorAll('.hero-actions > .btn, .hero-actions > .bootstrap-menu > .bootstrap-trigger').forEach((btn) => {
       btn.addEventListener('pointermove', (event) => {
         const r = btn.getBoundingClientRect();
         const x = Math.max(-6, Math.min(6, (event.clientX - r.left - r.width / 2) * 0.18));

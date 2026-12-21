@@ -258,6 +258,13 @@ injection, context efficiency, verification honesty, useful delivery.
   convergence signal when choosing formats, not as a standard to implement
   against. Prefer the named foundations over inventing a new package format.
 
+- **Skills over MCP** (`io.modelcontextprotocol/skills`, SEP-2640 Final,
+  extension Beta over MCP 2026-07-28; S78/S79): a server serves skills
+  beside its tools; metadata/manifest first, body on demand. Served
+  skills are mutable remote instructions — digest match is not a safety
+  boundary, manifest change voids approval, origin must stay marked
+  (see `protocols/skill-discovery.md`).
+
 ## Anti-patterns
 
 - **Agent without a verification gate.** Fluent output accepted as done;

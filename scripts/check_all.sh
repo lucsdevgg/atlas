@@ -23,34 +23,37 @@ run() {  # run <label> <command...>
   fi
 }
 
-step "1/9 Pack structure validation"
+step "1/10 Pack structure validation"
 run "validate_agent_pack.py" "$PY" scripts/validate_agent_pack.py
 
-step "2/9 Runtime self-check (atlas.py verify)"
+step "2/10 Runtime self-check (atlas.py verify)"
 run "atlas.py verify" "$PY" agent-pack/bin/atlas.py verify
 
-step "3/9 Knowledge index is up to date"
+step "3/10 Knowledge index is up to date"
 # --check compares without rewriting: a check that mutates the tree hides
 # exactly the drift it exists to catch.
 run "index matches sources and version.json" "$PY" scripts/build_knowledge_index.py --check
 
-step "4/9 Distributed zip matches the folder"
+step "4/10 Distributed zip matches the folder"
 run "agent-pack.zip is current" "$PY" scripts/verify_zip_fidelity.py
 
-step "5/9 Runtime tests (security + CLI contract)"
+step "5/10 Runtime tests (security + CLI contract)"
 run "test_runtime.py" "$PY" scripts/test_runtime.py
 
-step "6/9 Site checks (a11y, contrast, catalog sync, links)"
+step "6/10 Site checks (a11y, contrast, catalog sync, links)"
 run "check_site.py" "$PY" scripts/check_site.py
 
-step "7/9 Generated artifacts are current"
+step "7/10 Generated artifacts are current"
 run "skill mirror up to date" "$PY" scripts/sync_skill_mirror.py --check
 run "index.html current with template" "$PY" scripts/build_site.py --check
 
-step "8/9 Eval fixture is runnable"
+step "8/10 Eval fixture is runnable"
 run "eval cases load" "$PY" scripts/run_evals.py --list
 
-step "9/9 Browser render (optional — needs WebKitGTK + xvfb)"
+step "9/10 npm package (manifest + real tarball smoke test)"
+run "check_npm_package.py" "$PY" scripts/check_npm_package.py
+
+step "10/10 Browser render (optional — needs WebKitGTK + xvfb)"
 if command -v xvfb-run >/dev/null 2>&1 && "$PY" -c "import gi; gi.require_version('WebKit2','4.1')" 2>/dev/null; then
   if out=$(xvfb-run -a "$PY" scripts/test_browser.py 2>&1); then
     [ "$QUIET" != "--quiet" ] && ok "test_browser.py ($(printf '%s' "$out" | grep -c '^  ok') checks)"

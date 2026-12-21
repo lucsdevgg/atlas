@@ -39,6 +39,13 @@ non-negotiables; the guide is the depth.
    official project (host-conditioned when they share a repo). Renames
    keep the old alive until the new is proven; deletion needs proof plus
    owner approval.
+10. **Clean public URL.** The address handed over is part of the product:
+    short, clean, sayable. Never deliver a team-suffixed, preview, or
+    hash URL (e.g. `project-<team>-projects.vercel.app`) as the public
+    link. If the ideal name is taken, claim a short clean alias (e.g.
+    `project-lg.vercel.app`) or a custom domain, and point canonical,
+    sitemap, and robots at that clean address. An ugly link means not
+    done — fix the alias before announcing; do not explain it away.
 
 ## Applying it
 

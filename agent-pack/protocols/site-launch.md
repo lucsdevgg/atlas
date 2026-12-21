@@ -54,11 +54,19 @@ legal pages the site does not need.
 
 ### Domain
 
+- [ ] **Clean public URL, always.** The address handed over is short,
+      clean, and sayable. Never deliver a team-suffixed, preview, or hash
+      URL (e.g. `project-<team>-projects.vercel.app`) as the public link.
+      If the ideal name is taken, claim a short clean alias (e.g.
+      `project-lg.vercel.app`) or a custom domain before announcing, and
+      point canonical, sitemap, and robots at that clean address. An ugly
+      link means the launch is not done.
 - [ ] A **custom domain** is a deliberate owner decision, not an automatic
       step. A platform subdomain (such as `*.vercel.app`) is fine to launch
-      on; move to a custom domain when the project needs a stable,
-      memorable, ownable address — and then set up redirects from the old
-      address so existing links keep working.
+      on only when it is that clean, short address; move to a custom domain
+      when the project needs a stable, memorable, ownable address — and
+      then set up redirects from the old address so existing links keep
+      working.
 - [ ] HTTPS works everywhere, the `www`/non-`www` choice is made once, and
       the other variant redirects to it.
 
@@ -80,6 +88,8 @@ legal pages the site does not need.
 
 - [ ] Open the live site (not the preview) on a phone and a desktop; click
       every main link; check that external links go where they claim to go.
+      Confirm the address you hand over is the clean canonical one — not a
+      team-suffixed, preview, or hash URL.
 - [ ] Verify `robots.txt`, `sitemap.xml`, and `llms.txt` are reachable at
       the live address and describe the live site.
 - [ ] Check the page title and description as they would appear in a search

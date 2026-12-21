@@ -19,6 +19,7 @@ Everything else is derived or verified:
 | `bin/atlas.py` (`version`, `verify`, banner) | read at import from `version.json` |
 | `agent-pack/README.md` | must be edited by hand; **not enforced** |
 | `agent-pack/evals/manager-cases.json` | must be edited by hand; **enforced** by the validator |
+| `package.json` (root) | must equal `version.json`; **enforced** by `scripts/check_npm_package.py` |
 | `agent-pack.zip` | local build artifact only — **not committed** (binary, unreviewable, drifts); distribution is the repo archive/clone, pack = `agent-pack/` |
 | `CHANGELOG.md` (root + pack copy) | edited by hand every release; what changed + what to do differently |
 | Site version/snapshot | injected by `build_site.py` from `version.json` (`{{PACK_VERSION}}`/`{{SNAPSHOT}}`) |
@@ -66,6 +67,65 @@ git tag -a v0.5.0 -m "ATLAS pack 0.5.0"   # bootstrap phrases pin by version unt
 
 CI repeats steps 3–4 on every push and fails if the regenerated artifacts do
 not match what is committed.
+
+## npm distribution (`atlas-agent-pack`)
+
+The pack is also published on npm as `atlas-agent-pack`: thin Node wrappers
+(`atlas`, `atlas-agent-pack`, `atlas-mcp`) around the same Python CLI/MCP.
+The npm version always equals `agent-pack/version.json` — never publish a
+package whose version disagrees with the pack it contains.
+
+**Maintainers:** `lucsdev` and `micsxnnnn`, both `read-write` (verified
+2026-12-19 with `npm access list collaborators atlas-agent-pack`). Either
+maintainer may publish; the other reviews the release notes. Keep at least
+two maintainers at all times, each with 2FA enabled on their npm account.
+Grant or revoke access only with the owner's explicit approval
+(`npm access grant read-write atlas-agent-pack <user>` /
+`npm access revoke atlas-agent-pack <user>`), and record the change in the
+changelog. Tokens never enter the repo, chat, or logs: publish with an
+interactive login + 2FA, or a granular token in a temporary `0600` npmrc
+that is deleted right after use. If a token is ever exposed, revoke it
+first, then investigate.
+
+**Publish only from merged `main`.** The 0.7.8/0.7.9 publishes came from
+the feature branch before the merge; that was bootstrap, not precedent.
+From now on the order is: merge, verify, publish, verify again.
+
+```bash
+# 1. On main, after the release commit: version.json and package.json agree,
+#    CHANGELOG section is dated with the publish day (not before).
+# 2. Regenerate and run the full suite (includes the npm tarball checks).
+python3 scripts/build_agent_pack.py
+python3 scripts/build_site.py
+bash scripts/check_all.sh              # must print "All checks passed"
+# 3. Inspect exactly what would ship.
+npm pack --dry-run                     # file list: bin/ + agent-pack/ + root docs only
+# 4. Publish (2FA prompt / staged approval may follow on npmjs.com).
+npm publish --access public
+# 5. Verify the registry, not your terminal history.
+npm view atlas-agent-pack version dist-tags
+npm access list collaborators atlas-agent-pack
+# 6. Smoke-test the published artifact from a clean directory.
+npx -y -p atlas-agent-pack atlas version --json
+npx -y -p atlas-agent-pack atlas search "verification"
+```
+
+Site and package ship in the same release window. The homepage shows an
+unpinned command (`npx -p atlas-agent-pack atlas search "verification"`),
+which follows the npm `latest` dist-tag: if the site documents a newer
+pack than `latest`, visitors silently get the older pack. Deploy the site
+and publish the package together, and say plainly in the changelog when
+they cannot. The public link is always the clean one,
+https://atlas-lg.vercel.app — never a team/preview-suffixed URL.
+
+**When something goes wrong:** npm versions are immutable — a published
+version can never be replaced or re-published, and the `0.0.0-stage`
+placeholder from the first staged publish stays published forever. Fix
+forward: bump the patch version, publish again, and
+`npm deprecate atlas-agent-pack@<bad-version> "<reason>; use <good-version>"`.
+If `latest` must move back before a fix is ready, either maintainer can run
+`npm dist-tag add atlas-agent-pack@<good-version> latest`. Record what
+happened in the changelog; do not quietly rewrite the release notes.
 
 ## What the checks enforce, and what they do not
 
