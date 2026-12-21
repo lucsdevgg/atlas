@@ -6,6 +6,9 @@ Deprecated rules are announced here one version before removal.
 
 ## Unreleased
 
+### Fixed
+- **CLI blind-test fixes** (fresh agent via `npx -p atlas-agent-pack atlas`, 2026-12-20): command hints now match how the copy was reached (npx form under npm/npx, real script path otherwise) instead of hardcoding `python3 bin/atlas.py`; `list`/`search` summaries no longer leak raw frontmatter (`description: "..."`, `title: "..."`) and truncate at word boundaries; unknown `--area` errors with the valid areas and exit 2 instead of silent "0 pack entries"; `--help` is a scannable command list and running with no arguments shows a first-step example; `mcp-config` under the npx cache resolves through `npx` with a warning instead of pointing into `~/.npm/_npx`; `skills find` ranks name matches first, shows match reasons, and cuts tangential description-only hits; Portuguese search gained `acessivel`/`accessible` synonyms so "landing page acessível" finds the accessibility content. No version bump.
+
 ### Added
 - n8n agent skills catalog entry (`n8n-agent-skills`, tmolavi/n8n-agent-skills, MIT read at pinned ref b95b940 on 2026-12-19; source S81): 16-skill router pack for designing, building, linting, debugging and operating n8n workflows. Catalog 52 -> 53 entries, sources 80 -> 81. No pack version bump; entry only.
 - Ponytail catalog entry (`ponytail`, DietrichGebert/ponytail, MIT read at pinned ref c018488 on 2026-12-20; source S80): 7-skill lazy-senior-dev pack (YAGNI, stdlib before custom code, native features before dependencies) with review/audit/debt companions. Catalog 51 -> 52 entries, sources 79 -> 80. No pack version bump; entry only.

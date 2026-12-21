@@ -9,7 +9,7 @@
       "title": "Anti-Algorithm",
       "area": "skill",
       "path": ".agents/skills/anti-algorithm/SKILL.md",
-      "summary": "Avoid the safe, average first pick when a creative choice is open:",
+      "summary": "The first idea that arrives feels right mostly because it is familiar.",
       "keywords": [
         "anti",
         "algorithm",
@@ -93,7 +93,7 @@
       "title": "ATLAS Consult",
       "area": "skill",
       "path": ".agents/skills/atlas-consult/SKILL.md",
-      "summary": "description: \"Triage and route a non-trivial task through ATLAS: classify the request, check the catalog before acting, load only the relevant protocol, and verify with evidence. Use when a task needs planning, research, skill discovery, context mapping, risk-sensitive actions or a verification pass — tarefa complexa,...",
+      "summary": "Triage and route a non-trivial task through ATLAS: classify the request, check the catalog before acting, load only the relevant protocol, and verify with evidence.",
       "keywords": [
         "atlas",
         "consult",
@@ -227,7 +227,7 @@
       "title": "ATLAS Web Studio",
       "area": "skill",
       "path": ".agents/skills/atlas-web-studio/SKILL.md",
-      "summary": "description: \"Plan, design, implement and verify a professional website with the ATLAS Web Studio modules, loading only the relevant ones. Use when creating or substantially revising a website, landing page, portfolio or web app — criar site, landing page, portfólio, revisar página. Do not use for non-web deliverables,...",
+      "summary": "Plan, design, implement and verify a professional website with the ATLAS Web Studio modules, loading only the relevant ones. Use when creating or substantially revising a website, landing page, portfolio or web app — criar site, landing page, portfólio, revisar página.",
       "keywords": [
         "atlas",
         "studio",
@@ -294,7 +294,7 @@
       "title": "ATLAS Agent Orientation",
       "area": "orientation",
       "path": "AGENTS.md",
-      "summary": "1. Read this file once per task/session when your host supports AGENTS.md. (Repository root AGENTS.md is the full bootstrap; this is the pack-local copy.)",
+      "summary": "A portable orientation layer for agents working in a user-controlled workspace. ATLAS provides methods, knowledge routes, source-quality rules, skill discovery, and verification guidance. It is not a model, autonomous operator, or guarantee of correctness.",
       "keywords": [
         "atlas",
         "agent",
@@ -447,7 +447,7 @@
       "title": "ATLAS Agent Pack",
       "area": "orientation",
       "path": "README.md",
-      "summary": "A lightweight, portable orientation and knowledge-retrieval pack for compatible coding/research agents. It does not host a chatbot or execute tasks itself. The user's agent remains the conversational and action-taking interface; this pack guides how it plans, consults evidence, discovers Skills, respects boundaries, an...",
+      "summary": "A lightweight, portable orientation and knowledge-retrieval pack for compatible coding/research agents. It does not host a chatbot or execute tasks itself.",
       "keywords": [
         "atlas",
         "agent",
@@ -589,7 +589,7 @@
       "title": "Improving agent quality: a measured operating loop",
       "area": "knowledge/agent-systems",
       "path": "knowledge/agent-systems/improving-agent-quality.md",
-      "summary": "Do not equate more instructions or more Skills with better outcomes. Identify an observed failure, choose the smallest intervention likely to address it, and evaluate against representative tasks. Keep the change only if it helps without unacceptable regressions in safety, scope, latency, or context cost.",
+      "summary": "Scope: practical quality process for agents guided by instructions, retrieval, and tools. Not a guarantee of model behavior.",
       "keywords": [
         "improving",
         "agent",
@@ -668,7 +668,7 @@
       "title": "Instructions, knowledge, Skills, and tools are different layers",
       "area": "knowledge/agent-systems",
       "path": "knowledge/agent-systems/knowledge-vs-skills.md",
-      "summary": "Use the lightest layer that solves the need. A dependable setup usually combines concise always-relevant instructions, focused on-demand Skills, source-backed knowledge, and explicitly authorized tools. These layers complement one another; none automatically makes an agent more capable or correct.",
+      "summary": "Scope: portable distinction for agents and builders of agent-facing libraries. Host-specific activation behavior varies; verify a client's own documentation before relying on it.",
       "keywords": [
         "instructions",
         "knowledge",
@@ -754,7 +754,7 @@
       "title": "Running ATLAS locally: pack, CLI, and optional local MCP",
       "area": "knowledge/agent-systems",
       "path": "knowledge/agent-systems/local-runtime.md",
-      "summary": "ATLAS runs where the agent runs. The pack ships three consumption modes over the same Markdown source of truth: (1) plain files an agent can read, (2) bin/atlas.py, a dependency-free read-only CLI the agent can execute in its sandbox, and (3) bin/atlas-mcp.py, an optional minimal MCP server over stdio for hosts that su...",
+      "summary": "Scope: how an agent consumes the ATLAS pack at runtime on the user's machine or inside the agent's own sandbox. Local-first by design: no hosted service, account, or network is required for core use.",
       "keywords": [
         "running",
         "atlas",
@@ -846,7 +846,7 @@
       "title": "ATLAS platform integration matrix — DEMO",
       "area": "knowledge/agent-systems",
       "path": "knowledge/agent-systems/platform-support-demo.md",
-      "summary": "MCP is a protocol, not a bridge through a sandbox boundary. A local stdio MCP server runs as a child process of a client on that same machine. It is a fit for desktop/CLI agents that can launch local commands. A web agent whose tools execute in a provider cloud cannot launch a process on the user's PC or read its files...",
+      "summary": "MCP is a protocol, not a bridge through a sandbox boundary. A local stdio MCP server runs as a child process of a client on that same machine. It is a fit for desktop/CLI agents that can launch local commands.",
       "keywords": [
         "atlas",
         "platform",
@@ -941,7 +941,7 @@
       "title": "Context management knowledge area",
       "area": "knowledge/context",
       "path": "knowledge/context/README.md",
-      "summary": "Goal: retrieve enough context to perform the task, not to build the largest possible project summary. The current method is in ../../protocols/context-management.md.",
+      "summary": "A compact map can help an agent navigate an unfamiliar, substantial repository; it's an index, not a cache of truth. Use it only when expected repeat navigation benefits exceed its creation and maintenance cost. Keep it small, linked to files, scoped to verified facts, and stale-aware.",
       "keywords": [
         "context",
         "management",
@@ -1254,7 +1254,7 @@
       "title": "Security knowledge area",
       "area": "knowledge/security",
       "path": "knowledge/security/README.md",
-      "summary": "Security advice is contextual and can become stale. Use ../../protocols/security-and-consent.md as the operating baseline, then inspect the actual system and current vendor/standard guidance. The initial baseline covers trust boundaries, prompt injection, least privilege, skill supply chain, user consent, and safe hand...",
+      "summary": "Security advice is contextual and can become stale. Use ../../protocols/security-and-consent.md as the operating baseline, then inspect the actual system and current vendor/standard guidance.",
       "keywords": [
         "security",
         "knowledge",
@@ -1999,7 +1999,7 @@
       "title": "ATLAS Professions — professional formation by category",
       "area": "profession",
       "path": "professions/README.md",
-      "summary": "1. Classify the task; pick the one category that matches (two at most).",
+      "summary": "Formação profissional por categoria: um arquivo por profissão, síntese",
       "keywords": [
         "atlas",
         "professions",
@@ -2065,7 +2065,7 @@
       "title": "Accessibility & Performance",
       "area": "profession",
       "path": "professions/accessibility-performance.md",
-      "summary": "en: [accessibility, a11y, wcag, aria, keyboard, screen-reader, core-web-vitals, lcp, inp, cls, performance-budget, reduced-motion]",
+      "summary": "Resumo pt-BR: Acessibilidade não é enfeite de fim de projeto nem",
       "keywords": [
         "accessibility",
         "performance",
@@ -2177,7 +2177,7 @@
       "title": "AI & Agents",
       "area": "profession",
       "path": "professions/ai-agents.md",
-      "summary": "en: [ai-agents, agent-design, skills, skill-md, prompts, mcp, tools, memory, context, evals, multi-agent, harness, agents-md, llms-txt]",
+      "summary": "Resumo pt-BR: Agente bom não é prompt gigante: é papel claro,",
       "keywords": [
         "agents",
         "when",
@@ -2288,7 +2288,7 @@
       "title": "Business & Marketing",
       "area": "profession",
       "path": "professions/business-marketing.md",
-      "summary": "title: \"Business & Marketing — positioning, conversion, content, SEO and honest metrics\"",
+      "summary": "Resumo pt-BR: Como posicionar uma oferta, escrever páginas que convertem",
       "keywords": [
         "business",
         "marketing",
@@ -2396,7 +2396,7 @@
       "title": "Code & Software Engineering",
       "area": "profession",
       "path": "professions/code-engineering.md",
-      "summary": "keywords: [code, architecture, clean code, refactoring, api design, debugging, code review, performance, código, arquitetura, código limpo, refatoração, depuração, revisão de código, desempenho]",
+      "summary": "Resumo pt-BR: Guia profissional para projetar, escrever, refatorar, depurar e revisar código.",
       "keywords": [
         "code",
         "software",
@@ -2510,7 +2510,7 @@
       "title": "Data",
       "area": "profession",
       "path": "professions/data.md",
-      "summary": "title: \"Data — modeling, SQL, spreadsheets, analysis, visualization, pipelines\"",
+      "summary": "Resumo pt-BR: Guia profissional para trabalhar com dados sem perder,",
       "keywords": [
         "data",
         "when",
@@ -2613,7 +2613,7 @@
       "title": "Design & UX — Professional Formation",
       "area": "profession",
       "path": "professions/design-ux.md",
-      "summary": "title: Design & UX — Professional Formation",
+      "summary": "Resumo pt-BR: Formação profissional de design visual, UX e UI para agentes:",
       "keywords": [
         "design",
         "professional",
@@ -2740,7 +2740,7 @@
       "title": "DevOps & Deploy",
       "area": "profession",
       "path": "professions/devops-deploy.md",
-      "summary": "en: [devops, deploy, ci-cd, hosting, domains, dns, rollback, environments, observability, cost, vercel, github-actions]",
+      "summary": "Resumo pt-BR: Publicar não é apertar um botão: é entregar um artefato",
       "keywords": [
         "devops",
         "deploy",
@@ -2847,7 +2847,7 @@
       "title": "Media, Video & 3D — Professional Formation",
       "area": "profession",
       "path": "professions/media-video-3d.md",
-      "summary": "title: Media, Video & 3D — Professional Formation",
+      "summary": "Resumo pt-BR: Formação profissional de mídia para agentes: edição de vídeo e",
       "keywords": [
         "media",
         "video",
@@ -2967,7 +2967,7 @@
       "title": "Projects & Product",
       "area": "profession",
       "path": "professions/projects-product.md",
-      "summary": "title: \"Projects & Product — planning, specification, prioritization and delivery\"",
+      "summary": "Resumo pt-BR: Como transformar uma ideia vaga em trabalho entregável sem",
       "keywords": [
         "projects",
         "product",
@@ -3099,7 +3099,7 @@
       "title": "Research — evidence, verification, and synthesis",
       "area": "profession",
       "path": "professions/research.md",
-      "summary": "title: \"Research — evidence, verification, and synthesis\"",
+      "summary": "Resumo pt-BR: Este guia profissionaliza o trabalho de pesquisa de um agente:",
       "keywords": [
         "research",
         "evidence",
@@ -3211,7 +3211,7 @@
       "title": "Security",
       "area": "profession",
       "path": "professions/security.md",
-      "summary": "title: \"Security — application security, secrets, authentication, OWASP, prompt injection, consent\"",
+      "summary": "Resumo pt-BR: Guia profissional de segurança para agentes e aplicações:",
       "keywords": [
         "security",
         "when",
@@ -3324,7 +3324,7 @@
       "title": "Testing & QA",
       "area": "profession",
       "path": "professions/testing-qa.md",
-      "summary": "keywords: [testing, qa, unit tests, integration tests, e2e, tdd, regression, verification, flaky tests, testes, qualidade, testes unitários, integração, regressão, verificação]",
+      "summary": "Resumo pt-BR: Guia profissional para testar software com evidência: pirâmide de testes como",
       "keywords": [
         "testing",
         "when",
@@ -3437,7 +3437,7 @@
       "title": "Writing and communication — docs, reports, and messages",
       "area": "profession",
       "path": "professions/writing-communication.md",
-      "summary": "title: \"Writing and communication — docs, reports, and messages\"",
+      "summary": "Resumo pt-BR: Este guia profissionaliza a escrita de um agente: começar pela",
       "keywords": [
         "writing",
         "communication",
@@ -3550,7 +3550,7 @@
       "title": "Agent Awareness — know what you are before you act",
       "area": "protocol",
       "path": "protocols/agent-awareness.md",
-      "summary": "If you are a small/weak model, follow the numbered steps literally and",
+      "summary": "Conscientização do agente: inventário de capacidades, estado/handoff,",
       "keywords": [
         "agent",
         "awareness",
@@ -3644,7 +3644,7 @@
       "title": "Atlas Compact — optional compact notation (not a magic language)",
       "area": "protocol",
       "path": "protocols/atlas-compact.md",
-      "summary": "Load this protocol only when agent-to-agent wording itself is the cost",
+      "summary": "Língua compacta opcional do Atlas: registro telegráfico em inglês para",
       "keywords": [
         "atlas",
         "compact",
@@ -3838,7 +3838,7 @@
       "title": "Contribute — Atlas Use Report",
       "area": "protocol",
       "path": "protocols/contribute-use-report.md",
-      "summary": "Atlas improves from real use reports (first: Pesquisador Profissional de",
+      "summary": "Resumo pt-BR: em projeto não-trivial, o agente avisa no começo (uma",
       "keywords": [
         "contribute",
         "atlas",
@@ -3947,7 +3947,7 @@
       "title": "Intake Protocol — Optimized Question, Then Viable Protocols",
       "area": "protocol",
       "path": "protocols/intake-optimized-question.md",
-      "summary": "Non-trivial, open-ended requests: new project/app/site, redesign, \"make it",
+      "summary": "Resumo pt-BR: quando o pedido é grande ou aberto, o agente lê primeiro os",
       "keywords": [
         "intake",
         "protocol",
@@ -4179,7 +4179,7 @@
       "title": "Provenance and Attribution",
       "area": "protocol",
       "path": "protocols/provenance-and-attribution.md",
-      "summary": "Born from a real use report (Pesquisador Profissional de Produtos,",
+      "summary": "Resumo pt-BR: como registrar que você consultou o Atlas (versão, hash,",
       "keywords": [
         "provenance",
         "attribution",
@@ -4658,7 +4658,7 @@
       "title": "Skill Discovery: Find, assess, recommend, install safely",
       "area": "protocol",
       "path": "protocols/skill-discovery.md",
-      "summary": "Use discovery when the task would materially benefit from reusable specialized instructions or tooling that the current agent lacks. Skills package workflows/instructions; they do not add model intelligence automatically, guarantee results, or necessarily provide executable tools. Search the ecosystem rather than limit...",
+      "summary": "Use discovery when the task would materially benefit from reusable specialized instructions or tooling that the current agent lacks. Skills package workflows/instructions; they do not add model intelligence automatically, guarantee results, or necessarily provide executable tools.",
       "keywords": [
         "skill",
         "discovery",
@@ -4925,7 +4925,7 @@
       "title": "Token Economy — map first (atlas-mapa-primeiro)",
       "area": "protocol",
       "path": "protocols/token-economy.md",
-      "summary": "Load this protocol when arriving cold at a pack, repository or project, when",
+      "summary": "Economia de tokens e localização: mapa primeiro, leitura depois — e só a",
       "keywords": [
         "token",
         "economy",
@@ -5142,7 +5142,7 @@
       "title": "<Clear, bounded topic title>",
       "area": "sources",
       "path": "sources/knowledge-note-template.md",
-      "summary": "<Short answer first. Label as fact, synthesis, or recommendation.>",
+      "summary": "Status: draft | researched | needs review | superseded",
       "keywords": [
         "clear",
         "bounded",
