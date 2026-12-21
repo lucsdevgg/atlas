@@ -7516,7 +7516,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-20)",
-      "install_hint": "Inspect https://github.com/DietrichGebert/ponytail first; this pack does not install it. Upstream INSTALL.md documents per-host plugin installs; the skills also install generically with npx skills add DietrichGebert/ponytail.",
+      "install_hint": "Inspect https://github.com/DietrichGebert/ponytail first; this pack does not install it. Upstream INSTALL.md documents per-host plugin installs; generic installers fetch the latest HEAD, not the audited pinned ref — install only the pinned ref after review.",
       "summary": "A 7-skill pack that makes coding agents behave like a lazy senior dev: question whether the task needs to exist (YAGNI), reuse what the codebase already has, reach for the standard library and native platform features before custom code or new dependencies, and ship the smallest change that fully works. Main ponytail skill (lite/full/ultra levels) plus ponytail-review, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help and ponytail-task-to-pr. Never cuts validation, error handling, security or accessibility.",
       "trigger": "Any coding task where simpler is better; over-engineering, bloat, unnecessary dependencies; YAGNI, simplest solution, be lazy; reviewing a diff or auditing a repo for code that should not exist",
       "checklist": [
@@ -7527,7 +7527,7 @@
         "End by naming what was skipped and when to add it"
       ],
       "gate": "The smallest change that fully solves the task, with safety guards intact and skipped scope named plainly.",
-      "risk": "Plugin installs add Node lifecycle hooks that inject the ruleset into every prompt and subagent; review the repo and hooks before installing, and note the always-on mode can fight house standards that demand ceremony.",
+      "risk": "Plugin installs add Node lifecycle hooks that inject the ruleset into every prompt and subagent; review the repo and hooks before installing, and note the always-on mode can fight house standards that demand ceremony. The companion ponytail-task-to-pr skill can push branches, open pull requests and post reviews on GitHub; upstream gates it behind explicit invocation and a go-ahead, but review that scope before enabling it.",
       "keywords": [
         "ponytail",
         "yagni",
