@@ -41,7 +41,8 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <p>Pack contract versions. Version source of truth: <code>agent-pack/version.json</code>. Each entry says what changed and what an agent/human should do differently. Deprecated rules are announced here one version before removal.</p>
 <h2 id="unreleased">Unreleased</h2>
 <h3 id="added">Added</h3>
-<ul><li><strong>Skills over MCP</strong> (<code>io.modelcontextprotocol/skills</code>, SEP-2640): skill-discovery protocol + ai-agents note on server-served skills and their security law (unsigned digest is not a safety boundary, manifest change voids approval, origin stays marked). Sources 77 -&gt; 79 (S78 ext-skills Apache-2.0, S79 Postman/Claude Code GA). Pack version 0.8.0 (minor: new capability area), snapshot 2026-12-20.
+<ul><li>n8n agent skills catalog entry (<code>n8n-agent-skills</code>, tmolavi/n8n-agent-skills, MIT read at pinned ref b95b940 on 2026-12-19; source S81): 16-skill router pack for designing, building, linting, debugging and operating n8n workflows. Catalog 52 -&gt; 53 entries, sources 80 -&gt; 81. No pack version bump; entry only.
+</li><li><strong>Skills over MCP</strong> (<code>io.modelcontextprotocol/skills</code>, SEP-2640): skill-discovery protocol + ai-agents note on server-served skills and their security law (unsigned digest is not a safety boundary, manifest change voids approval, origin stays marked). Sources 77 -&gt; 79 (S78 ext-skills Apache-2.0, S79 Postman/Claude Code GA). Pack version 0.8.0 (minor: new capability area), snapshot 2026-12-20.
 </li><li><strong>npm distribution</strong>: the pack is published as <code>atlas-agent-pack</code> (version
  matches <code>agent-pack/version.json</code>). The tarball ships <code>agent-pack/</code> plus thin
  Node wrappers (<code>atlas</code>, <code>atlas-mcp</code>) that run the existing Python CLI/MCP, so

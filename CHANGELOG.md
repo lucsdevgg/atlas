@@ -7,6 +7,7 @@ Deprecated rules are announced here one version before removal.
 ## Unreleased
 
 ### Added
+- n8n agent skills catalog entry (`n8n-agent-skills`, tmolavi/n8n-agent-skills, MIT read at pinned ref b95b940 on 2026-12-19; source S81): 16-skill router pack for designing, building, linting, debugging and operating n8n workflows. Catalog 52 -> 53 entries, sources 80 -> 81. No pack version bump; entry only.
 - Ponytail catalog entry (`ponytail`, DietrichGebert/ponytail, MIT read at pinned ref c018488 on 2026-12-20; source S80): 7-skill lazy-senior-dev pack (YAGNI, stdlib before custom code, native features before dependencies) with review/audit/debt companions. Catalog 51 -> 52 entries, sources 79 -> 80. No pack version bump; entry only.
 - **Skills over MCP** (`io.modelcontextprotocol/skills`, SEP-2640): skill-discovery protocol + ai-agents note on server-served skills and their security law (unsigned digest is not a safety boundary, manifest change voids approval, origin stays marked). Sources 77 -> 79 (S78 ext-skills Apache-2.0, S79 Postman/Claude Code GA). Pack version 0.8.0 (minor: new capability area), snapshot 2026-12-20.
 - **npm distribution**: the pack is published as `atlas-agent-pack` (version
