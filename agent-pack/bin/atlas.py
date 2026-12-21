@@ -329,8 +329,14 @@ def md_headings(text: str) -> list:
 def _truncate_words(text: str, limit: int) -> str:
     if len(text) <= limit:
         return text
-    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:")
-    return (cut or text[:limit].rstrip()) + "..."
+    window = text[:limit]
+    # Prefer ending at a complete sentence over cutting mid-thought.
+    ends = [m.end() for m in re.finditer(r"[.!?](?=\s|$)", window)]
+    ends = [e for e in ends if e >= 120]
+    if ends:
+        return window[:ends[-1]].strip()
+    cut = window.rsplit(" ", 1)[0].rstrip(" ,;:")
+    return (cut or window.rstrip()) + "..."
 
 
 def md_summary(text: str, limit: int = 320) -> str:
@@ -504,7 +510,18 @@ def score_entry(entry: dict, tokens: list) -> int:
     return score
 
 
+
+
+def _validate_area(pack: Path, area) -> None:
+    if not area:
+        return
+    areas = valid_areas(pack)
+    if not any(a.startswith(area) for a in areas):
+        raise ValueError(f"unknown area '{area}'. Valid areas: {', '.join(areas)}")
+
+
 def api_search(pack: Path, query: str, limit: int = 8, area: str = None) -> list:
+    _validate_area(pack, area)
     index = load_index(pack)
     # Never fall back to the raw tokens: a query made only of function words
     # ("a the i") would then match most of the corpus, which is worse than
@@ -559,6 +576,7 @@ def api_read(pack: Path, ref: str) -> dict:
 
 
 def api_list(pack: Path, area: str = None) -> list:
+    _validate_area(pack, area)
     index = load_index(pack)
     entries = index["entries"]
     if area:
@@ -571,6 +589,14 @@ SKILLS_POLICY = (
     "Before installing: open the original repository, verify license and bundled scripts, "
     "and obtain explicit user approval."
 )
+
+
+def _rewrite_hint(skill: dict) -> dict:
+    hint = skill.get("install_hint")
+    if hint and "python3 bin/atlas.py" in str(hint):
+        skill = dict(skill)
+        skill["install_hint"] = str(hint).replace("python3 bin/atlas.py", cli_hint())
+    return skill
 
 
 def api_find_skills(pack: Path, query: str) -> dict:
@@ -596,19 +622,19 @@ def api_find_skills(pack: Path, query: str) -> dict:
             elif t in hay_words:
                 score += 1; matched.append("description")
         if score > 0:
-            scored.append(dict(s, score=score, matched_in=sorted(set(matched))))
+            scored.append(dict(_rewrite_hint(s), score=score, matched_in=sorted(set(matched))))
     scored.sort(key=lambda s: (-s["score"], s["id"]))
     # Cut clearly tangential hits: a passing mention in a description should
     # not sit next to an exact name match. Keep anything reasonably close to
     # the top score so fuzzy discovery still works when nothing matches well.
     if scored:
-        floor = max(2, scored[0]["score"] * 0.4)
+        floor = max(1, scored[0]["score"] * 0.4)
         scored = [s for s in scored if s["score"] >= floor]
     return {"policy": SKILLS_POLICY, "query": query, "results": scored}
 
 
 def api_skills_list(pack: Path) -> dict:
-    return {"policy": SKILLS_POLICY, "results": load_index(pack).get("skills", [])}
+    return {"policy": SKILLS_POLICY, "results": [_rewrite_hint(s) for s in load_index(pack).get("skills", [])]}
 
 
 def api_sources(pack: Path) -> list:
@@ -679,7 +705,7 @@ def cli_hint() -> str:
     """
     parts = PACK_ROOT.parts
     if "_npx" in parts or "node_modules" in parts:
-        return "npx -p atlas-agent-pack atlas"
+        return f"npx -p atlas-agent-pack@{PACK_VERSION} atlas"
     script = Path(__file__).resolve()
     try:
         rel = script.relative_to(Path.cwd().resolve())
@@ -716,7 +742,7 @@ def print_skills(payload: dict):
         print(f"    license: {s.get('license')}")
         print(f"    risk:    {s.get('risk')}")
         label = "use (nothing to install)" if local else "install (verify first, approval needed)"
-        hint = str(s.get('install_hint') or "").replace("python3 bin/atlas.py", cli_hint())
+        hint = str(s.get('install_hint') or "")
         print(f"    {label}: {hint}\n")
     if not payload["results"]:
         print("No catalog match. Use the ecosystem search (e.g. `npx skills find <query>`) if your host allows it, then inspect the original repo.")
@@ -753,9 +779,9 @@ def build_parser() -> argparse.ArgumentParser:
                     "content for an agent to read; it is not a chatbot.",
         epilog="Every command accepts --json.\n"
                "First step example:\n"
-               "  atlas search \"skill discovery\"\n"
-               "  atlas skills find motion\n"
-               "  atlas list --area protocol",
+               f"  {cli_hint()} search \"skill discovery\"\n"
+               f"  {cli_hint()} skills find motion\n"
+               f"  {cli_hint()} list --area protocol",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     p.add_argument("--pack", default=None, help="agent-pack root (default: the pack containing this script)")
@@ -767,8 +793,8 @@ def build_parser() -> argparse.ArgumentParser:
         sp.add_argument("--pack", default=None, help=argparse.SUPPRESS)
         return sp
 
-    sp = base("list", "list indexed pack entries (--area to filter)"); sp.add_argument("--area", default=None)
-    sp = base("search", "ranked search over the local knowledge index"); sp.add_argument("query"); sp.add_argument("--limit", type=int, default=8); sp.add_argument("--area", default=None)
+    sp = base("list", "list indexed pack entries (--area to filter)"); sp.add_argument("--area", default=None, help="area prefix filter, e.g. protocol, knowledge, profession")
+    sp = base("search", "ranked search over the local knowledge index"); sp.add_argument("query", help="search terms"); sp.add_argument("--limit", type=int, default=8, help="max results (default 8)"); sp.add_argument("--area", default=None, help="area prefix filter, e.g. protocol, knowledge, profession")
     sp = base("read", "print one entry's full Markdown"); sp.add_argument("ref")
     sp = base("sources", "list registered external sources and licenses")
     sp = base("verify", "structural self-check of the pack")
@@ -784,10 +810,10 @@ def build_parser() -> argparse.ArgumentParser:
     # --json is accepted on the subcommands too, so `skills list --json`
     # works exactly like every other command. SUPPRESS keeps the parent value
     # when the flag is absent.
-    sf = ssub.add_parser("find")
-    sf.add_argument("query")
+    sf = ssub.add_parser("find", help="find catalog skills by keyword")
+    sf.add_argument("query", help="search terms")
     sf.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
-    sl = ssub.add_parser("list")
+    sl = ssub.add_parser("list", help="list all catalog skills")
     sl.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
     return p
 
@@ -906,7 +932,7 @@ def main(argv=None) -> int:
             # A config pointing into ~/.npm/_npx breaks the day the cache is
             # cleared. Resolve through npx instead: slower to start, but the
             # config stays valid.
-            server = {"command": "npx", "args": ["-y", "-p", "atlas-agent-pack", "atlas-mcp"]}
+            server = {"command": "npx", "args": ["-y", "-p", f"atlas-agent-pack@{PACK_VERSION}", "atlas-mcp"]}
         else:
             server = {"command": "python3", "args": [str(pack / "bin" / "atlas-mcp.py")]}
         cfg = {"mcpServers": {"atlas": server}}
@@ -923,6 +949,7 @@ def main(argv=None) -> int:
                 print("\n# WARNING: this copy lives in the npx cache, so the config above")
                 print("# resolves through npx instead of pointing into the cache (clearing")
                 print("# the cache would break a direct path). For a faster, pinned setup,")
+                print(f"# pinned to v{PACK_VERSION}; re-run mcp-config after upgrading. Or")
                 print("# install globally (npm install -g atlas-agent-pack) or extract the")
                 print("# pack to a stable folder and re-run mcp-config from there.")
             else:

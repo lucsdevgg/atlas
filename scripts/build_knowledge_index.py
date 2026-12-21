@@ -93,8 +93,14 @@ def md_headings(text: str) -> list:
 def _truncate_words(text: str, limit: int) -> str:
     if len(text) <= limit:
         return text
-    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:")
-    return (cut or text[:limit].rstrip()) + "..."
+    window = text[:limit]
+    # Prefer ending at a complete sentence over cutting mid-thought.
+    ends = [m.end() for m in re.finditer(r"[.!?](?=\s|$)", window)]
+    ends = [e for e in ends if e >= 120]
+    if ends:
+        return window[:ends[-1]].strip()
+    cut = window.rsplit(" ", 1)[0].rstrip(" ,;:")
+    return (cut or window.rstrip()) + "..."
 
 
 def md_summary(text: str, limit: int = 320) -> str:

@@ -403,5 +403,54 @@ class TestVerifyAndReadRobustness(PackFixture):
         self.assertIn("Agent Awareness", json.loads(proc.stdout)["content"])
 
 
+class TestBlindTestFixes(PackFixture):
+    """PR #8 blind-test fixes + review follow-ups (2026-12-20)."""
+
+    def _find(self, q):
+        proc = self.cli("skills", "find", q, "--json")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return json.loads(proc.stdout)["results"]
+
+    def test_ranking_keeps_description_only_matches(self):
+        self.assertTrue(self._find("account"))
+        self.assertTrue(self._find("verify"))
+        motion = self._find("motion")
+        self.assertEqual([r["id"] for r in motion], ["motion"])
+
+    def test_json_hints_have_no_broken_python_path(self):
+        proc = self.cli("skills", "list", "--json")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertNotIn("python3 bin/atlas.py", proc.stdout)
+
+    def test_mcp_invalid_area_is_error(self):
+        msg = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+               "params": {"name": "atlas_list", "arguments": {"area": "nao-existe"}}}
+        replies = self.mcp([msg])
+        result = replies[0]["result"]
+        self.assertTrue(result["isError"])
+        self.assertIn("unknown area", result["content"][0]["text"])
+
+    def test_summaries_not_cut_mid_sentence(self):
+        proc = self.cli("list", "--json")
+        entries = json.loads(proc.stdout)
+        bad = [e["id"] for e in entries if e.get("summary", "").endswith("...")]
+        self.assertEqual(bad, [])
+
+    def test_mcp_config_npx_pinned(self):
+        npx_pack = self.tmp / "_npx" / "x" / "node_modules" / "atlas-agent-pack" / "agent-pack"
+        shutil.copytree(self.pack, npx_pack)
+        proc = subprocess.run(
+            [sys.executable, str(npx_pack / "bin" / "atlas.py"), "mcp-config", "--json"],
+            capture_output=True, text=True, timeout=60)
+        cfg = json.loads(proc.stdout)
+        args = cfg["mcpServers"]["atlas"]["args"]
+        self.assertTrue(any(a.startswith("atlas-agent-pack@") for a in args), args)
+
+    def test_help_examples_use_working_hint(self):
+        proc = self.cli("--help")
+        self.assertEqual(proc.returncode, 0)
+        self.assertNotIn("\n  atlas search", proc.stdout)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
