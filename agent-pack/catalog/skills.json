@@ -696,6 +696,48 @@
    "reverify_due": "2027-03-17"
   },
   {
+   "id": "n8n-agent-skills",
+   "name": "n8n-agent-skills",
+   "kind": "router",
+   "title": "n8n-agent-skills — n8n workflow skills for coding agents",
+   "area": "Automation",
+   "category": "engineering",
+   "source_url": "https://github.com/tmolavi/n8n-agent-skills",
+   "repo": "tmolavi/n8n-agent-skills",
+   "origins": [
+    "community"
+   ],
+   "license": "MIT (LICENSE file read at pinned ref, 2026-12-19)",
+   "install_hint": "Inspect https://github.com/tmolavi/n8n-agent-skills first; this pack does not install it. Upstream documents npx skills add tmolavi/n8n-agent-skills.",
+   "summary": "A 16-skill pack that teaches coding agents to design, build, lint, debug and operate n8n workflows: a meta-router plus lifecycle, MCP tooling, expressions, node configuration, code nodes, loops, agents, error handling, credentials security, sub-workflows, binary data, data tables, debugging and production ops. Independent project, not affiliated with n8n GmbH.",
+   "trigger": "Building, debugging or operating an n8n workflow; WhatsApp attendant automation; n8n expressions, nodes, credentials or MCP tooling",
+   "checklist": [
+    "Load the meta-router first and only the narrower skill the task needs",
+    "Validate workflow JSON and connections before activating anything",
+    "Never hardcode secrets in nodes; use n8n credentials",
+    "Test with a difficult-customer script and a burst of simultaneous messages before production",
+    "Keep a human handoff path for closing, payment and complaints"
+   ],
+   "gate": "Workflow validates, survives the difficult-customer and burst tests, and never invents price, stock or payment data.",
+   "risk": "Adds instructions, hooks and plugin manifests into agent skill directories and can drive a live n8n instance through MCP/API credentials; review the repo, hooks and credential scope before installing.",
+   "keywords": [
+    "n8n",
+    "workflow",
+    "automation",
+    "automacao",
+    "webhook",
+    "whatsapp attendant",
+    "atendente whatsapp",
+    "mcp",
+    "expressions",
+    "nodes"
+   ],
+   "pinned_ref": "b95b94023f09b55438b9cc0141b30e6a3c99d774",
+   "pinned_at": "2026-12-19",
+   "license_verified": "2026-12-19",
+   "reverify_due": "2027-03-19"
+  },
+  {
    "id": "vercel-agent-skills",
    "name": "vercel-labs/agent-skills",
    "kind": "skill",
