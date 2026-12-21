@@ -90,16 +90,37 @@ def md_headings(text: str) -> list:
     return heads
 
 
+def _truncate_words(text: str, limit: int) -> str:
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:")
+    return (cut or text[:limit].rstrip()) + "..."
+
+
 def md_summary(text: str, limit: int = 320) -> str:
-    skip = ("#", ">", "|", "-", "*", "```")
-    for raw in text.splitlines():
+    # Frontmatter is metadata, not prose: leaking raw `description: "..."` or
+    # `title: "..."` lines into list/search output reads as a bug. Prefer the
+    # parsed description when present; otherwise scan the body only.
+    body = text
+    fm = re.match(r"^---\s*\n(.*?)\n---\s*\n?", text, re.S)
+    if fm:
+        body = text[fm.end():]
+        dm = re.search(r"(?m)^description:\s*(.+)$", fm.group(1))
+        if dm:
+            desc = dm.group(1).strip().strip('"').strip("'")
+            if len(desc) > 40:
+                return _truncate_words(desc, limit)
+    skip = ("#", "|", "-", "*", "```")
+    for raw in body.splitlines():
         line = raw.strip()
         if not line or line.startswith(skip):
             continue
-        clean = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
+        if re.match(r"^[A-Za-z_][\w-]*:\s", line):  # stray YAML-ish metadata
+            continue
+        clean = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line.lstrip("> ").strip())
         clean = re.sub(r"[*_`]", "", clean)
         if len(clean) > 40:
-            return clean[:limit].rstrip() + ("..." if len(clean) > limit else "")
+            return _truncate_words(clean, limit)
     return ""
 
 

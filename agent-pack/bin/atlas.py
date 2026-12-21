@@ -231,7 +231,8 @@ ou mas lhe lhes me te eu voce ele ela eles elas nosso nossa
 # (browser demo): the three searches must agree.
 SYNONYMS = {
     "verificacao": ["verification", "verify"], "verificar": ["verify", "verification"],
-    "verification": ["verificacao"], "acessibilidade": ["accessibility"],
+    "verification": ["verificacao"], "acessibilidade": ["accessibility"], "acessivel": ["accessibility", "accessible"],
+    "accessible": ["acessivel", "acessibilidade"],
     "accessibility": ["acessibilidade"], "conscientizacao": ["awareness", "capabilities"],
     "awareness": ["conscientizacao"], "capacidades": ["capabilities", "capability"],
     "memoria": ["memory", "state", "handoff"], "memory": ["memoria"],
@@ -325,16 +326,37 @@ def md_headings(text: str) -> list:
     return heads
 
 
+def _truncate_words(text: str, limit: int) -> str:
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:")
+    return (cut or text[:limit].rstrip()) + "..."
+
+
 def md_summary(text: str, limit: int = 320) -> str:
-    skip = ("#", ">", "|", "-", "*", "```")
-    for raw in text.splitlines():
+    # Frontmatter is metadata, not prose: leaking raw `description: "..."` or
+    # `title: "..."` lines into list/search output reads as a bug. Prefer the
+    # parsed description when present; otherwise scan the body only.
+    body = text
+    fm = re.match(r"^---\s*\n(.*?)\n---\s*\n?", text, re.S)
+    if fm:
+        body = text[fm.end():]
+        dm = re.search(r"(?m)^description:\s*(.+)$", fm.group(1))
+        if dm:
+            desc = dm.group(1).strip().strip('"').strip("'")
+            if len(desc) > 40:
+                return _truncate_words(desc, limit)
+    skip = ("#", "|", "-", "*", "```")
+    for raw in body.splitlines():
         line = raw.strip()
         if not line or line.startswith(skip):
             continue
-        clean = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
+        if re.match(r"^[A-Za-z_][\w-]*:\s", line):  # stray YAML-ish metadata
+            continue
+        clean = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line.lstrip("> ").strip())
         clean = re.sub(r"[*_`]", "", clean)
         if len(clean) > 40:
-            return clean[:limit].rstrip() + ("..." if len(clean) > limit else "")
+            return _truncate_words(clean, limit)
     return ""
 
 
@@ -559,15 +581,29 @@ def api_find_skills(pack: Path, query: str) -> dict:
     scored = []
     for s in skills:
         name_words = set(tokenize(s.get("name", "") + " " + s.get("id", "")))
+        kw_words = set(tokenize(" ".join(s.get("keywords", []))))
         hay_words = set(tokenize(" ".join([
-            s.get("name", ""), s.get("title", ""), s.get("summary", ""),
+            s.get("title", ""), s.get("summary", ""),
             s.get("trigger", ""), s.get("area", ""),
-            " ".join(s.get("keywords", [])),
         ])))
-        score = sum(4 if t in name_words else 2 if t in hay_words else 0 for t in tokens)
+        score = 0
+        matched = []
+        for t in tokens:
+            if t in name_words:
+                score += 8; matched.append("name")
+            elif t in kw_words:
+                score += 3; matched.append("keywords")
+            elif t in hay_words:
+                score += 1; matched.append("description")
         if score > 0:
-            scored.append(dict(s, score=score))
+            scored.append(dict(s, score=score, matched_in=sorted(set(matched))))
     scored.sort(key=lambda s: (-s["score"], s["id"]))
+    # Cut clearly tangential hits: a passing mention in a description should
+    # not sit next to an exact name match. Keep anything reasonably close to
+    # the top score so fuzzy discovery still works when nothing matches well.
+    if scored:
+        floor = max(2, scored[0]["score"] * 0.4)
+        scored = [s for s in scored if s["score"] >= floor]
     return {"policy": SKILLS_POLICY, "query": query, "results": scored}
 
 
@@ -632,19 +668,40 @@ def emit(payload, as_json: bool):
         print(payload)
 
 
+
+def cli_hint() -> str:
+    """The command form that actually works for how this copy was reached.
+
+    Hints hardcoding `python3 bin/atlas.py` are broken for npm users: someone
+    who arrived via `npx -p atlas-agent-pack atlas` has no bin/atlas.py in the
+    current folder. Detect the npm/npx layout from the pack path; otherwise
+    point at this script relative to the current directory when possible.
+    """
+    parts = PACK_ROOT.parts
+    if "_npx" in parts or "node_modules" in parts:
+        return "npx -p atlas-agent-pack atlas"
+    script = Path(__file__).resolve()
+    try:
+        rel = script.relative_to(Path.cwd().resolve())
+        return f"python3 {rel.as_posix()}"
+    except ValueError:
+        return f"python3 {script}"
+
+
 def print_search(results: list, query: str, index: dict):
     print(f'{len(results)} result(s) for "{query}" · pack v{index.get("version", PACK_VERSION)} · snapshot {index.get("generated", SNAPSHOT_DATE)}\n')
     for i, e in enumerate(results, 1):
         print(f"[{i}] {e['id']}  (score {e['score']}, area {e.get('area', '?')})")
         print(f"    title: {e.get('title', '')}")
-        if e.get("summary"):
-            print(f"    {e['summary']}")
+        summary = e.get("summary") or ""
+        if summary and not normalize(summary).startswith(normalize(e.get("title", ""))[:40]):
+            print(f"    {summary}")
         print(f"    path:  {e['path']}")
         if e.get("sources"):
             print(f"    sources: {', '.join(e['sources'][:3])}")
-        print(f"    read:  python3 bin/atlas.py read {e['id']}\n")
+        print(f"    read:  {cli_hint()} read {e['id']}\n")
     if not results:
-        print("No matches. Try broader terms, or: python3 bin/atlas.py list")
+        print(f"No matches. Try broader terms, or: {cli_hint()} list")
 
 
 def print_skills(payload: dict):
@@ -653,11 +710,14 @@ def print_skills(payload: dict):
         local = s.get("kind") in ("protocol", "atlas-skill", "profession")
         heading = s.get("title") if local else f"{s.get('name')} — {s.get('title')}"
         print(f"- {heading}{'  [ATLAS original]' if local else ''}")
+        if s.get("matched_in"):
+            print(f"    matched: {', '.join(s['matched_in'])} (score {s.get('score')})")
         print(f"    source:  {s.get('source_url')}")
         print(f"    license: {s.get('license')}")
         print(f"    risk:    {s.get('risk')}")
         label = "use (nothing to install)" if local else "install (verify first, approval needed)"
-        print(f"    {label}: {s.get('install_hint')}\n")
+        hint = str(s.get('install_hint') or "").replace("python3 bin/atlas.py", cli_hint())
+        print(f"    {label}: {hint}\n")
     if not payload["results"]:
         print("No catalog match. Use the ecosystem search (e.g. `npx skills find <query>`) if your host allows it, then inspect the original repo.")
 
@@ -687,27 +747,37 @@ def print_verify(result: dict) -> int:
 # ---------------------------------------------------------------------------
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="atlas.py", description="ATLAS local read-only query CLI (stdlib only).", epilog=__doc__)
+    p = argparse.ArgumentParser(
+        prog="atlas",
+        description="ATLAS local read-only query CLI (stdlib only). It retrieves pack\n"
+                    "content for an agent to read; it is not a chatbot.",
+        epilog="Every command accepts --json.\n"
+               "First step example:\n"
+               "  atlas search \"skill discovery\"\n"
+               "  atlas skills find motion\n"
+               "  atlas list --area protocol",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     p.add_argument("--pack", default=None, help="agent-pack root (default: the pack containing this script)")
     sub = p.add_subparsers(dest="command", required=True)
 
-    def base(name):
-        sp = sub.add_parser(name)
+    def base(name, help_text=None):
+        sp = sub.add_parser(name, help=help_text)
         sp.add_argument("--json", action="store_true", help="machine-readable output")
         sp.add_argument("--pack", default=None, help=argparse.SUPPRESS)
         return sp
 
-    sp = base("list"); sp.add_argument("--area", default=None)
-    sp = base("search"); sp.add_argument("query"); sp.add_argument("--limit", type=int, default=8); sp.add_argument("--area", default=None)
-    sp = base("read"); sp.add_argument("ref")
-    sp = base("sources")
-    sp = base("verify")
-    sp = base("mcp-config")
+    sp = base("list", "list indexed pack entries (--area to filter)"); sp.add_argument("--area", default=None)
+    sp = base("search", "ranked search over the local knowledge index"); sp.add_argument("query"); sp.add_argument("--limit", type=int, default=8); sp.add_argument("--area", default=None)
+    sp = base("read", "print one entry's full Markdown"); sp.add_argument("ref")
+    sp = base("sources", "list registered external sources and licenses")
+    sp = base("verify", "structural self-check of the pack")
+    sp = base("mcp-config", "print an MCP client config for the local stdio server")
     sp.add_argument("--absolute", action="store_true", help="emit this machine's absolute server path (the default; kept for compatibility)")
     sp.add_argument("--relative", action="store_true", help="emit a relative server path plus cwd, for hosts that honor cwd")
-    sp = base("version")
+    sp = base("version", "print pack version and snapshot date")
 
-    sp = sub.add_parser("skills")
+    sp = sub.add_parser("skills", help="search/list the vetted external-skill catalog (discovery only)")
     sp.add_argument("--json", action="store_true")
     sp.add_argument("--pack", default=None, help=argparse.SUPPRESS)
     ssub = sp.add_subparsers(dest="skills_command", required=True)
@@ -722,7 +792,36 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
+
+def valid_areas(pack: Path) -> list:
+    return sorted({e.get("area", "") for e in load_index(pack)["entries"] if e.get("area")})
+
+
+def check_area(pack: Path, area) -> bool:
+    """True when the filter matches something; prints a clear error otherwise.
+
+    A typo'd --area used to return "0 pack entries" with exit 0, which reads
+    as success. Silent-empty is worse than an error for an agent caller.
+    """
+    if not area:
+        return True
+    areas = valid_areas(pack)
+    if any(a.startswith(area) for a in areas):
+        return True
+    print(f"error: unknown area '{area}'. Valid areas: {', '.join(areas)}", file=sys.stderr)
+    return False
+
+
 def main(argv=None) -> int:
+    if argv is None:
+        argv = sys.argv[1:]
+    if not argv:
+        parser = build_parser()
+        parser.print_usage(sys.stderr)
+        print("\nNo command given. First step example:", file=sys.stderr)
+        print(f'  {cli_hint()} search "skill discovery"', file=sys.stderr)
+        print(f"  {cli_hint()} --help", file=sys.stderr)
+        return 2
     args = build_parser().parse_args(argv)
     pack = Path(args.pack or getattr(args, "pack", None) or default_pack()).resolve()
     if not pack.is_dir():
@@ -730,6 +829,8 @@ def main(argv=None) -> int:
         return 2
 
     if args.command == "list":
+        if not check_area(pack, getattr(args, "area", None)):
+            return 2
         payload = api_list(pack, getattr(args, "area", None))
         if args.json:
             emit(payload, True)
@@ -742,6 +843,8 @@ def main(argv=None) -> int:
         return 0
 
     if args.command == "search":
+        if not check_area(pack, getattr(args, "area", None)):
+            return 2
         results = api_search(pack, args.query, limit=args.limit, area=args.area)
         if args.json:
             emit(results, True)
@@ -756,7 +859,7 @@ def main(argv=None) -> int:
             print(f"error: {exc}", file=sys.stderr)
             return 2
         except KeyError:
-            print(f"error: no pack entry matches '{args.ref}'. Try: python3 bin/atlas.py list", file=sys.stderr)
+            print(f"error: no pack entry matches '{args.ref}'. Try: {cli_hint()} list", file=sys.stderr)
             return 2
         if args.json:
             emit(entry, True)
@@ -795,9 +898,15 @@ def main(argv=None) -> int:
         # config that silently points nowhere is worse than a machine-specific
         # one the user can see and edit. --relative opts into the portable
         # form for hosts known to honor cwd.
+        in_npx_cache = "_npx" in pack.parts
         if args.relative:
             server = {"command": "python3", "args": ["bin/atlas-mcp.py"],
                       "cwd": "<absolute path to your extracted agent-pack>"}
+        elif in_npx_cache:
+            # A config pointing into ~/.npm/_npx breaks the day the cache is
+            # cleared. Resolve through npx instead: slower to start, but the
+            # config stays valid.
+            server = {"command": "npx", "args": ["-y", "-p", "atlas-agent-pack", "atlas-mcp"]}
         else:
             server = {"command": "python3", "args": [str(pack / "bin" / "atlas-mcp.py")]}
         cfg = {"mcpServers": {"atlas": server}}
@@ -810,11 +919,17 @@ def main(argv=None) -> int:
             if args.relative:
                 print("\n# Replace <absolute path to your extracted agent-pack> with the folder")
                 print("# that contains bin/, knowledge/, protocols/. Only for hosts honoring cwd.")
+            elif in_npx_cache:
+                print("\n# WARNING: this copy lives in the npx cache, so the config above")
+                print("# resolves through npx instead of pointing into the cache (clearing")
+                print("# the cache would break a direct path). For a faster, pinned setup,")
+                print("# install globally (npm install -g atlas-agent-pack) or extract the")
+                print("# pack to a stable folder and re-run mcp-config from there.")
             else:
                 print(f"\n# Absolute path resolved on this machine ({pack}).")
                 print("# Re-run on the machine where the pack lives if you move it.")
             print("# Read-only local server over stdio. If the host does not support MCP,")
-            print("# use bin/atlas.py or the Markdown files directly.")
+            print(f"# use `{cli_hint()}` or the Markdown files directly.")
         return 0
 
     if args.command == "version":
