@@ -104,7 +104,8 @@ git -C /tmp/up-&lt;name&gt; diff &lt;old-pinned_ref&gt;..HEAD --stat   # needs b
  their freshness is the pack version itself.
 </li></ul>
 <h2 id="what-this-protocol-does-not-do">What this protocol does not do</h2>
-<ul><li>It does not install, execute, update, or endorse upstream code.
+<ul><li>It does not execute, update, or endorse upstream code. Installing happens
+ only through <code>atlas install</code>, at the pinned ref recorded here.
 </li><li>It does not override a deliberate owner pin (an older ref kept on purpose):
  record the reason in <code>license</code> or the CHANGELOG instead of &quot;fixing&quot; it.
 </li><li>It does not make a passing check a quality verdict. Fresh means &quot;we looked at

@@ -317,13 +317,14 @@
         "atlas",
         "only",
         "skills",
+        "never",
         "task",
         "user",
         "agents",
-        "before",
-        "never",
+        "catalog",
         "research",
         "agent",
+        "before",
         "guidance",
         "evidence",
         "knowledge",
@@ -333,7 +334,6 @@
         "verification",
         "action",
         "available",
-        "catalog",
         "consult",
         "data",
         "discovery",
@@ -342,6 +342,7 @@
         "local",
         "optional",
         "pack",
+        "pinned",
         "project",
         "report",
         "search",
@@ -350,8 +351,7 @@
         "workspace",
         "capabilities",
         "check",
-        "claim",
-        "compact"
+        "claim"
       ],
       "headings": [
         "Start here",
@@ -487,20 +487,18 @@
         "json",
         "source",
         "sources",
+        "catalog",
+        "install",
         "protocols",
         "server",
         "user",
-        "catalog",
-        "discovery",
         "files",
         "markdown",
-        "party",
         "platform",
         "python3",
         "remote",
         "review",
         "support",
-        "third",
         "verify",
         "account",
         "copy",
@@ -509,7 +507,9 @@
         "execute",
         "file",
         "find",
-        "generated"
+        "generated",
+        "hosted",
+        "optional"
       ],
       "headings": [
         "Local-first runtime",
@@ -4789,6 +4789,7 @@
         "evidence",
         "owner",
         "read",
+        "atlas",
         "changelog",
         "check",
         "clone",
@@ -4796,7 +4797,6 @@
         "head",
         "moved",
         "name",
-        "atlas",
         "bump",
         "claim",
         "guidance",
@@ -4813,11 +4813,11 @@
         "external",
         "failed",
         "github",
+        "installing",
         "line",
         "pack",
         "quality",
-        "repo",
-        "still"
+        "repo"
       ],
       "headings": [
         "The law",
@@ -5846,7 +5846,7 @@
         "author"
       ],
       "license": "MIT (LICENSE file verified 2026-12-17 at pinned ref; upstream parts keep own licenses — see repo ATTRIBUTION.md)",
-      "install_hint": "Inspect https://github.com/lucsdevgg/theskill first; this pack does not install it.",
+      "install_hint": "atlas install theskill",
       "summary": "Router of narrower craft sub-skills: craftsmanship, review, test-craft, stop-slop, and commit hygiene.",
       "trigger": "Code refactoring, writing automated test suites, code review",
       "checklist": [
@@ -5886,7 +5886,7 @@
         "author"
       ],
       "license": "MIT (LICENSE file verified 2026-12-17 at pinned ref; upstream parts keep own licenses — see repo ATTRIBUTION.md)",
-      "install_hint": "Inspect https://github.com/lucsdevgg/research first; this pack does not install it.",
+      "install_hint": "atlas install research",
       "summary": "Structured research lifecycle: Frame, Plan, Gather, Verify, Synthesize, Deliver, with cited claims.",
       "trigger": "Competitor reviews, benchmark data, technical architecture decisions",
       "checklist": [
@@ -5925,7 +5925,7 @@
         "author"
       ],
       "license": "MIT (LICENSE file verified 2026-12-17 at pinned ref; upstream parts keep own licenses — see repo ATTRIBUTION.md)",
-      "install_hint": "Inspect https://github.com/lucsdevgg/design first; this pack does not install it.",
+      "install_hint": "atlas install design",
       "summary": "A visual-craft workflow for critique, creation, and restyling; see the upstream skill for exact modes.",
       "trigger": "Landing pages, application design systems, typographic scales",
       "checklist": [
@@ -5964,7 +5964,7 @@
         "author"
       ],
       "license": "MIT (LICENSE file verified 2026-12-17 at pinned ref; upstream parts keep own licenses — see repo ATTRIBUTION.md)",
-      "install_hint": "Inspect https://github.com/lucsdevgg/motion first; this pack does not install it.",
+      "install_hint": "atlas install motion",
       "summary": "Code-driven micro-interactions, canvas graphics, and transitions with accessibility gates.",
       "trigger": "Interactive flourishes, canvas charts, page transitions",
       "checklist": [
@@ -6002,7 +6002,7 @@
         "community"
       ],
       "license": "Apache-2.0 (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/pbakaus/impeccable first; this pack does not install it.",
+      "install_hint": "atlas install impeccable",
       "summary": "A design vocabulary for agents: steer with polish and bolder, review with critique and audit, catch generic/AI-looking layouts before shipping. ATLAS adapts the critique habit, not the text.",
       "trigger": "Design critique, generic-layout audit, 'looks AI-made', polish pass before shipping",
       "checklist": [
@@ -6028,7 +6028,8 @@
       "pinned_ref": "71fe3b32d1ecbef3dd3bc081d559de5b2d584f37",
       "pinned_at": "2026-12-17",
       "license_verified": "2026-12-17",
-      "reverify_due": "2027-03-17"
+      "reverify_due": "2027-03-17",
+      "recommended": true
     },
     {
       "id": "ui-ux-pro-max",
@@ -6043,7 +6044,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/nextlevelbuilder/ui-ux-pro-max-skill first; this pack does not install it.",
+      "install_hint": "atlas install ui-ux-pro-max",
       "summary": "A large searchable design-intelligence pack: product-type rules, style/palette/type data and numeric checks. ATLAS adapted the rule-priority order, the numeric gates and the searchable-data idea.",
       "trigger": "Choosing a visual direction for a product type; palettes, font pairing, rule priority for UI decisions",
       "checklist": [
@@ -6068,7 +6069,8 @@
       "pinned_ref": "b8120d26abb98dd435d8fdc47f780e44475b357b",
       "pinned_at": "2026-12-17",
       "license_verified": "2026-12-17",
-      "reverify_due": "2027-03-17"
+      "reverify_due": "2027-03-17",
+      "recommended": true
     },
     {
       "id": "find-skills",
@@ -6083,7 +6085,7 @@
         "vercel"
       ],
       "license": "MIT (repository LICENSE read at pinned ref, 2026-12-17)",
-      "install_hint": "npx skills add vercel-labs/skills --skill find-skills  # verify current syntax upstream before use",
+      "install_hint": "atlas install find-skills",
       "summary": "Meta-skill to discover and install external agent skills through the Skills CLI ecosystem; ordinary how-to questions that need no new capability are skipped.",
       "trigger": "User asks to find or install a skill, whether one exists for a task, or wants to extend agent capabilities with skills",
       "checklist": [
@@ -6123,7 +6125,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/obra/superpowers first; this pack does not install it.",
+      "install_hint": "atlas install superpowers",
       "summary": "An agentic methodology pack: brainstorm before building, write plans with exact files, implement in subagent-sized tasks, red-green TDD, systematic debugging, verification before completion, isolated worktrees. ATLAS adapts the discipline, not the text.",
       "trigger": "Multi-step feature work, TDD, debugging a failure, planning before code, isolating work in a branch",
       "checklist": [
@@ -6150,7 +6152,8 @@
       "pinned_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "pinned_at": "2026-12-17",
       "license_verified": "2026-12-17",
-      "reverify_due": "2027-03-17"
+      "reverify_due": "2027-03-17",
+      "recommended": true
     },
     {
       "id": "n8n-agent-skills",
@@ -6165,7 +6168,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-19)",
-      "install_hint": "Inspect https://github.com/tmolavi/n8n-agent-skills first; this pack does not install it. Generic installers fetch the latest HEAD, not the audited pinned ref — install only the pinned ref after review.",
+      "install_hint": "atlas install n8n-agent-skills",
       "summary": "A 16-skill pack that teaches coding agents to design, build, lint, debug and operate n8n workflows: a meta-router plus lifecycle, MCP tooling, expressions, node configuration, code nodes, loops, agents, error handling, credentials security, sub-workflows, binary data, data tables, debugging and production ops. Independent project, not affiliated with n8n GmbH.",
       "trigger": "Building, debugging or operating an n8n workflow; WhatsApp attendant automation; n8n expressions, nodes, credentials or MCP tooling",
       "checklist": [
@@ -6192,7 +6195,8 @@
       "pinned_ref": "b95b94023f09b55438b9cc0141b30e6a3c99d774",
       "pinned_at": "2026-12-19",
       "license_verified": "2026-12-19",
-      "reverify_due": "2027-03-19"
+      "reverify_due": "2027-03-19",
+      "recommended": true
     },
     {
       "id": "vercel-agent-skills",
@@ -6207,7 +6211,7 @@
         "vercel"
       ],
       "license": "MIT (repository LICENSE verified 2026-11-28)",
-      "install_hint": "npx skills add vercel-labs/agent-skills  # verify current syntax upstream before use",
+      "install_hint": "atlas install vercel-agent-skills",
       "summary": "Official collection covering React/Next.js patterns, deployment, and UI audit workflows.",
       "trigger": "Next.js or Vercel deployment work, React component architecture, UI audits",
       "checklist": [
@@ -6245,7 +6249,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/twostraws/SwiftUI-Agent-Skill first; this pack does not install it.",
+      "install_hint": "atlas install swiftui-pro",
       "summary": "SwiftUI review and writing skill (Paul Hudson, swiftui-pro 2.0.0): checks deprecated API, view/modifier/animation cost, data flow, navigation, HIG-aligned design, resizability (iPad multitasking and folding iPhone Duo), Dynamic Type/VoiceOver/Reduce Motion, localization, performance and code hygiene, loading only the relevant references.",
       "trigger": "Reading, writing or reviewing SwiftUI code: modern APIs, layout, navigation, accessibility, localization or performance review",
       "checklist": [
@@ -6286,7 +6290,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/AvdLee/Swift-Concurrency-Agent-Skill first; this pack does not install it.",
+      "install_hint": "atlas install swift-concurrency",
       "summary": "Diagnoses Swift Concurrency issues, refactors callback-based code to async/await and guides Swift 6 migration: tasks, actors, @MainActor, Sendable, data races, cancellation, continuations and compiler/linter diagnostics — always reading the project's Swift language mode and strict-concurrency level first.",
       "trigger": "Data-race warnings, @MainActor/Sendable diagnostics, async/await refactors, Swift 6 migration, task cancellation or continuation bugs",
       "checklist": [
@@ -6328,7 +6332,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/twostraws/SwiftData-Agent-Skill first; this pack does not install it.",
+      "install_hint": "atlas install swiftdata-pro",
       "summary": "Writes, reviews and improves SwiftData code using modern APIs: core rules, safe predicates, CloudKit constraints, iOS 18+ indexing and iOS 26+ class inheritance, on Swift 6.2 concurrency — loading only the reference files the task needs.",
       "trigger": "Reading, writing or reviewing SwiftData code: @Model, ModelContainer, predicates, relationships, migrations or CloudKit sync",
       "checklist": [
@@ -6368,7 +6372,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/twostraws/Swift-Testing-Agent-Skill first; this pack does not install it.",
+      "install_hint": "atlas install swift-testing-pro",
       "summary": "Writes, reviews and migrates tests to Swift Testing: struct suites, #expect/#require, async tests, confirmations, time limits, actor isolation, traits, exit tests and attachments; XCTest stays for UI tests.",
       "trigger": "Writing or reviewing Swift unit/integration tests, migrating from XCTest, async tests, confirmations or test scopes",
       "checklist": [
@@ -6407,7 +6411,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/AvdLee/Xcode-Build-Optimization-Agent-Skill first; this pack does not install it.",
+      "install_hint": "atlas install xcode-build-optimization",
       "summary": "Recommend-first Xcode build optimization: an orchestrator coordinates five specialist skills (benchmark, compilation analyzer, project analyzer, SPM analyzer, build fixer) around wall-clock build time, with over 40 checks and a plan written to .build-benchmark/optimization-plan.md. Nothing changes until the developer approves.",
       "trigger": "Slow Xcode clean or incremental builds, a full build audit, compile hotspots, project settings or Swift Package Manager overhead",
       "checklist": [
@@ -6448,7 +6452,7 @@
         "community"
       ],
       "license": "MIT (LICENSE.md read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/conorluddy/ios-simulator-skill first; this pack does not install it.",
+      "install_hint": "atlas install ios-simulator-skill",
       "summary": "Builds, tests and drives iOS apps in the Simulator with 31 token-efficient scripts: accessibility-driven navigation by label, screenshots and visual diffs, accessibility audits, log reading and hang diagnosis, and simulator management (boot, erase, permissions, location, push, appearance). macOS only.",
       "trigger": "Build or test an Xcode project, launch an app on the Simulator, tap/type/swipe by accessibility label, take screenshots, audit accessibility, read logs or manage simulators",
       "checklist": [
@@ -6489,7 +6493,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/safaiyeh/app-store-review-skill first; this pack does not install it.",
+      "install_hint": "atlas install app-store-review",
       "summary": "Evaluates iOS, macOS, tvOS, watchOS and visionOS code (Swift, Objective-C, React Native, Expo) against Apple's App Store Review Guidelines: risk-ranked rejection patterns, rule files and a pre-submission checklist. Guidelines current through the October 2026 update.",
       "trigger": "Preparing an App Store submission, auditing rejection risk, privacy/ATT, payments/StoreKit, account deletion or review-guideline compliance",
       "checklist": [
@@ -6530,7 +6534,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/CarlosZiegler/apple-hig-skills first; this pack does not install it.",
+      "install_hint": "atlas install apple-hig-skills",
       "summary": "21 focused Apple Human Interface Guidelines design skills (iOS, iPadOS, macOS, watchOS, tvOS, visionOS and web adaptations) over 158 HIG topic references: principles, iOS screen structure, typography/color/materials, navigation, controls, accessibility, privacy, commerce, AI and more. Independent community synthesis, not endorsed by Apple.",
       "trigger": "Designing or reviewing an iPhone or Apple-platform interface against HIG: navigation, controls, typography, materials, accessibility, permissions or alerts",
       "checklist": [
@@ -6572,7 +6576,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/YordiLorenzo/liquid-glass-skills first; this pack does not install it.",
+      "install_hint": "atlas install liquid-glass-skills",
       "summary": "Liquid Glass design skills for SwiftUI, UIKit and AppKit on iOS 26+/macOS 26 Tahoe through iOS 27/macOS 27: availability-gated glassEffect variants, GlassEffectContainer, toolbar and tab bar glass, pre-26 Material fallbacks, Reduce Transparency/Increase Contrast behavior, plus companion liquid-glass-motion and apple-motion-feel skills.",
       "trigger": "Implementing, reviewing or migrating to Liquid Glass on Apple platforms: glassEffect, toolbar/tab bar glass, pre-26 fallbacks, glass morphing and transitions",
       "checklist": [
@@ -6615,7 +6619,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/heyimjames/ios-design-skills first; this pack does not install it.",
+      "install_hint": "atlas install ios-design-skills",
       "summary": "Five opinionated iOS/macOS design-engineering skills for native Swift/SwiftUI: interaction primitives (Home/Lock Screen widgets, Live Activities, Dynamic Island, Control Center controls, haptics, App Intents), camera and photos, chat and messaging, macOS app design and 'the final 5 percent' polish.",
       "trigger": "Building or polishing native iOS surfaces: WidgetKit, Live Activities, Dynamic Island, haptics, camera/photo flows, chat UI or final visual polish",
       "checklist": [
@@ -6658,7 +6662,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/Livsy90/iOS-Performance-Agent-Skills first; this pack does not install it.",
+      "install_hint": "atlas install ios-performance-skills",
       "summary": "Six performance skills for iOS apps: launch (cold/warm/prewarmed), profiling workflows (Instruments, XCTest metrics, MetricKit, signposts), perceived performance, SwiftUI update/invalidation behavior, Swift Concurrency performance and Swift runtime costs.",
       "trigger": "Slow launch, scroll hitches, SwiftUI invalidation/body cost, main-actor stalls, allocation/ARC costs or interpreting Instruments and MetricKit data",
       "checklist": [
@@ -6699,7 +6703,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-17)",
-      "install_hint": "Inspect https://github.com/rgmez/apple-accessibility-skills first; this pack does not install it.",
+      "install_hint": "atlas install apple-accessibility-skills",
       "summary": "Three accessibility auditor skills for Apple UI frameworks (SwiftUI, UIKit, AppKit): VoiceOver semantics, Dynamic Type, keyboard/focus, Switch Control, Voice Control and custom controls, returning P0/P1/P2 findings with patch-ready fixes and manual verification steps.",
       "trigger": "Reviewing or fixing accessibility in SwiftUI, UIKit or AppKit: VoiceOver labels, Dynamic Type, focus order, contrast or custom controls",
       "checklist": [
@@ -7250,7 +7254,7 @@
         "author"
       ],
       "license": "MIT (LICENSE file verified 2026-12-17 at pinned ref; upstream parts keep own licenses — see repo ATTRIBUTION.md)",
-      "install_hint": "Inspect https://github.com/lucsdevgg/reversing first; this pack does not install it.",
+      "install_hint": "atlas install reversing",
       "summary": "TRIAGE/DEEP-DIVE/SOLVE modes for compiled, packed or virtualized targets; evidence-grade reporting.",
       "trigger": "CTF binaries, APK/firmware/protocol analysis, decompilation, anti-debug",
       "checklist": [
@@ -7288,7 +7292,7 @@
         "author"
       ],
       "license": "MIT (LICENSE file verified 2026-12-17 at pinned ref; upstream parts keep own licenses — see repo ATTRIBUTION.md)",
-      "install_hint": "Inspect https://github.com/lucsdevgg/projects first; this pack does not install it.",
+      "install_hint": "atlas install projects",
       "summary": "Intake, decisions, scaffold and memory/handoff tracks; done only when it builds, boots and tests.",
       "trigger": "New app/repo/scaffold, stack choice, project setup",
       "checklist": [
@@ -7325,7 +7329,7 @@
         "author"
       ],
       "license": "MIT (LICENSE file verified 2026-12-17 at pinned ref; upstream parts keep own licenses — see repo ATTRIBUTION.md)",
-      "install_hint": "Inspect https://github.com/lucsdevgg/security first; this pack does not install it.",
+      "install_hint": "atlas install security",
       "summary": "WRITE-SECURE/AUDIT/HACK-ME (own localhost only) modes. NOTE: skill still cites OWASP Top 10:2021; Atlas formation uses 2025 — prefer formation categories until skill updates.",
       "trigger": "Audit/harden web apps, auth, payments, secrets, pre-deploy",
       "checklist": [
@@ -7362,7 +7366,7 @@
         "author"
       ],
       "license": "MIT (LICENSE file verified 2026-12-17 at pinned ref; upstream parts keep own licenses — see repo ATTRIBUTION.md)",
-      "install_hint": "Inspect https://github.com/lucsdevgg/threed first; this pack does not install it.",
+      "install_hint": "atlas install threed",
       "summary": "Craft + toolbox tracks: manifold geometry, Blender headless, CAD, glTF budgets, print readiness.",
       "trigger": "3D model, Blender, mesh repair, export for web/Unity/print",
       "checklist": [
@@ -7399,7 +7403,7 @@
         "author"
       ],
       "license": "MIT (LICENSE file verified 2026-12-17 at pinned ref; upstream parts keep own licenses — see repo ATTRIBUTION.md)",
-      "install_hint": "Inspect https://github.com/lucsdevgg/video first; this pack does not install it.",
+      "install_hint": "atlas install video",
       "summary": "Craft + pipeline + generated-motion tracks: word-timestamp EDL, ffmpeg, loudnorm, captions, delivery specs.",
       "trigger": "Cut/shorts/captions/color/audio-normalize/reframe/export",
       "checklist": [
@@ -7558,7 +7562,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-20)",
-      "install_hint": "Inspect https://github.com/DietrichGebert/ponytail first; this pack does not install it. Upstream INSTALL.md documents per-host plugin installs; generic installers fetch the latest HEAD, not the audited pinned ref — install only the pinned ref after review.",
+      "install_hint": "atlas install ponytail",
       "summary": "A 7-skill pack that makes coding agents behave like a lazy senior dev: question whether the task needs to exist (YAGNI), reuse what the codebase already has, reach for the standard library and native platform features before custom code or new dependencies, and ship the smallest change that fully works. Main ponytail skill (lite/full/ultra levels) plus ponytail-review, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help and ponytail-task-to-pr. Never cuts validation, error handling, security or accessibility.",
       "trigger": "Any coding task where simpler is better; over-engineering, bloat, unnecessary dependencies; YAGNI, simplest solution, be lazy; reviewing a diff or auditing a repo for code that should not exist",
       "checklist": [
@@ -7586,7 +7590,8 @@
       "pinned_ref": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
       "pinned_at": "2026-12-20",
       "license_verified": "2026-12-20",
-      "reverify_due": "2027-03-20"
+      "reverify_due": "2027-03-20",
+      "recommended": true
     },
     {
       "id": "goal-loop",
@@ -7601,7 +7606,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-22)",
-      "install_hint": "Inspect https://github.com/davidondrej/skills/tree/main/skills/goal-loop first; this pack does not install it. Generic installers fetch the latest HEAD, not the audited pinned ref — install only the pinned ref after review.",
+      "install_hint": "atlas install goal-loop",
       "summary": "Draft and explain persistent /goal loops (plan, act, test, review, iterate) with a five-part contract: objective, constraints, validation command, verifiable stop condition and documentation. Goal enforces a contract through verification; it is not a budget command or safety boundary.",
       "trigger": "Setting up long-running autonomous agent work; /goal or Ralph loop; monitoring or troubleshooting a goal loop; trabalho autonomo longo com condicao de parada",
       "checklist": [
@@ -7641,7 +7646,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-22)",
-      "install_hint": "Inspect https://github.com/aniketpanjwani/skills/tree/main/skills/agent-workflows/goal-contract first; this pack does not install it. Generic installers fetch the latest HEAD, not the audited pinned ref — install only the pinned ref after review.",
+      "install_hint": "atlas install goal-contract",
       "summary": "Turn a rough intent, plan or weak /goal text into a durable completion contract: outcome, verification surface, constraints, boundaries, iteration rule and blocked stop. Draft, critique or refine; never activate a Goal without explicit user request.",
       "trigger": "Creating, strengthening or judging a Codex/Claude Code goal; turning a plan into a goal; multi-turn work contract; contrato de objetivo verificavel",
       "checklist": [
@@ -7681,7 +7686,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-22)",
-      "install_hint": "Inspect https://github.com/vosslab/vosslab-skills/tree/main/skills/planning/make-goal first; this pack does not install it. Generic installers fetch the latest HEAD, not the audited pinned ref — install only the pinned ref after review.",
+      "install_hint": "atlas install make-goal",
       "summary": "Distill an existing plan file into a concise outcome-only goal: finished result in present tense, positive phrasing, plan named as primary source. An agent given steps optimizes steps; given the destination it optimizes the destination.",
       "trigger": "Starting long-running agent work from a plan file; writing a short /goal from a plan; destilar plano em objetivo",
       "checklist": [
@@ -7721,7 +7726,7 @@
         "community"
       ],
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-22)",
-      "install_hint": "Inspect https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/goal-draft first; this pack does not install it. Generic installers fetch the latest HEAD, not the audited pinned ref — install only the pinned ref after review.",
+      "install_hint": "atlas install goal-draft",
       "summary": "Turn fuzzy intention into a /goal condition an independent evaluator can judge from transcript evidence: one Outcome, numbered binary Done-when checks, Must-not guardrails, Budget, On-block protocol and Context. Explicit invocation only; writes the condition, never sets the Goal or starts work. Adapted upstream from qwen-code (Apache-2.0); repo license MIT read at pin.",
       "trigger": "Drafting or tightening a /goal condition; evaluator-judged completion; condicao de conclusao julgavel por evidencia",
       "checklist": [

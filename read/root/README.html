@@ -42,7 +42,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <p><a href="README.pt-BR.html">Português</a></p>
 <p><img src="../../assets/social-preview.png" alt="ATLAS — a knowledge guide for AI agents"></p>
 <p>A local-first orientation layer for AI agents: a portable knowledge pack plus a static site that explains it.</p>
-<p>ATLAS is <strong>not</strong> a chatbot, not a model, and not a service. It is a set of Markdown files, a read-only Python CLI, and an optional local MCP server that help an agent decide what to look up, where to trust, and how to verify its own work. The agent you already use stays in control.</p>
+<p>ATLAS is <strong>not</strong> a chatbot, not a model, and not a service. It is a set of Markdown files, a Python CLI, and an optional local MCP server that help an agent decide what to look up, where to trust, and how to verify its own work, plus a vetted skill catalog the CLI installs for real: <code>atlas install --recommended</code> fetches the core set (impeccable, ui-ux-pro-max, superpowers, ponytail, n8n-agent-skills) at the exact audited pinned ref of each entry, never latest HEAD. The agent you already use stays in control.</p>
 <p><strong>See it:</strong> https://atlas-lg.vercel.app (or open <code>index.html</code> directly). <strong>How it works:</strong> <a href="HOW-IT-WORKS.html">HOW-IT-WORKS.md</a> — the mechanism, and its weak points. <strong>Point an agent here:</strong> copy the phrase in <a href="BOOTSTRAP.html"><code>BOOTSTRAP.md</code></a> — one entry (<code>AGENTS.md</code>) for Claude Code, Codex, Gemini, a custom harness, or a web agent via <a href="../../llms.txt"><code>llms.txt</code></a>. <strong>Get the pack:</strong> download the repository archive from GitHub (Code → Download ZIP), clone it (the pack is the <code>agent-pack/</code> folder), or use the npm package — <code>npx -p atlas-agent-pack atlas version</code> or <code>npm install -g atlas-agent-pack</code>. No account, no build.</p>
 <h2 id="what-is-in-here">What is in here</h2>
 <div class="table-wrap"><table><thead><tr>
@@ -68,11 +68,14 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <blockquote><p>(for example <code>set ATLAS_PYTHON=py</code> in cmd, or</p></blockquote>
 <blockquote><p><code>$env:ATLAS_PYTHON = &quot;py&quot;</code> in PowerShell).</p></blockquote>
 <pre><code class="language-bash"># Via npm (Node 18+ and Python 3.8+ on your PATH):
+npx -p atlas-agent-pack atlas install --recommended   # core skills, pinned refs
+npx -p atlas-agent-pack atlas install impeccable       # or one at a time
 npx -p atlas-agent-pack atlas list
 npx -p atlas-agent-pack atlas search &quot;skill discovery&quot;
 npx -p atlas-agent-pack atlas mcp-config
 # or install it globally: npm install -g atlas-agent-pack
 # then use `atlas` and `atlas-mcp` directly.</code></pre>
+<p><code>atlas install</code> downloads each catalog entry at its audited <code>pinned_ref</code> (the exact commit that was reviewed, license on the entry) and copies its skill folders into <code>~/.agents/skills/</code> by default. Use <code>--dir</code> for another host folder (for example <code>.muse/skills</code>), <code>--dry-run</code> to preview, and <code>--force</code> to replace an existing copy; without <code>--force</code> nothing is overwritten. ATLAS&#x27;s own protocols and skills already ship in the pack.</p>
 <pre><code class="language-bash"># Read it with any editor, or query it locally from a clone:
 python3 agent-pack/bin/atlas.py list
 python3 agent-pack/bin/atlas.py search &quot;skill discovery&quot;
@@ -91,7 +94,7 @@ python3 agent-pack/bin/atlas.py mcp-config</code></pre>
     }
   }
 }</code></pre>
-<p>Every command accepts <code>--json</code>. Python 3.8+, standard library only, read-only. It never installs anything, executes third-party code, writes to your workspace, or sends data anywhere.</p>
+<p>Every command accepts <code>--json</code>. Python 3.8+, standard library only. Query commands are read-only and offline; <code>install</code> is the one command that uses the network and writes, and only into the skills directory you point it at. Nothing downloaded is ever executed.</p>
 <h2 id="platform-support-is-demo">Platform support is DEMO</h2>
 <p>Local desktop/CLI agents can launch the stdio server. Web agents running in a provider cloud <strong>cannot</strong> reach your PC through stdio; they need a secured remote endpoint or an explicit copy of the pack in their own sandbox. None of that is implemented. Every platform entry stays labeled <code>DEMO</code> until a reproducible test is recorded — see <a href="../agent-pack/knowledge/agent-systems/platform-support-demo.html"><code>agent-pack/knowledge/agent-systems/platform-support-demo.md</code></a>.</p>
 <h2 id="what-it-looks-like">What it looks like</h2>

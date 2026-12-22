@@ -7,6 +7,7 @@ Deprecated rules are announced here one version before removal.
 ## Unreleased
 
 ### Added
+- **`atlas install`**: the catalog now installs for real. `atlas install <id>...` downloads each entry at its audited `pinned_ref` (exact reviewed commit, never latest HEAD), extracts it safely (path traversal refused, symlinks dropped, nothing executed), and copies its skill folders into `~/.agents/skills/` (`--dir` for another host folder, `--dry-run` to preview, `--force` to replace; existing copies are never overwritten silently). `atlas install --recommended` installs the core set: impeccable, ui-ux-pro-max, superpowers, ponytail, n8n-agent-skills (marked `recommended: true` in the catalog). ATLAS's own protocols/professions/skills already ship in the pack and report as included. Do differently: stop telling users to inspect-and-authorize each entry by hand; the pin is the audit boundary.
 - Four /goal skills catalog entries (`goal-loop` davidondrej/skills, `goal-contract` aniketpanjwani/skills, `make-goal` vosslab/vosslab-skills, `goal-draft` Yeachan-Heo/oh-my-claudecode; all MIT read at pinned refs on 2026-12-22; sources S82-S85): persistent goal loops, evidence-checkable goal contracts, plan-to-outcome distillation, and evaluator-judged goal conditions. Catalog 53 -> 57 entries, sources 81 -> 85.
 
 ## 0.8.1 — 2026-12-21

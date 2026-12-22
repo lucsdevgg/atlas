@@ -1411,8 +1411,9 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
           <p class="section-lede">
             ATLAS's own skills and protocols plus vetted third-party skills, each with its
             license status shown and external references pinned to the commit that was
-            reviewed. Discovery only: nothing here is installed by ATLAS, and an
-            unverified license is labelled as such.
+            reviewed. Install any of them with <code>atlas install &lt;id&gt;</code> at that
+            pinned ref, or the core set with <code>atlas install --recommended</code>;
+            an unverified license is labelled as such.
           </p>
         </div>
       </div>
@@ -1508,17 +1509,18 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
         </div>
         <div>
           <p class="section-lede">
-            The CLI is the whole runtime. Standard-library Python, read-only, and it works
+            The CLI is the whole runtime. Standard-library Python, and it works
             with no index at all — it will scan the Markdown directly.
           </p>
         </div>
       </div>
 
-      <pre><span class="c"># Python 3.8+ · standard library only · read-only · works offline</span>
+      <pre><span class="c"># Python 3.8+ · standard library only · queries offline, install fetches pinned refs</span>
+python3 bin/atlas.py install --recommended        <span class="c"># core skills, audited pinned refs</span>
 python3 bin/atlas.py search <span class="s">"skill discovery"</span>   <span class="c"># ranked hits from the index</span>
 python3 bin/atlas.py read protocols/skill-discovery
 python3 bin/atlas.py list --area protocol
-python3 bin/atlas.py skills find <span class="s">"accessibility"</span>  <span class="c"># discovery only</span>
+python3 bin/atlas.py skills find <span class="s">"accessibility"</span>  <span class="c"># catalog search</span>
 python3 bin/atlas.py sources                        <span class="c"># provenance + licenses</span>
 python3 bin/atlas.py verify                         <span class="c"># structural self-check</span>
 python3 bin/atlas.py version                        <span class="c"># pack version + snapshot</span>

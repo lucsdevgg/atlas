@@ -28,7 +28,7 @@ All platform integrations are demos until tested end-to-end on an identified hos
 - `index/knowledge-index.json` — generated search index (fallback: live scan).
 - `knowledge/` — routing index and curated domain notes.
 - `protocols/` — task, research, discovery, context, security, verification procedures.
-- `catalog/skills.json` — the complete catalog: ATLAS's own skills and protocols plus vetted third-party skills, each with `kind`, trigger, source, license, risk, and (externals) a pinned upstream ref + re-verification date. Discovery aid only; the site is generated from this file.
+- `catalog/skills.json` — the complete catalog: ATLAS's own skills and protocols plus vetted third-party skills, each with `kind`, trigger, source, license, risk, and (externals) a pinned upstream ref + re-verification date. Install entries with `atlas install <id>` at the audited pinned ref; the site is generated from this file.
 - `protocols/agent-awareness.md` + `templates/` — capability inventory, state/handoff, budget, stop/escalation.
 - `CHANGELOG.md`, `llms.txt` — version history and machine index for agents pointed at a link.
 - `sources/registry.md` — primary references and provenance rules.
@@ -38,7 +38,7 @@ All platform integrations are demos until tested end-to-end on an identified hos
 
 Point any agent at the repository root `AGENTS.md` (or `BOOTSTRAP.md` for the copy-paste phrase per host). To use the pack inside another project, copy the **contents of the pack root together**, preserving paths (`AGENTS.md`, `.agents/`, `bin/`, `index/`, `knowledge/`, `protocols/`, `catalog/`, `sources/`, and `evals/`) into a compatible workspace. If that project already has an `AGENTS.md`, review and merge the guidance rather than overwrite it. Then ask the agent to inspect the added pack. Host support and paths differ; do not claim activation unless confirmed. Alternatively, browse the Markdown files directly in the ATLAS site.
 
-The included `atlas-consult` skill is original ATLAS guidance. It is not the Vercel `find-skills` skill and does not install third-party code. It points the agent to the external discovery protocol when a skill capability gap exists.
+The included `atlas-consult` skill is original ATLAS guidance. It is not the Vercel `find-skills` skill. When a skill capability gap exists it routes to the catalog, and `atlas install <id>` fetches the chosen entry at its audited pinned ref.
 
 ## Safety and honesty
 

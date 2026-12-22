@@ -12,9 +12,13 @@ A local-first orientation layer for AI agents: a portable knowledge pack plus a
 static site that explains it.
 
 ATLAS is **not** a chatbot, not a model, and not a service. It is a set of
-Markdown files, a read-only Python CLI, and an optional local MCP server that
-help an agent decide what to look up, where to trust, and how to verify its own
-work. The agent you already use stays in control.
+Markdown files, a Python CLI, and an optional local MCP server that help an
+agent decide what to look up, where to trust, and how to verify its own work,
+plus a vetted skill catalog the CLI installs for real:
+`atlas install --recommended` fetches the core set (impeccable,
+ui-ux-pro-max, superpowers, ponytail, n8n-agent-skills) at the exact audited
+pinned ref of each entry, never latest HEAD. The agent you already use stays
+in control.
 
 **See it:** https://atlas-lg.vercel.app (or open `index.html` directly).
 **How it works:** [HOW-IT-WORKS.md](HOW-IT-WORKS.md) — the mechanism, and its weak points.
@@ -47,12 +51,21 @@ work. The agent you already use stays in control.
 
 ```bash
 # Via npm (Node 18+ and Python 3.8+ on your PATH):
+npx -p atlas-agent-pack atlas install --recommended   # core skills, pinned refs
+npx -p atlas-agent-pack atlas install impeccable       # or one at a time
 npx -p atlas-agent-pack atlas list
 npx -p atlas-agent-pack atlas search "skill discovery"
 npx -p atlas-agent-pack atlas mcp-config
 # or install it globally: npm install -g atlas-agent-pack
 # then use `atlas` and `atlas-mcp` directly.
 ```
+
+`atlas install` downloads each catalog entry at its audited `pinned_ref`
+(the exact commit that was reviewed, license on the entry) and copies its
+skill folders into `~/.agents/skills/` by default. Use `--dir` for another
+host folder (for example `.muse/skills`), `--dry-run` to preview, and
+`--force` to replace an existing copy; without `--force` nothing is
+overwritten. ATLAS's own protocols and skills already ship in the pack.
 
 ```bash
 # Read it with any editor, or query it locally from a clone:
@@ -84,9 +97,10 @@ several hosts ignore a `cwd` field; `--relative` opts into the portable form:
 }
 ```
 
-Every command accepts `--json`. Python 3.8+, standard library only, read-only.
-It never installs anything, executes third-party code, writes to your
-workspace, or sends data anywhere.
+Every command accepts `--json`. Python 3.8+, standard library only. Query
+commands are read-only and offline; `install` is the one command that uses
+the network and writes, and only into the skills directory you point it at.
+Nothing downloaded is ever executed.
 
 ## Platform support is DEMO
 

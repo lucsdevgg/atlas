@@ -43,6 +43,23 @@ trying the latest; pinning is for work that must be reproducible.
 
 ## Per host
 
+## Installing the skills
+
+The catalog installs for real. From a clone or via npm:
+
+```bash
+python3 agent-pack/bin/atlas.py install --recommended
+# or: npx -p atlas-agent-pack atlas install --recommended
+python3 agent-pack/bin/atlas.py install impeccable superpowers
+```
+
+Each entry is fetched at its audited `pinned_ref` (exact reviewed commit,
+license on the catalog entry), never latest HEAD, and its skill folders are
+copied into `~/.agents/skills/` by default. `--dir .muse/skills` targets
+another host folder, `--dry-run` previews, `--force` replaces; without
+`--force` nothing is overwritten. ATLAS's own protocols, professions and
+skills already ship inside the pack, nothing to download for those.
+
 ### Claude Code
 Open/clone this repo: `CLAUDE.md` imports `AGENTS.md` (`@AGENTS.md`).
 Skills live in `agent-pack/.agents/skills/`; to use them in another project,
@@ -66,8 +83,8 @@ Contract: read `AGENTS.md`, then treat these as data APIs —
 `agent-pack/version.json` (version), `agent-pack/catalog/skills.json`
 (catalog: id, kind, trigger, license, risk, pinned_ref for externals),
 `agent-pack/index/knowledge-index.json` (entries: id, title, area, path,
-summary, keywords, body_keywords, headings). Or shell out to the read-only
-CLI: `python3 agent-pack/bin/atlas.py search|read|list|skills|sources|verify|version --json`.
+summary, keywords, body_keywords, headings). Or shell out to the CLI:
+`python3 agent-pack/bin/atlas.py search|read|list|skills|install|sources|verify|version --json`.
 Search accepts Portuguese and English. Optional local MCP (stdio, read-only):
 `python3 agent-pack/bin/atlas.py mcp-config`.
 

@@ -77,7 +77,8 @@ pin. A date without a command is a claim without evidence.
 
 ## What this protocol does not do
 
-- It does not install, execute, update, or endorse upstream code.
+- It does not execute, update, or endorse upstream code. Installing happens
+  only through `atlas install`, at the pinned ref recorded here.
 - It does not override a deliberate owner pin (an older ref kept on purpose):
   record the reason in `license` or the CHANGELOG instead of "fixing" it.
 - It does not make a passing check a quality verdict. Fresh means "we looked at

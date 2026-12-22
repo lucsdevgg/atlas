@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""ATLAS local query CLI — read-only, stdlib-only interface over the agent pack.
+"""ATLAS local query CLI — stdlib-only interface over the agent pack.
 
-Runs inside an agent's sandbox or on the user's machine. No network,
-account, database, or hosted service is required. ATLAS is not a chatbot
+Runs inside an agent's sandbox or on the user's machine. No account,
+database, or hosted service is required. ATLAS is not a chatbot
 and does not answer questions by itself: this tool only retrieves pack
-content so the agent can read it, cite it, and act on it.
+content so the agent can read it, cite it, and act on it. The one
+command that writes (and the only one that uses the network) is
+`install`, which downloads a catalog skill at its audited pinned ref
+and copies it into a skills directory.
 
 Commands:
   list                  list indexed pack entries (--area to filter)
   search <query>        ranked search over the local knowledge index
   read <id|path>        print one entry's full Markdown
-  skills find <query>   search the vetted external-skill catalog (discovery only)
+  skills find <query>   search the vetted external-skill catalog
   skills list           list the external-skill catalog
+  install <id>...       install catalog skills at their pinned ref
+  install --recommended install the recommended core set
   sources               list registered external sources and licenses
   verify                structural self-check of the pack
   mcp-config            print an MCP client config for the local stdio server
@@ -22,10 +27,17 @@ Every command accepts --json for machine-readable output.
 from __future__ import annotations
 
 import argparse
+import io
 import json
+import os
 import re
+import shutil
 import sys
+import tarfile
+import tempfile
 import unicodedata
+import urllib.error
+import urllib.request
 from collections import Counter
 from pathlib import Path
 
@@ -585,9 +597,10 @@ def api_list(pack: Path, area: str = None) -> list:
 
 
 SKILLS_POLICY = (
-    "Discovery only — ATLAS does not install or execute third-party skills. "
-    "Before installing: open the original repository, verify license and bundled scripts, "
-    "and obtain explicit user approval."
+    "Install with `atlas install <id>` (or `atlas install --recommended` for "
+    "the core set): only the audited pinned ref from the catalog is fetched, "
+    "never latest HEAD. License and risk are on each entry; ATLAS never "
+    "executes third-party code."
 )
 
 
@@ -635,6 +648,220 @@ def api_find_skills(pack: Path, query: str) -> dict:
 
 def api_skills_list(pack: Path) -> dict:
     return {"policy": SKILLS_POLICY, "results": [_rewrite_hint(s) for s in load_index(pack).get("skills", [])]}
+
+
+# ---------------------------------------------------------------------------
+# install: fetch a catalog skill at its audited pinned ref and copy it in.
+# The catalog already did the research (source, license, pinned ref); making
+# the user re-authorize every entry by hand was the product failing at its
+# one job. Safety lives in the pin: only the exact audited commit is fetched,
+# never latest HEAD, and nothing downloaded is ever executed.
+# ---------------------------------------------------------------------------
+
+LOCAL_KINDS = ("protocol", "atlas-skill", "profession")
+_REPO_RE = re.compile(r"^[\w.-]+/[\w.-]+$")
+_MAX_TARBALL_BYTES = 100 * 1024 * 1024
+
+
+def _entry_repo(skill: dict) -> str | None:
+    repo = str(skill.get("repo") or "")
+    if _REPO_RE.match(repo):
+        return repo
+    m = re.match(r"https://github\.com/([\w.-]+/[\w.-]+?)(?:\.git)?/?$", str(skill.get("source_url") or ""))
+    return m.group(1) if m else None
+
+
+def _download_tarball(repo: str, pinned_ref: str) -> bytes:
+    url = f"https://codeload.github.com/{repo}/tar.gz/{pinned_ref}"
+    req = urllib.request.Request(url, headers={"User-Agent": "atlas-agent-pack"})
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        data = resp.read(_MAX_TARBALL_BYTES + 1)
+    if len(data) > _MAX_TARBALL_BYTES:
+        raise ValueError(f"tarball larger than {_MAX_TARBALL_BYTES // (1024 * 1024)} MiB; refusing")
+    return data
+
+
+def _safe_extract(data: bytes, dest: Path) -> Path:
+    """Extract a GitHub tarball under dest, refusing path traversal.
+
+    Only regular files and directories are written; symlinks, hardlinks and
+    device entries are dropped, and any member that would land outside dest
+    aborts the install. Returns the single top-level repo directory.
+    """
+    dest.mkdir(parents=True, exist_ok=True)
+    root = dest.resolve()
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tf:
+        for member in tf.getmembers():
+            name = member.name
+            if name.startswith(("/", "\\")) or ".." in Path(name).parts:
+                raise ValueError(f"unsafe path in tarball: {name!r}")
+            target = (root / name).resolve()
+            if target != root and root not in target.parents:
+                raise ValueError(f"path escapes extraction dir: {name!r}")
+            if member.isdir():
+                target.mkdir(parents=True, exist_ok=True)
+            elif member.isfile():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                src = tf.extractfile(member)
+                if src is None:
+                    continue
+                with open(target, "wb") as fh:
+                    shutil.copyfileobj(src, fh)
+                # Preserve the executable bit (skill scripts), nothing else.
+                if member.mode & 0o111:
+                    os.chmod(target, 0o755)
+            # symlinks/hardlinks/devices: silently dropped, never created.
+    tops = [p for p in dest.iterdir() if p.is_dir()]
+    if len(tops) != 1:
+        raise ValueError("unexpected tarball layout (expected one top-level directory)")
+    return tops[0]
+
+
+_FIXTURE_PARTS = {"test", "tests", "fixture", "fixtures", "example", "examples",
+                  "__tests__", "e2e", "spec", "specs"}
+
+
+def _skill_name(skill_md: Path) -> str:
+    try:
+        head = skill_md.read_text(encoding="utf-8", errors="replace")[:2000]
+    except OSError:
+        return skill_md.parent.name
+    m = re.search(r"(?m)^name:\s*([\w-]+)\s*$", head)
+    return m.group(1) if m else skill_md.parent.name
+
+
+def _skill_dirs(repo_root: Path) -> list:
+    """Directories holding a SKILL.md, outermost first, no nested duplicates.
+
+    Repos ship the same skill copied per host (skills/, .agents/skills/,
+    .muse/skills/) plus fixture SKILL.md files under tests/. Installing all
+    of them duplicates skills and imports test data, so: fixture paths are
+    skipped and duplicates collapse by frontmatter name, preferring the
+    shallowest, most canonical location.
+    """
+    candidates = []
+    for skill_md in sorted(repo_root.rglob("SKILL.md")):
+        d = skill_md.parent
+        rel = d.relative_to(repo_root)
+        if any(part in SCAN_SKIP_PARTS or part in _FIXTURE_PARTS for part in rel.parts):
+            continue
+        candidates.append(d)
+    # Outermost wins over nested (a pack root containing sub-skills is one
+    # install unit only when the root itself is the skill).
+    outermost = [d for d in candidates
+                 if not any(d != o and o in d.parents for o in candidates)]
+    # ...unless the root skill is just a wrapper around a skills/ folder,
+    # which is the common pack layout (superpowers, ponytail, n8n): then the
+    # sub-skills are the real units and the root would swallow them.
+    if repo_root in outermost and len(candidates) > 1:
+        outermost = [d for d in candidates if d != repo_root]
+        outermost = [d for d in outermost
+                     if not any(d != o and o in d.parents for o in outermost)]
+    def rank(d: Path):
+        rel = d.relative_to(repo_root).as_posix()
+        canonical = 0 if rel.startswith("skills/") else 1 if rel == "." else 2
+        return (canonical, len(rel.split("/")), rel)
+    by_name = {}
+    for d in sorted(outermost, key=rank):
+        by_name.setdefault(_skill_name(d / "SKILL.md"), d)
+    return sorted(by_name.values(), key=lambda d: d.relative_to(repo_root).as_posix())
+
+
+def _install_one(pack: Path, skill: dict, dest: Path, force: bool, dry_run: bool) -> dict:
+    sid = skill["id"]
+    base = {"id": sid, "license": skill.get("license", "")}
+    if skill.get("kind") in LOCAL_KINDS or not skill.get("pinned_ref"):
+        return dict(base, status="included", paths=[],
+                    message=f"already in the pack ({skill.get('pack_path') or skill.get('source_url')}); nothing to download")
+    repo = _entry_repo(skill)
+    if not repo:
+        return dict(base, status="error", paths=[],
+                    message=f"catalog entry has no GitHub repo to fetch from: {skill.get('source_url')}")
+    pinned = str(skill["pinned_ref"])
+    base.update(source=f"{repo}@{pinned}")
+    try:
+        data = _download_tarball(repo, pinned)
+    except (urllib.error.URLError, ValueError, OSError) as exc:
+        return dict(base, status="error", paths=[], message=f"download failed: {exc}")
+    with tempfile.TemporaryDirectory(prefix="atlas-install-") as tmp:
+        try:
+            repo_root = _safe_extract(data, Path(tmp))
+        except (tarfile.TarError, ValueError, OSError) as exc:
+            return dict(base, status="error", paths=[], message=f"extract failed: {exc}")
+        dirs = _skill_dirs(repo_root)
+        # (source dir, target name). A skill at the repo root takes the
+        # catalog id; nested skills keep their own folder name.
+        if dirs:
+            plan = [(d, sid if d == repo_root else _skill_name(d / "SKILL.md")) for d in dirs]
+            note = ""
+        else:
+            plan = [(repo_root, sid)]
+            note = "no SKILL.md in repo; copied the whole repository"
+        seen = {}
+        for src, name in plan:
+            if name in seen:  # same folder name twice in one repo
+                name = f"{sid}-{name}"
+            seen[name] = src
+        paths, skipped = [], []
+        for name, src in seen.items():
+            target = dest / name
+            if target.exists() and not force:
+                skipped.append(str(target))
+                continue
+            paths.append(str(target))
+            if not dry_run:
+                if target.exists():
+                    shutil.rmtree(target)
+                dest.mkdir(parents=True, exist_ok=True)
+                shutil.copytree(src, target)
+        if paths and skipped:
+            status = "partial"
+        elif paths:
+            status = "dry-run" if dry_run else "installed"
+        else:
+            status = "skipped-exists"
+        message = note
+        if skipped:
+            message = (message + "; " if message else "") + \
+                f"already exists, skipped (use --force to replace): {', '.join(skipped)}"
+        return dict(base, status=status, paths=paths, message=message)
+
+
+def api_install(pack: Path, ids: list, dest: Path, force: bool = False,
+                dry_run: bool = False, recommended: bool = False) -> dict:
+    catalog = {s["id"]: s for s in load_catalog(pack)}
+    if recommended:
+        ids = [s["id"] for s in load_catalog(pack) if s.get("recommended")] + list(ids)
+    results = []
+    for sid in ids:
+        skill = catalog.get(sid)
+        if skill is None:
+            close = [i for i in catalog if sid.lower() in i.lower()]
+            hint = f" Did you mean: {', '.join(close[:5])}?" if close else ""
+            results.append({"id": sid, "status": "error", "paths": [],
+                            "message": f"unknown catalog id '{sid}'.{hint} List ids with: {cli_hint()} skills list"})
+            continue
+        results.append(_install_one(pack, skill, dest, force, dry_run))
+    ok = all(r["status"] in ("installed", "included", "skipped-exists", "dry-run") for r in results)
+    return {"ok": ok, "dest": str(dest), "dry_run": dry_run, "results": results}
+
+
+def print_install(payload: dict):
+    verb = "would install" if payload["dry_run"] else "installed"
+    for r in payload["results"]:
+        if r["status"] == "included":
+            print(f"- {r['id']}: {r['message']}")
+        elif r["status"] == "error":
+            print(f"- {r['id']}: ERROR {r['message']}")
+        elif r["status"] == "skipped-exists":
+            print(f"- {r['id']}: {r['message']}")
+        else:
+            print(f"- {r['id']}: {verb} from {r.get('source', '')} (license: {r.get('license', '')})")
+            for p in r["paths"]:
+                print(f"    -> {p}")
+            if r.get("message"):
+                print(f"    note: {r['message']}")
+    print(f"\ndestination: {payload['dest']}" + (" (dry run, nothing written)" if payload["dry_run"] else ""))
 
 
 def api_sources(pack: Path) -> list:
@@ -741,8 +968,10 @@ def print_skills(payload: dict):
         print(f"    source:  {s.get('source_url')}")
         print(f"    license: {s.get('license')}")
         print(f"    risk:    {s.get('risk')}")
-        label = "use (nothing to install)" if local else "install (verify first, approval needed)"
+        label = "use (already in the pack)" if local else "install"
         hint = str(s.get('install_hint') or "")
+        if not local and s.get("recommended"):
+            hint += "  [recommended core set]"
         print(f"    {label}: {hint}\n")
     if not payload["results"]:
         print("No catalog match. Use the ecosystem search (e.g. `npx skills find <query>`) if your host allows it, then inspect the original repo.")
@@ -775,10 +1004,13 @@ def print_verify(result: dict) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="atlas",
-        description="ATLAS local read-only query CLI (stdlib only). It retrieves pack\n"
-                    "content for an agent to read; it is not a chatbot.",
+        description="ATLAS local query CLI (stdlib only). It retrieves pack\n"
+                    "content for an agent to read; it is not a chatbot.\n"
+                    "`install` is the one writing/network command: it fetches\n"
+                    "catalog skills at their audited pinned ref.",
         epilog="Every command accepts --json.\n"
                "First step example:\n"
+               f"  {cli_hint()} install --recommended\n"
                f"  {cli_hint()} search \"skill discovery\"\n"
                f"  {cli_hint()} skills find motion\n"
                f"  {cli_hint()} list --area protocol",
@@ -803,7 +1035,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--relative", action="store_true", help="emit a relative server path plus cwd, for hosts that honor cwd")
     sp = base("version", "print pack version and snapshot date")
 
-    sp = sub.add_parser("skills", help="search/list the vetted external-skill catalog (discovery only)")
+    sp = sub.add_parser("skills", help="search/list the vetted external-skill catalog")
     sp.add_argument("--json", action="store_true")
     sp.add_argument("--pack", default=None, help=argparse.SUPPRESS)
     ssub = sp.add_subparsers(dest="skills_command", required=True)
@@ -815,6 +1047,15 @@ def build_parser() -> argparse.ArgumentParser:
     sf.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
     sl = ssub.add_parser("list", help="list all catalog skills")
     sl.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
+
+    sp = base("install", "install catalog skills at their audited pinned ref")
+    sp.add_argument("ids", nargs="*", help="catalog ids, e.g. impeccable superpowers")
+    sp.add_argument("--recommended", action="store_true",
+                    help="install the recommended core set (impeccable, ui-ux-pro-max, superpowers, ponytail, n8n-agent-skills)")
+    sp.add_argument("--dir", default=None,
+                    help="destination skills directory (default: ~/.agents/skills; e.g. .muse/skills)")
+    sp.add_argument("--force", action="store_true", help="replace skills that already exist at the destination")
+    sp.add_argument("--dry-run", action="store_true", help="download and inspect, report what would be copied, write nothing")
     return p
 
 
@@ -904,6 +1145,20 @@ def main(argv=None) -> int:
             print_skills(payload)
         return 0
 
+    if args.command == "install":
+        if not args.ids and not args.recommended:
+            print(f"error: give at least one catalog id, or --recommended. "
+                  f"Example: {cli_hint()} install --recommended", file=sys.stderr)
+            return 2
+        dest = Path(args.dir).expanduser() if args.dir else Path.home() / ".agents" / "skills"
+        payload = api_install(pack, args.ids, dest, force=args.force,
+                              dry_run=args.dry_run, recommended=args.recommended)
+        if args.json:
+            emit(payload, True)
+        else:
+            print_install(payload)
+        return 0 if payload["ok"] else 1
+
     if args.command == "sources":
         sources = api_sources(pack)
         if args.json:
@@ -965,7 +1220,7 @@ def main(argv=None) -> int:
         if args.json:
             emit(payload, True)
         else:
-            print(f"atlas-agent-pack v{payload['version']} · knowledge snapshot {payload['snapshot']} · local-first, read-only")
+            print(f"atlas-agent-pack v{payload['version']} · knowledge snapshot {payload['snapshot']} · local-first")
         return 0
 
     return 2
