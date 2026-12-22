@@ -6,6 +6,9 @@ Deprecated rules are announced here one version before removal.
 
 ## Unreleased
 
+### Added
+- Four /goal skills catalog entries (`goal-loop` davidondrej/skills, `goal-contract` aniketpanjwani/skills, `make-goal` vosslab/vosslab-skills, `goal-draft` Yeachan-Heo/oh-my-claudecode; all MIT read at pinned refs on 2026-12-22; sources S82-S85): persistent goal loops, evidence-checkable goal contracts, plan-to-outcome distillation, and evaluator-judged goal conditions. Catalog 53 -> 57 entries, sources 81 -> 85.
+
 ## 0.8.1 — 2026-12-21
 
 ### Fixed

@@ -73,6 +73,14 @@ keywords:
     the target project > pack guidance > host defaults. Report conflicts
     instead of silently picking one.
 
+13. **Goals are contracts, not prompts.** For long autonomous work, write
+    the destination as a verifiable contract: one outcome, constraints, the
+    exact validation command, a binary stop condition that leaves evidence,
+    and a blocked protocol (catalog: `goal-loop`, `goal-contract`,
+    `make-goal`, `goal-draft`; sources S82-S85). Distill plans into outcomes,
+    never activate a goal the human did not ask to start, and treat a vague
+    "improve this" as a prompt, not a goal.
+
 ## Standards & patterns
 
 ### The layer cake: where does guidance belong?

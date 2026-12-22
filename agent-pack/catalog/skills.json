@@ -1,5 +1,5 @@
 {
- "catalog_version": "2026-12-17",
+ "catalog_version": "2026-12-22",
  "policy": "Discovery aid only. ATLAS does not install, execute, or endorse third-party skills, and this catalog is not a ranking. Before installing anything, open the original repository, verify its license and any bundled scripts, and obtain explicit user approval. Install counts and catalog position are not proof of quality or safety. External entries carry pinned_ref/pinned_at/license_verified/reverify_due; a passed reverify_due means currentness unknown, not a broken skill — see protocols/skill-freshness.md.",
  "kinds": {
   "skill": "Third-party skill, installed by the user into their own agent host.",
@@ -2130,6 +2130,167 @@
    "pinned_at": "2026-12-20",
    "license_verified": "2026-12-20",
    "reverify_due": "2027-03-20"
+  },
+  {
+   "id": "goal-loop",
+   "name": "goal-loop",
+   "kind": "skill",
+   "title": "goal-loop — persistent /goal agent loops",
+   "area": "Agent Orchestration",
+   "category": "engineering",
+   "source_url": "https://github.com/davidondrej/skills/tree/main/skills/goal-loop",
+   "repo": "davidondrej/skills",
+   "origins": [
+    "community"
+   ],
+   "license": "MIT (LICENSE file read at pinned ref, 2026-12-22)",
+   "install_hint": "Inspect https://github.com/davidondrej/skills/tree/main/skills/goal-loop first; this pack does not install it. Generic installers fetch the latest HEAD, not the audited pinned ref — install only the pinned ref after review.",
+   "summary": "Draft and explain persistent /goal loops (plan, act, test, review, iterate) with a five-part contract: objective, constraints, validation command, verifiable stop condition and documentation. Goal enforces a contract through verification; it is not a budget command or safety boundary.",
+   "trigger": "Setting up long-running autonomous agent work; /goal or Ralph loop; monitoring or troubleshooting a goal loop; trabalho autonomo longo com condicao de parada",
+   "checklist": [
+    "Verify goal support, flags, auth and limits in the actual host first",
+    "One objective, one verifiable stop condition",
+    "Name the exact validation command that proves progress",
+    "Forbid reward-hacking and scope creep explicitly"
+   ],
+   "gate": "Loop stops only at its verifiable condition, a user pause, or budget limit — with evidence each check.",
+   "risk": "Persistent loops spend tokens autonomously and can drift or game weak checks; review scope, budget and stop condition before starting.",
+   "keywords": [
+    "goal",
+    "/goal",
+    "goal loop",
+    "ralph loop",
+    "autonomous",
+    "autonomo",
+    "stop condition",
+    "condicao de parada",
+    "agent loop"
+   ],
+   "pinned_ref": "2f33cddbdc9a31dc52439f6e1421961ab4c6e9d2",
+   "pinned_at": "2026-12-22",
+   "license_verified": "2026-12-22",
+   "reverify_due": "2027-03-22"
+  },
+  {
+   "id": "goal-contract",
+   "name": "goal-contract",
+   "kind": "skill",
+   "title": "goal-contract — evidence-checkable agent goals",
+   "area": "Agent Orchestration",
+   "category": "engineering",
+   "source_url": "https://github.com/aniketpanjwani/skills/tree/main/skills/agent-workflows/goal-contract",
+   "repo": "aniketpanjwani/skills",
+   "origins": [
+    "community"
+   ],
+   "license": "MIT (LICENSE file read at pinned ref, 2026-12-22)",
+   "install_hint": "Inspect https://github.com/aniketpanjwani/skills/tree/main/skills/agent-workflows/goal-contract first; this pack does not install it. Generic installers fetch the latest HEAD, not the audited pinned ref — install only the pinned ref after review.",
+   "summary": "Turn a rough intent, plan or weak /goal text into a durable completion contract: outcome, verification surface, constraints, boundaries, iteration rule and blocked stop. Draft, critique or refine; never activate a Goal without explicit user request.",
+   "trigger": "Creating, strengthening or judging a Codex/Claude Code goal; turning a plan into a goal; multi-turn work contract; contrato de objetivo verificavel",
+   "checklist": [
+    "Anchor scope in the strongest source document",
+    "Define done as evidence, not effort",
+    "Keep the goal narrow enough to audit",
+    "Do not activate unless explicitly asked"
+   ],
+   "gate": "Goal is auditable: outcome, verification, constraints and blocked condition are all explicit.",
+   "risk": "A vague contract lets an agent run long without converging; budgets and activation stay with the user.",
+   "keywords": [
+    "goal",
+    "/goal",
+    "goal contract",
+    "contrato",
+    "completion contract",
+    "evidence",
+    "evidencia",
+    "codex goal",
+    "claude code goal"
+   ],
+   "pinned_ref": "28432ae8f19e041f9873137d982fde58ef572db8",
+   "pinned_at": "2026-12-22",
+   "license_verified": "2026-12-22",
+   "reverify_due": "2027-03-22"
+  },
+  {
+   "id": "make-goal",
+   "name": "make-goal",
+   "kind": "skill",
+   "title": "make-goal — distill a plan into an outcome goal",
+   "area": "Agent Orchestration",
+   "category": "engineering",
+   "source_url": "https://github.com/vosslab/vosslab-skills/tree/main/skills/planning/make-goal",
+   "repo": "vosslab/vosslab-skills",
+   "origins": [
+    "community"
+   ],
+   "license": "MIT (LICENSE file read at pinned ref, 2026-12-22)",
+   "install_hint": "Inspect https://github.com/vosslab/vosslab-skills/tree/main/skills/planning/make-goal first; this pack does not install it. Generic installers fetch the latest HEAD, not the audited pinned ref — install only the pinned ref after review.",
+   "summary": "Distill an existing plan file into a concise outcome-only goal: finished result in present tense, positive phrasing, plan named as primary source. An agent given steps optimizes steps; given the destination it optimizes the destination.",
+   "trigger": "Starting long-running agent work from a plan file; writing a short /goal from a plan; destilar plano em objetivo",
+   "checklist": [
+    "Read the plan end to end first",
+    "State the finished state, not the steps",
+    "Phrase positively; omit detail the plan carries",
+    "Re-distill the whole goal after observed drift"
+   ],
+   "gate": "One concise paragraph a fresh agent can pursue, with the plan as primary source.",
+   "risk": "Outcome-only goals can under-specify safety boundaries; keep constraints in the plan and house rules.",
+   "keywords": [
+    "goal",
+    "/goal",
+    "make-goal",
+    "plan",
+    "plano",
+    "outcome",
+    "resultado",
+    "distill",
+    "destilar"
+   ],
+   "pinned_ref": "63a1e9f7ae17e1e9e7cd528908021818f592b547",
+   "pinned_at": "2026-12-22",
+   "license_verified": "2026-12-22",
+   "reverify_due": "2027-03-22"
+  },
+  {
+   "id": "goal-draft",
+   "name": "goal-draft",
+   "kind": "skill",
+   "title": "goal-draft — a /goal condition an evaluator can judge",
+   "area": "Agent Orchestration",
+   "category": "engineering",
+   "source_url": "https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/goal-draft",
+   "repo": "Yeachan-Heo/oh-my-claudecode",
+   "origins": [
+    "community"
+   ],
+   "license": "MIT (LICENSE file read at pinned ref, 2026-12-22)",
+   "install_hint": "Inspect https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/goal-draft first; this pack does not install it. Generic installers fetch the latest HEAD, not the audited pinned ref — install only the pinned ref after review.",
+   "summary": "Turn fuzzy intention into a /goal condition an independent evaluator can judge from transcript evidence: one Outcome, numbered binary Done-when checks, Must-not guardrails, Budget, On-block protocol and Context. Explicit invocation only; writes the condition, never sets the Goal or starts work. Adapted upstream from qwen-code (Apache-2.0); repo license MIT read at pin.",
+   "trigger": "Drafting or tightening a /goal condition; evaluator-judged completion; condicao de conclusao julgavel por evidencia",
+   "checklist": [
+    "Say no when it should not be a Goal at all",
+    "Done-when checks are binary and leave transcript evidence",
+    "Never draft a second concurrent goal",
+    "Deliver the condition; do not run the work"
+   ],
+   "gate": "Evaluator can decide completion from visible evidence alone.",
+   "risk": "Subjective conditions never produce decisive evidence and the goal runs until cleared; keep checks binary.",
+   "keywords": [
+    "goal",
+    "/goal",
+    "goal-draft",
+    "evaluator",
+    "avaliador",
+    "done when",
+    "evidence",
+    "evidencia",
+    "condition",
+    "condicao"
+   ],
+   "pinned_ref": "6c8b573ac5ce7a338b16363cd9d90245138b3f27",
+   "pinned_at": "2026-12-22",
+   "license_verified": "2026-12-22",
+   "reverify_due": "2027-03-22"
   }
  ]
 }
