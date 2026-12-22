@@ -22,8 +22,10 @@ covers here and what it does not.
    ATLAS does not redistribute their code or text; it links to them and
    records provenance. Check each upstream repository before reuse.
 
-Some catalog entries are explicitly marked "NOT VERIFIED". For those, no
-redistribution right can be assumed. Treat them as references only.
+Every catalog entry currently has a license verified at its pinned ref,
+with the date recorded in the catalog. The "NOT VERIFIED" marking is
+preventive, for future entries: if an entry is ever marked that way, no
+redistribution right can be assumed for it. Treat it as a reference only.
 
 `agent-pack/LICENSE` repeats the CC BY 4.0 grant for the distributable
 pack. The root `LICENSE` covers the repository as a whole.

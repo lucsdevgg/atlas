@@ -119,8 +119,11 @@ Do not reconstruct ATLAS from memory.
   `site/index.template.html` + pack data. Never hand-edit it.
 - `.agents/skills/` is canonical; `agent-pack/skills/` is a generated
   web-safe mirror (`scripts/sync_skill_mirror.py`).
-- Keep claims evidence-based; `NOT VERIFIED` catalog entries stay visibly
-  flagged; preserve attribution and licenses (original material CC BY 4.0).
+- Keep claims evidence-based. Every catalog entry currently has a license
+  verified at its pinned ref; the `NOT VERIFIED` flag is preventive, for
+  future entries, and any entry so marked stays visibly flagged and is not
+  redistributed. Preserve attribution and licenses (original material
+  CC BY 4.0).
 - Catalog renders without JavaScript; accessibility is checked by
   `scripts/check_site.py` (static analysis only — say so when reporting).
 - Before reporting done, run and paste the real result:

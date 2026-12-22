@@ -146,8 +146,11 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
  <code>site/index.template.html</code> + pack data. Never hand-edit it.
 </li><li><code>.agents/skills/</code> is canonical; <code>agent-pack/skills/</code> is a generated
  web-safe mirror (<code>scripts/sync_skill_mirror.py</code>).
-</li><li>Keep claims evidence-based; <code>NOT VERIFIED</code> catalog entries stay visibly
- flagged; preserve attribution and licenses (original material CC BY 4.0).
+</li><li>Keep claims evidence-based. Every catalog entry currently has a license
+ verified at its pinned ref; the <code>NOT VERIFIED</code> flag is preventive, for
+ future entries, and any entry so marked stays visibly flagged and is not
+ redistributed. Preserve attribution and licenses (original material
+ CC BY 4.0).
 </li><li>Catalog renders without JavaScript; accessibility is checked by
  <code>scripts/check_site.py</code> (static analysis only — say so when reporting).
 </li><li>Before reporting done, run and paste the real result:
