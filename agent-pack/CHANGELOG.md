@@ -6,6 +6,12 @@ Deprecated rules are announced here one version before removal.
 
 ## Unreleased
 
+## 0.9.0 — 2026-12-22
+
+First npm release since 0.7.9: 0.8.0 and 0.8.1 were never published to npm, so their changes ship here too.
+
+**Behavior change:** ATLAS is no longer read-only. `atlas install` downloads third-party skills and writes them to disk; in the default `auto` mode it does not ask. Use `atlas config install-mode ask` or `catalog` to change that.
+
 ### Added
 - Four /goal skills catalog entries (`goal-loop` davidondrej/skills, `goal-contract` aniketpanjwani/skills, `make-goal` vosslab/vosslab-skills, `goal-draft` Yeachan-Heo/oh-my-claudecode; all MIT read at pinned refs on 2026-12-22; sources S82-S85): persistent goal loops, evidence-checkable goal contracts, plan-to-outcome distillation, and evaluator-judged goal conditions. Catalog 53 -> 57 entries, sources 81 -> 85.
 

@@ -7,7 +7,7 @@ A lightweight, portable orientation and knowledge-retrieval pack for compatible 
 The pack **runs where the agent runs** — in the agent's sandbox or on the user's machine. No account, hosted API, database, or network is required for core use. The website is only the entry point and documentation.
 
 - **Read the files** — `AGENTS.md` → `knowledge/index.md` → the routed note. Works with file access alone.
-- **Run the CLI** — `python3 bin/atlas.py search "skill discovery"`, plus `read`, `list`, `skills find`, `sources`, `verify`, `mcp-config`, `version`. Every command accepts `--json`. Python 3.8+, standard library only, read-only.
+- **Run the CLI** — `python3 bin/atlas.py search "skill discovery"`, plus `read`, `list`, `skills find`, `sources`, `verify`, `mcp-config`, `version`. Every command accepts `--json`. Python 3.8+, standard library only. Read-only except `install` (writes skills, uses the network) and `config` (saves the install mode).
 - **Optional local MCP** — for MCP-capable hosts, `python3 bin/atlas.py mcp-config` prints a ready-to-paste `mcpServers` block pointing at `bin/atlas-mcp.py`, a minimal read-only MCP server over stdio exposing `atlas_search`, `atlas_read`, `atlas_list`, `atlas_find_skills`, `atlas_sources`, `atlas_verify`. If the host does not support MCP, use the CLI or the Markdown directly.
 
 The CLI searches `index/knowledge-index.json`; if that file is absent it scans the Markdown directly. To regenerate the index after editing notes, run `python3 scripts/build_knowledge_index.py` from the repository root (outside the zip, run `python3 bin/atlas.py verify` instead — it works without the index).
@@ -24,7 +24,7 @@ All platform integrations are demos until tested end-to-end on an identified hos
 - `.agents/skills/atlas-web-studio/SKILL.md` — optional website-building and review workflow router.
 - `skills/` — generated web-safe mirror of `.agents/skills/`, used only because static hosts commonly ignore dot-directories. The `.agents/` copy is canonical; never edit the mirror by hand.
 - `knowledge/web-studio/` — eight focused knowledge modules for professional website work, with an explicit source ledger and attribution policy; original synthesis, not full upstream Skill copies.
-- `bin/atlas.py` / `bin/atlas-mcp.py` — local read-only query CLI and optional stdio MCP server.
+- `bin/atlas.py` / `bin/atlas-mcp.py` — local query and install CLI, and optional read-only stdio MCP server.
 - `index/knowledge-index.json` — generated search index (fallback: live scan).
 - `knowledge/` — routing index and curated domain notes.
 - `protocols/` — task, research, discovery, context, security, verification procedures.
@@ -42,7 +42,7 @@ The included `atlas-consult` skill is original ATLAS guidance. It is not the Ver
 
 ## Safety and honesty
 
-- `bin/atlas.py` and `bin/atlas-mcp.py` are read-only over pack files: they never install Skills, execute third-party code, write to the workspace, or send data anywhere. Installing or running anything third-party still requires inspecting the source and explicit user approval.
+- `bin/atlas-mcp.py` and the CLI query commands are read-only. `atlas install` downloads catalog skills from GitHub at their pinned refs and writes them to a skills directory (default `~/.agents/skills`); in the default `auto` mode it does not ask first. ATLAS never executes the downloaded code. Running third-party code still requires inspecting the source and explicit user approval.
 - The knowledge index is a snapshot (reviewed 2026-12-20). For volatile facts, verify against the live sources in `sources/registry.md` and record the checked date.
 - MCP support varies by host; the bundled server implements only core JSON-RPC methods over stdio.
 
@@ -52,6 +52,6 @@ Markdown files are the source of truth and can be served statically from GitHub/
 
 ## Version and review
 
-Pack version: `0.8.1` (anonymous, declared-model-identified use reports presented with token economy at project start; catalog 57 entries; see `CHANGELOG.md`)
+Pack version: `0.9.0` (anonymous, declared-model-identified use reports presented with token economy at project start; catalog 57 entries; see `CHANGELOG.md`)
 Last source review: `2026-12-20`
 Status: experimental; not a claim of measured performance improvement.

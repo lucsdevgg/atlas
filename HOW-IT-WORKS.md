@@ -12,10 +12,11 @@ ATLAS is **three files and a script**:
 1. Markdown notes, one per topic.
 2. An index of those notes (`index/knowledge-index.json`), generated from them.
 3. A catalog of skills (`catalog/skills.json`), with license status per entry.
-4. `bin/atlas.py`, a read-only command-line program that searches and prints
-   those files.
+4. `bin/atlas.py`, a command-line program that searches and prints
+   those files, and installs catalog skills on request.
 
-There is no model, no server, no database, and no network call. An agent that
+There is no model, no server, and no database. The only network call is
+`atlas install`, which downloads a skill from GitHub at its pinned ref. An agent that
 can run a shell command can use it; an agent that cannot gets nothing from the
 runtime (but can still read the Markdown).
 

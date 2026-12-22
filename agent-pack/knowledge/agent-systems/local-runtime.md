@@ -7,7 +7,7 @@
 
 ## Short answer
 
-ATLAS runs where the agent runs. The pack ships three consumption modes over the same Markdown source of truth: (1) plain files an agent can read, (2) `bin/atlas.py`, a dependency-free read-only CLI the agent can execute in its sandbox, and (3) `bin/atlas-mcp.py`, an optional minimal MCP server over stdio for hosts that support local MCP servers. None of them is a chatbot, and none of them executes tasks, installs Skills, or sends data anywhere.
+ATLAS runs where the agent runs. The pack ships three consumption modes over the same Markdown source of truth: (1) plain files an agent can read, (2) `bin/atlas.py`, a dependency-free CLI the agent can execute in its sandbox, and (3) `bin/atlas-mcp.py`, an optional minimal MCP server over stdio for hosts that support local MCP servers. None of them is a chatbot or executes tasks. Only the CLI `install` command installs Skills, downloading them from GitHub.
 
 ## The three consumption modes
 
@@ -28,8 +28,8 @@ The CLI searches a generated index (`index/knowledge-index.json`). If that file 
 
 ## Boundaries and honest limits
 
-- The CLI and the MCP server are **read-only** over pack files. They never install skills, run third-party code, write to the workspace, or transmit data.
-- Running any code — including ATLAS's own scripts — is still an action. On first use the agent should say what it is about to run; per `../../protocols/security-and-consent.md`, installing or executing *third-party* code always requires explicit user approval.
+- The MCP server and the CLI query commands are **read-only**. `atlas install` is the exception: it downloads catalog skills at pinned refs and writes them to a skills directory. Neither runs third-party code.
+- Running any code — including ATLAS's own scripts — is still an action. On first use the agent should say what it is about to run; per `../../protocols/security-and-consent.md`, executing *third-party* code always requires explicit user approval; installing follows the saved install mode.
 - The knowledge index is a **snapshot** (reviewed 2026-12-05). For volatile facts (versions, pricing, security advisories, current support), the agent must verify against the live sources listed by `atlas.py sources` / `../../sources/registry.md` and record the checked date. Do not present snapshot content as current without checking.
 - MCP support varies by host. The bundled server implements the core JSON-RPC methods (`initialize`, `ping`, `tools/list`, `tools/call`) over stdio and nothing more. Hosts that require resources, prompts, sampling, or newer spec revisions may not be fully satisfied — in that case use the CLI or read the Markdown directly.
 - The pack cannot force an agent to behave well, and adds no capability the host does not already allow (file access, shell, MCP). Confirm what the host supports instead of assuming.

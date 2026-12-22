@@ -1051,7 +1051,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
             <a class="btn btn-ghost" href="#start">Point your agent here</a>
             <a class="btn btn-ghost" href="https://github.com/lucsdevgg/atlas/archive/refs/heads/main.zip">Download repo (.zip)</a>
           </div>
-          <p class="hero-note">Python 3.8+ · stdlib only · read-only</p>
+          <p class="hero-note">Python 3.8+ · stdlib only · installs pinned skills</p>
         </div>
 
         <div class="spec">
@@ -1266,8 +1266,8 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
         <div class="layer">
           <div class="layer-id">Layer 2</div>
           <h3>The local runtime</h3>
-          <p>A read-only Python CLI over those files. It searches and prints. It does not
-             think, and it cannot do anything on your behalf.</p>
+          <p>A Python CLI over those files. It searches, prints, and installs catalog skills
+             at pinned refs. It does not think or run what it installs.</p>
         </div>
         <div class="layer">
           <div class="layer-id">Layer 3</div>
@@ -1645,7 +1645,7 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
     <div class="footer-row">
       <div class="footer-brand">
         <b>ATLAS</b>
-        <p>A knowledge and operating guide for AI agents. Local-first, read-only, and
+        <p>A knowledge and operating guide for AI agents. Local-first and
            deliberately modest about what it can prove.</p>
       </div>
       <div class="footer-meta">
