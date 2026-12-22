@@ -42,7 +42,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <p><a href="README.html">English</a></p>
 <p><img src="../../assets/social-preview.png" alt="ATLAS — um guia de conhecimento para agentes de IA"></p>
 <p>Uma camada local de orientação para agentes de IA: um pacote de conhecimento portátil mais um site estático que o explica.</p>
-<p>O ATLAS <strong>não</strong> é um chatbot, não é um modelo e não é um serviço. É um conjunto de arquivos Markdown, uma CLI Python somente-leitura e um servidor MCP local opcional que ajudam um agente a decidir o que consultar, em quem confiar e como verificar o próprio trabalho. O agente que você já usa continua no controle.</p>
+<p>O ATLAS <strong>não</strong> é um chatbot, não é um modelo e não é um serviço. É um conjunto de arquivos Markdown, uma CLI Python e um servidor MCP local opcional que ajudam um agente a decidir o que consultar, em quem confiar e como verificar o próprio trabalho, mais um catálogo de skills auditadas que a CLI instala de verdade: <code>atlas install --recommended</code> baixa o conjunto principal (impeccable, ui-ux-pro-max, superpowers, ponytail, n8n-agent-skills) no pinned_ref exato auditado de cada ficha, nunca no HEAD mais recente. O agente que você já usa continua no controle.</p>
 <p><strong>Veja:</strong> https://atlas-lg.vercel.app (ou abra <code>index.html</code> direto). <strong>Como funciona:</strong> <a href="HOW-IT-WORKS.html">HOW-IT-WORKS.md</a> — o mecanismo e seus pontos fracos. <strong>Aponte um agente para cá:</strong> copie a frase de <a href="BOOTSTRAP.html"><code>BOOTSTRAP.md</code></a> — uma entrada única (<code>AGENTS.md</code>) para Claude Code, Codex, Gemini, harness próprio ou agente web via <a href="../../llms.txt"><code>llms.txt</code></a>. A busca entende português: <code>python3 agent-pack/bin/atlas.py search &quot;verificação&quot;</code>. <strong>Baixe o pacote:</strong> archive do repositório no GitHub (Code → Download ZIP), clone (o pacote é a pasta <code>agent-pack/</code>) ou use o pacote npm — <code>npx -p atlas-agent-pack atlas version</code> ou <code>npm install -g atlas-agent-pack</code>. Sem conta, sem build.</p>
 <h2 id="o-que-tem-aqui">O que tem aqui</h2>
 <div class="table-wrap"><table><thead><tr>
@@ -68,11 +68,15 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <blockquote><p>interpretador antes (por exemplo <code>set ATLAS_PYTHON=py</code> no cmd, ou</p></blockquote>
 <blockquote><p><code>$env:ATLAS_PYTHON = &quot;py&quot;</code> no PowerShell).</p></blockquote>
 <pre><code class="language-bash"># Via npm (Node 18+ e Python 3.8+ no PATH):
+npx -p atlas-agent-pack atlas install --recommended   # skills principais, refs fixadas
+npx -p atlas-agent-pack atlas install impeccable       # ou uma de cada vez
 npx -p atlas-agent-pack atlas list
 npx -p atlas-agent-pack atlas search &quot;skill discovery&quot;
 npx -p atlas-agent-pack atlas mcp-config
 # ou instale globalmente: npm install -g atlas-agent-pack
 # e use `atlas` e `atlas-mcp` diretamente.</code></pre>
+<p>O <code>atlas install</code> baixa cada ficha do catálogo no <code>pinned_ref</code> auditado (o commit exato que foi revisado, licença na ficha) e copia as pastas de skill para <code>~/.agents/skills/</code> por padrão. Use <code>--dir</code> para a pasta de outro host (por exemplo <code>.muse/skills</code>), <code>--dry-run</code> para pré-visualizar e <code>--force</code> para substituir uma cópia existente; sem <code>--force</code> nada é sobrescrito. Os protocolos e skills próprios do ATLAS já vêm no pacote.</p>
+<p>Como a instalação se comporta é escolha sua, feita uma vez só: o primeiro <code>install</code> interativo pergunta entre <strong>auto</strong> (instala sem perguntar, o padrão recomendado), <strong>ask</strong> (confirma cada instalação) e <strong>catalog</strong> (nunca instala, só mostra a ficha). A escolha fica salva em <code>~/.config/atlas/config.json</code> e muda quando quiser com <code>atlas config install-mode &lt;auto|ask|catalog&gt;</code>; agentes e CI usam auto, porque chamar o <code>install</code> já foi a decisão.</p>
 <pre><code class="language-bash"># Leia com qualquer editor, ou consulte localmente a partir de um clone:
 python3 agent-pack/bin/atlas.py list
 python3 agent-pack/bin/atlas.py search &quot;skill discovery&quot;
@@ -91,7 +95,7 @@ python3 agent-pack/bin/atlas.py mcp-config</code></pre>
     }
   }
 }</code></pre>
-<p>Todo comando aceita <code>--json</code>. Python 3.8+, só biblioteca padrão, somente-leitura. Nunca instala nada, nunca executa código de terceiros, nunca escreve no seu workspace e nunca envia dados para lugar nenhum.</p>
+<p>Todo comando aceita <code>--json</code>. Python 3.8+, só biblioteca padrão. Os comandos de consulta são somente-leitura e offline; o <code>install</code> é o único que usa a rede e escreve, e só na pasta de skills que você apontar. Nada do que é baixado é executado.</p>
 <h2 id="suporte-de-plataforma-demo">Suporte de plataforma é DEMO</h2>
 <p>Agentes locais de desktop/CLI conseguem iniciar o servidor stdio. Agentes web rodando na nuvem de um provedor <strong>não</strong> alcançam seu PC via stdio; precisam de um endpoint remoto seguro ou de uma cópia explícita do pacote no próprio sandbox. Nada disso está implementado. Toda entrada de plataforma continua rotulada <code>DEMO</code> até existir um teste reproduzível registrado — ver <a href="../agent-pack/knowledge/agent-systems/platform-support-demo.html"><code>agent-pack/knowledge/agent-systems/platform-support-demo.md</code></a>.</p>
 <h2 id="como-ele-se-parece">Como ele se parece</h2>
