@@ -59,7 +59,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 </li><li><code>index/knowledge-index.json</code> — generated search index (fallback: live scan).
 </li><li><code>knowledge/</code> — routing index and curated domain notes.
 </li><li><code>protocols/</code> — task, research, discovery, context, security, verification procedures.
-</li><li><code>catalog/skills.json</code> — the complete catalog: ATLAS&#x27;s own skills and protocols plus vetted third-party skills, each with <code>kind</code>, trigger, source, license, risk, and (externals) a pinned upstream ref + re-verification date. Discovery aid only; the site is generated from this file.
+</li><li><code>catalog/skills.json</code> — the complete catalog: ATLAS&#x27;s own skills and protocols plus vetted third-party skills, each with <code>kind</code>, trigger, source, license, risk, and (externals) a pinned upstream ref + re-verification date. Install entries with <code>atlas install &lt;id&gt;</code> at the audited pinned ref; the site is generated from this file.
 </li><li><code>protocols/agent-awareness.md</code> + <code>templates/</code> — capability inventory, state/handoff, budget, stop/escalation.
 </li><li><code>CHANGELOG.md</code>, <code>llms.txt</code> — version history and machine index for agents pointed at a link.
 </li><li><code>sources/registry.md</code> — primary references and provenance rules.
@@ -67,7 +67,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 </li></ul>
 <h2 id="install-use">Install / use</h2>
 <p>Point any agent at the repository root <code>AGENTS.md</code> (or <code>BOOTSTRAP.md</code> for the copy-paste phrase per host). To use the pack inside another project, copy the <strong>contents of the pack root together</strong>, preserving paths (<code>AGENTS.md</code>, <code>.agents/</code>, <code>bin/</code>, <code>index/</code>, <code>knowledge/</code>, <code>protocols/</code>, <code>catalog/</code>, <code>sources/</code>, and <code>evals/</code>) into a compatible workspace. If that project already has an <code>AGENTS.md</code>, review and merge the guidance rather than overwrite it. Then ask the agent to inspect the added pack. Host support and paths differ; do not claim activation unless confirmed. Alternatively, browse the Markdown files directly in the ATLAS site.</p>
-<p>The included <code>atlas-consult</code> skill is original ATLAS guidance. It is not the Vercel <code>find-skills</code> skill and does not install third-party code. It points the agent to the external discovery protocol when a skill capability gap exists.</p>
+<p>The included <code>atlas-consult</code> skill is original ATLAS guidance. It is not the Vercel <code>find-skills</code> skill. When a skill capability gap exists it routes to the catalog, and <code>atlas install &lt;id&gt;</code> fetches the chosen entry at its audited pinned ref.</p>
 <h2 id="safety-and-honesty">Safety and honesty</h2>
 <ul><li><code>bin/atlas.py</code> and <code>bin/atlas-mcp.py</code> are read-only over pack files: they never install Skills, execute third-party code, write to the workspace, or send data anywhere. Installing or running anything third-party still requires inspecting the source and explicit user approval.
 </li><li>The knowledge index is a snapshot (reviewed 2026-12-20). For volatile facts, verify against the live sources in <code>sources/registry.md</code> and record the checked date.

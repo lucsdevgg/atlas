@@ -12,10 +12,13 @@ Uma camada local de orientação para agentes de IA: um pacote de conhecimento
 portátil mais um site estático que o explica.
 
 O ATLAS **não** é um chatbot, não é um modelo e não é um serviço. É um
-conjunto de arquivos Markdown, uma CLI Python somente-leitura e um servidor
-MCP local opcional que ajudam um agente a decidir o que consultar, em quem
-confiar e como verificar o próprio trabalho. O agente que você já usa
-continua no controle.
+conjunto de arquivos Markdown, uma CLI Python e um servidor MCP local
+opcional que ajudam um agente a decidir o que consultar, em quem confiar e
+como verificar o próprio trabalho, mais um catálogo de skills auditadas que
+a CLI instala de verdade: `atlas install --recommended` baixa o conjunto
+principal (impeccable, ui-ux-pro-max, superpowers, ponytail,
+n8n-agent-skills) no pinned_ref exato auditado de cada ficha, nunca no HEAD
+mais recente. O agente que você já usa continua no controle.
 
 **Veja:** https://atlas-lg.vercel.app (ou abra `index.html` direto).
 **Como funciona:** [HOW-IT-WORKS.md](HOW-IT-WORKS.md) — o mecanismo e seus
@@ -55,12 +58,29 @@ conta, sem build.
 
 ```bash
 # Via npm (Node 18+ e Python 3.8+ no PATH):
+npx -p atlas-agent-pack atlas install --recommended   # skills principais, refs fixadas
+npx -p atlas-agent-pack atlas install impeccable       # ou uma de cada vez
 npx -p atlas-agent-pack atlas list
 npx -p atlas-agent-pack atlas search "skill discovery"
 npx -p atlas-agent-pack atlas mcp-config
 # ou instale globalmente: npm install -g atlas-agent-pack
 # e use `atlas` e `atlas-mcp` diretamente.
 ```
+
+O `atlas install` baixa cada ficha do catálogo no `pinned_ref` auditado (o
+commit exato que foi revisado, licença na ficha) e copia as pastas de skill
+para `~/.agents/skills/` por padrão. Use `--dir` para a pasta de outro host
+(por exemplo `.muse/skills`), `--dry-run` para pré-visualizar e `--force`
+para substituir uma cópia existente; sem `--force` nada é sobrescrito. Os
+protocolos e skills próprios do ATLAS já vêm no pacote.
+
+Como a instalação se comporta é escolha sua, feita uma vez só: o primeiro
+`install` interativo pergunta entre **auto** (instala sem perguntar, o
+padrão recomendado), **ask** (confirma cada instalação) e **catalog**
+(nunca instala, só mostra a ficha). A escolha fica salva em
+`~/.config/atlas/config.json` e muda quando quiser com
+`atlas config install-mode <auto|ask|catalog>`; agentes e CI usam auto,
+porque chamar o `install` já foi a decisão.
 
 ```bash
 # Leia com qualquer editor, ou consulte localmente a partir de um clone:
@@ -93,9 +113,10 @@ campo `cwd`; `--relative` escolhe a forma portátil:
 }
 ```
 
-Todo comando aceita `--json`. Python 3.8+, só biblioteca padrão,
-somente-leitura. Nunca instala nada, nunca executa código de terceiros,
-nunca escreve no seu workspace e nunca envia dados para lugar nenhum.
+Todo comando aceita `--json`. Python 3.8+, só biblioteca padrão. Os
+comandos de consulta são somente-leitura e offline; o `install` é o único
+que usa a rede e escreve, e só na pasta de skills que você apontar. Nada do
+que é baixado é executado.
 
 ## Suporte de plataforma é DEMO
 

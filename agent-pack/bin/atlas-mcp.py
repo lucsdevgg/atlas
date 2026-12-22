@@ -69,7 +69,7 @@ TOOLS = [
     },
     {
         "name": "atlas_find_skills",
-        "description": "Search the vetted external-skill catalog (source, license status, risk, install hint). Discovery only — never installs or runs anything.",
+        "description": "Search the vetted external-skill catalog (source, license status, risk, install hint). Read-only search; install entries with the `atlas install <id>` CLI command at the audited pinned ref.",
         "inputSchema": {
             "type": "object",
             "properties": {"query": {"type": "string", "description": "Capability query, e.g. 'accessibility audit react'."}},

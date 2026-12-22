@@ -89,7 +89,10 @@ Search the pack (English **and** Portuguese):
    menu. Ceremony scales with risk and irreversibility, not with habit.
    A one-file, low-risk task needs that file read and the change verified —
    not the full inventory/catalog/summary ritual; reserve the ritual for
-   multi-file, external or irreversible work.
+   multi-file, external or irreversible work. Ambiguity alone never blocks
+   reversible work (research, comparison, draft): assume the most plausible
+   interpretation, state it in one line, deliver, invite correction. A
+   blocking question that delivers nothing is a failure, not caution.
 7. **Precedence on conflict:** human's explicit instruction > task files in
    the target project > ATLAS guidance > host defaults. Report conflicts
    instead of silently picking one.

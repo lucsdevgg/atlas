@@ -452,5 +452,86 @@ class TestBlindTestFixes(PackFixture):
         self.assertNotIn("\n  atlas search", proc.stdout)
 
 
+    def test_install_internal_and_unknown_ids(self):
+        # Offline: local entries need no download, unknown ids error cleanly.
+        proc = self.cli("install", "atlas-consult", "--json")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        payload = json.loads(proc.stdout)
+        self.assertEqual(payload["results"][0]["status"], "included")
+        proc = self.cli("install", "nao-existe-xyz", "--json")
+        self.assertEqual(proc.returncode, 1)
+        payload = json.loads(proc.stdout)
+        self.assertEqual(payload["results"][0]["status"], "error")
+        proc = self.cli("install")
+        self.assertEqual(proc.returncode, 2)
+
+    def test_install_modes_config_catalog_ask(self):
+        # Offline: internal ids need no download, so modes can be exercised
+        # end to end. Config lives under a temp XDG_CONFIG_HOME.
+        env = dict(os.environ, XDG_CONFIG_HOME=str(self.tmp / "xdg"))
+
+        def cli(*args, stdin=""):
+            return subprocess.run(
+                [sys.executable, str(ATLAS), *args], input=stdin,
+                capture_output=True, text=True, timeout=60, env=env)
+
+        proc = cli("config", "--json")
+        self.assertIn("auto (default", json.loads(proc.stdout)["install_mode"])
+
+        proc = cli("config", "install-mode", "catalog")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        proc = cli("install", "impeccable", "--json")
+        payload = json.loads(proc.stdout)
+        self.assertEqual(payload["mode"], "catalog")
+        self.assertEqual(payload["results"][0]["status"], "catalog")
+
+        proc = cli("config", "install-mode", "ask")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        proc = cli("install", "atlas-consult", stdin="n\n")
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("Cancelled", proc.stdout)
+        proc = cli("install", "atlas-consult", "--yes", "--json")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(json.loads(proc.stdout)["mode"], "ask")
+
+        proc = cli("config", "install-mode", "auto", "--json")
+        self.assertEqual(json.loads(proc.stdout)["install_mode"], "auto")
+        saved = json.loads((self.tmp / "xdg" / "atlas" / "config.json").read_text())
+        self.assertEqual(saved["install_mode"], "auto")
+
+    def test_install_safe_extract_and_skill_dirs(self):
+        # Import the CLI as a module: extraction must refuse traversal and
+        # skill discovery must skip fixtures and collapse per-host copies.
+        import importlib.util
+        import io
+        import tarfile
+        spec = importlib.util.spec_from_file_location("atlas_cli", ATLAS)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        def tarball(members):
+            buf = io.BytesIO()
+            with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+                for name, text in members.items():
+                    data = text.encode()
+                    info = tarfile.TarInfo(name)
+                    info.size = len(data)
+                    tf.addfile(info, io.BytesIO(data))
+            return buf.getvalue()
+
+        evil = tarball({"repo-abc/../escape.txt": "x"})
+        with self.assertRaises(ValueError):
+            mod._safe_extract(evil, self.tmp / "evil")
+
+        good = tarball({
+            "repo-abc/skills/demo/SKILL.md": "---\nname: demo\ndescription: d\n---\n",
+            "repo-abc/.muse/skills/demo/SKILL.md": "---\nname: demo\ndescription: d\n---\n",
+            "repo-abc/tests/fixtures/fake/SKILL.md": "---\nname: fake\ndescription: d\n---\n",
+        })
+        root = mod._safe_extract(good, self.tmp / "good")
+        dirs = mod._skill_dirs(root)
+        self.assertEqual([d.relative_to(root).as_posix() for d in dirs], ["skills/demo"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
