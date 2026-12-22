@@ -2,7 +2,11 @@
 
 > Pack version: **0.8.1** · Knowledge snapshot: **2026-12-20** · Status: experimental
 > Single source of truth for the version: `agent-pack/version.json`.
-> ATLAS is Lucas Gabriel's reference home for every agent he points here —
+> ATLAS is a reference home for AI agents, maintained by Lucas Gabriel, for
+> every agent pointed here —
+> Note: `main` is ahead of the published pack 0.8.1. Catalog on `main`: 57
+> entries / 85 sources, including 4 Unreleased /goal entries; published
+> 0.8.1 closed with 53 entries / 81 sources (see CHANGELOG Unreleased).
 > Claude Code, Codex, Gemini, his own harness, weak or strong models.
 > It is guidance, not a model, not a service, and not a guarantee.
 

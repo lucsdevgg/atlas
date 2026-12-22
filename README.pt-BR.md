@@ -160,7 +160,7 @@ tem licença confirmada; não a redistribua.
 
 ## Status
 
-Pacote `0.8.1`, snapshot de conhecimento `2026-12-20`. Experimental. Ver
+Pacote `0.8.1`, snapshot de conhecimento `2026-12-20`. Experimental. A branch `main` está à frente da 0.8.1 publicada: o catálogo na `main` tem 57 entradas e 85 fontes registradas, das quais as quatro entradas /goal (fontes S82-S85) estão em Unreleased; a 0.8.1 publicada fechou com 53 entradas e 81 fontes. Ver
 [`CHANGELOG.md`](CHANGELOG.md) e [`COMPATIBILITY.md`](COMPATIBILITY.md)
 (as integrações de host continuam DEMO até um teste reproduzível ser
 registrado lá).

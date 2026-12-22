@@ -2,7 +2,10 @@
 
 > Reference home for AI agents (pack 0.8.1, knowledge snapshot 2026-12-20,
 > experimental). Guidance, protocols, skills catalog and verification rules
-> for any agent Lucas Gabriel points here. Start with AGENTS.md; load only
+> for any agent pointed here (maintained by Lucas Gabriel). Note: `main`
+> is ahead of published 0.8.1: 57 catalog entries / 85 sources on `main`,
+> including 4 Unreleased /goal entries; 0.8.1 closed with 53 / 81.
+> Start with AGENTS.md; load only
 > what the task needs. Host integrations are DEMO until tested and recorded.
 
 Site (short link): https://atlas-lg.vercel.app

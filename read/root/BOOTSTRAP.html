@@ -38,7 +38,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 </nav>
 <main>
 <h1 id="atlas-bootstrap-point-any-agent-here">ATLAS Bootstrap — point any agent here</h1>
-<p>One entry, every host. ATLAS pack <strong>0.8.1</strong> (snapshot 2026-12-20, experimental). Canonical entry file: <code>AGENTS.md</code> in this repository. Machine index: <code>llms.txt</code>. Site: https://atlas-lg.vercel.app · Repo: https://github.com/lucsdevgg/atlas</p>
+<p>One entry, every host. ATLAS pack <strong>0.8.1</strong> (snapshot 2026-12-20, experimental). Note: <code>main</code> is ahead of 0.8.1 (57 catalog entries incl. 4 Unreleased /goal entries; 0.8.1 closed with 53). Canonical entry file: <code>AGENTS.md</code> in this repository. Machine index: <code>llms.txt</code>. Site: https://atlas-lg.vercel.app · Repo: https://github.com/lucsdevgg/atlas</p>
 <h2 id="the-copy-paste-phrase-any-agent-with-web-access">The copy-paste phrase (any agent with web access)</h2>
 <pre><code class="language-text">Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack 0.8.1).
 1. Leia o bootstrap em https://raw.githubusercontent.com/lucsdevgg/atlas/main/AGENTS.md
@@ -53,6 +53,8 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 Tarefa: &lt;descreva a tarefa&gt;</code></pre>
 <p>English variant: same steps — read the raw <code>AGENTS.md</code>, stop and say so if you cannot access it, confirm pack version 0.8.1, inventory your capabilities, check the catalog first, summarize in ≤5 lines before acting, wait for OK on anything irreversible.</p>
 <p>Why each line exists: version check catches stale copies; the stop rule prevents hallucinated protocol; the ≤5-line summary catches misreading early; the task stays separate from the protocol.</p>
+<h2 id="pinning-a-revision-optional-recommended-for-reproducibility">Pinning a revision (optional, recommended for reproducibility)</h2>
+<p>The phrase above reads <code>AGENTS.md</code> from the mutable <code>main</code> branch, so two agents bootstrapped on different days may read different rules. To pin: replace <code>main</code> in the raw URL with a release tag or a full commit SHA, e.g. <code>https://raw.githubusercontent.com/lucsdevgg/atlas/&lt;tag-or-sha&gt;/AGENTS.md</code>, and check <code>agent-pack/version.json</code> at that same ref. There is no <code>v0.8.1</code> tag yet (only <code>v0.7.4</code> exists); until the maintainer tags releases, pin by commit SHA: open the repo, copy the SHA of the commit you audited, and use it in place of <code>main</code> everywhere. The one-line flow above stays valid for trying the latest; pinning is for work that must be reproducible.</p>
 <h2 id="per-host">Per host</h2>
 <h3 id="claude-code">Claude Code</h3>
 <p>Open/clone this repo: <code>CLAUDE.md</code> imports <code>AGENTS.md</code> (<code>@AGENTS.md</code>). Skills live in <code>agent-pack/.agents/skills/</code>; to use them in another project, copy the skill folder into that project&#x27;s <code>.agents/skills/</code> (or the host&#x27;s skill folder) and merge — never overwrite — any existing <code>AGENTS.md</code>/<code>CLAUDE.md</code>.</p>
@@ -62,7 +64,7 @@ Tarefa: &lt;descreva a tarefa&gt;</code></pre>
 <p>Reads <code>GEMINI.md</code>, which points to <code>AGENTS.md</code>. If your config supports <code>context.fileName</code>, you may add <code>AGENTS.md</code> there instead; the pointer file works either way.</p>
 <h3 id="cursor-copilot-other-editors">Cursor / Copilot / other editors</h3>
 <p><code>AGENTS.md</code> is the entry; <code>.github/muse-instructions.md</code> is a thin pointer for Copilot. Point rules files at <code>AGENTS.md</code>, never copy its content.</p>
-<h3 id="custom-harness-lucas-s-own-or-any-other">Custom harness (Lucas&#x27;s own, or any other)</h3>
+<h3 id="custom-harness-any">Custom harness (any)</h3>
 <p>Contract: read <code>AGENTS.md</code>, then treat these as data APIs — <code>agent-pack/version.json</code> (version), <code>agent-pack/catalog/skills.json</code> (catalog: id, kind, trigger, license, risk, pinned_ref for externals), <code>agent-pack/index/knowledge-index.json</code> (entries: id, title, area, path, summary, keywords, body_keywords, headings). Or shell out to the read-only CLI: <code>python3 agent-pack/bin/atlas.py search|read|list|skills|sources|verify|version --json</code>. Search accepts Portuguese and English. Optional local MCP (stdio, read-only): <code>python3 agent-pack/bin/atlas.py mcp-config</code>.</p>
 <h3 id="web-agent-no-shell">Web agent, no shell</h3>
 <p>Use the copy-paste phrase above, or point it at https://atlas-lg.vercel.app/llms.txt and let it fetch only what the task needs. It cannot reach a local MCP server through stdio — that boundary is real, not a configuration problem.</p>

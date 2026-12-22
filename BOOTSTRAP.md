@@ -1,6 +1,6 @@
 # ATLAS Bootstrap — point any agent here
 
-One entry, every host. ATLAS pack **0.8.1** (snapshot 2026-12-20, experimental).
+One entry, every host. ATLAS pack **0.8.1** (snapshot 2026-12-20, experimental). Note: `main` is ahead of 0.8.1 (57 catalog entries incl. 4 Unreleased /goal entries; 0.8.1 closed with 53).
 Canonical entry file: `AGENTS.md` in this repository. Machine index: `llms.txt`.
 Site: https://atlas-lg.vercel.app · Repo: https://github.com/lucsdevgg/atlas
 
@@ -29,6 +29,18 @@ Why each line exists: version check catches stale copies; the stop rule
 prevents hallucinated protocol; the ≤5-line summary catches misreading early;
 the task stays separate from the protocol.
 
+## Pinning a revision (optional, recommended for reproducibility)
+
+The phrase above reads `AGENTS.md` from the mutable `main` branch, so two
+agents bootstrapped on different days may read different rules. To pin:
+replace `main` in the raw URL with a release tag or a full commit SHA, e.g.
+`https://raw.githubusercontent.com/lucsdevgg/atlas/<tag-or-sha>/AGENTS.md`,
+and check `agent-pack/version.json` at that same ref. There is no `v0.8.1`
+tag yet (only `v0.7.4` exists); until the maintainer tags releases, pin by
+commit SHA: open the repo, copy the SHA of the commit you audited, and use
+it in place of `main` everywhere. The one-line flow above stays valid for
+trying the latest; pinning is for work that must be reproducible.
+
 ## Per host
 
 ### Claude Code
@@ -49,7 +61,7 @@ works either way.
 `AGENTS.md` is the entry; `.github/muse-instructions.md` is a thin pointer
 for Copilot. Point rules files at `AGENTS.md`, never copy its content.
 
-### Custom harness (Lucas's own, or any other)
+### Custom harness (any)
 Contract: read `AGENTS.md`, then treat these as data APIs —
 `agent-pack/version.json` (version), `agent-pack/catalog/skills.json`
 (catalog: id, kind, trigger, license, risk, pinned_ref for externals),
