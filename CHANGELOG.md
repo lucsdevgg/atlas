@@ -6,6 +6,12 @@ Deprecated rules are announced here one version before removal.
 
 ## Unreleased
 
+## 0.9.0 — 2026-12-22
+
+First npm release since 0.7.9: 0.8.0 and 0.8.1 were never published to npm, so their changes ship here too.
+
+**Behavior change:** ATLAS is no longer read-only. `atlas install` downloads third-party skills and writes them to disk; in the default `auto` mode it does not ask. Use `atlas config install-mode ask` or `catalog` to change that.
+
 ### Added
 - **Install mode, chosen once**: the first interactive `atlas install` asks how installs should behave: `auto` installs without asking (recommended default), `ask` shows ids/repos/pinned refs/destination and waits for a yes (`--yes` skips), `catalog` never installs and only prints the entry. The choice is saved in `~/.config/atlas/config.json` (XDG-aware) and changeable anytime with `atlas config install-mode <auto|ask|catalog>`; `atlas config` shows the current mode. Non-interactive callers get auto. Preference respected, audit boundary unchanged: only pinned refs are ever fetched.
 - **`atlas install`**: the catalog now installs for real. `atlas install <id>...` downloads each entry at its audited `pinned_ref` (exact reviewed commit, never latest HEAD), extracts it safely (path traversal refused, symlinks dropped, nothing executed), and copies its skill folders into `~/.agents/skills/` (`--dir` for another host folder, `--dry-run` to preview, `--force` to replace; existing copies are never overwritten silently). `atlas install --recommended` installs the core set: impeccable, ui-ux-pro-max, superpowers, ponytail, n8n-agent-skills (marked `recommended: true` in the catalog). ATLAS's own protocols/professions/skills already ship in the pack and report as included. Do differently: stop telling users to inspect-and-authorize each entry by hand; the pin is the audit boundary.

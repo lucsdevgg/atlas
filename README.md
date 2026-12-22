@@ -168,6 +168,6 @@ it has no confirmed license; do not redistribute it.
 
 ## Status
 
-Pack `0.8.1`, knowledge snapshot `2026-12-20`. Experimental. The `main` branch is ahead of the published 0.8.1: the catalog on `main` has 57 entries and 85 registered sources, of which the four /goal entries (sources S82-S85) are Unreleased; the published 0.8.1 closed with 53 entries and 81 sources. See `CHANGELOG.md` Unreleased. See
+Pack `0.9.0`, knowledge snapshot `2026-12-20`. Experimental. The catalog has 57 entries and 85 registered sources. See
 [`CHANGELOG.md`](CHANGELOG.md) and [`COMPATIBILITY.md`](COMPATIBILITY.md)
 (host integrations stay DEMO until a reproducible test is recorded there).

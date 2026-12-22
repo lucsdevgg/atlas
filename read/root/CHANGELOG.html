@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>ATLAS Changelog — ATLAS reader</title>
-<meta name="description" content="Human-readable rendering of CHANGELOG.md from the ATLAS pack v0.8.1. The raw Markdown stays the normative source for agents.">
+<meta name="description" content="Human-readable rendering of CHANGELOG.md from the ATLAS pack v0.9.0. The raw Markdown stays the normative source for agents.">
 <link rel="canonical" href="https://atlas-lg.vercel.app/read/root/CHANGELOG.html">
 <style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
 --muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
@@ -34,12 +34,15 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <div class="wrap">
 <nav class="reader-nav" aria-label="Reader">
   <a href="../../index.html">&larr; Back to ATLAS</a>
-  <span>pack v0.8.1 · <a href="../../CHANGELOG.md">raw Markdown</a></span>
+  <span>pack v0.9.0 · <a href="../../CHANGELOG.md">raw Markdown</a></span>
 </nav>
 <main>
 <h1 id="atlas-changelog">ATLAS Changelog</h1>
 <p>Pack contract versions. Version source of truth: <code>agent-pack/version.json</code>. Each entry says what changed and what an agent/human should do differently. Deprecated rules are announced here one version before removal.</p>
 <h2 id="unreleased">Unreleased</h2>
+<h2 id="0-9-0-2026-12-22">0.9.0 — 2026-12-22</h2>
+<p>First npm release since 0.7.9: 0.8.0 and 0.8.1 were never published to npm, so their changes ship here too.</p>
+<p><strong>Behavior change:</strong> ATLAS is no longer read-only. <code>atlas install</code> downloads third-party skills and writes them to disk; in the default <code>auto</code> mode it does not ask. Use <code>atlas config install-mode ask</code> or <code>catalog</code> to change that.</p>
 <h3 id="added">Added</h3>
 <ul><li><strong>Install mode, chosen once</strong>: the first interactive <code>atlas install</code> asks how installs should behave: <code>auto</code> installs without asking (recommended default), <code>ask</code> shows ids/repos/pinned refs/destination and waits for a yes (<code>--yes</code> skips), <code>catalog</code> never installs and only prints the entry. The choice is saved in <code>~/.config/atlas/config.json</code> (XDG-aware) and changeable anytime with <code>atlas config install-mode &lt;auto|ask|catalog&gt;</code>; <code>atlas config</code> shows the current mode. Non-interactive callers get auto. Preference respected, audit boundary unchanged: only pinned refs are ever fetched.
 </li><li><strong><code>atlas install</code></strong>: the catalog now installs for real. <code>atlas install &lt;id&gt;...</code> downloads each entry at its audited <code>pinned_ref</code> (exact reviewed commit, never latest HEAD), extracts it safely (path traversal refused, symlinks dropped, nothing executed), and copies its skill folders into <code>~/.agents/skills/</code> (<code>--dir</code> for another host folder, <code>--dry-run</code> to preview, <code>--force</code> to replace; existing copies are never overwritten silently). <code>atlas install --recommended</code> installs the core set: impeccable, ui-ux-pro-max, superpowers, ponytail, n8n-agent-skills (marked <code>recommended: true</code> in the catalog). ATLAS&#x27;s own protocols/professions/skills already ship in the pack and report as included. Do differently: stop telling users to inspect-and-authorize each entry by hand; the pin is the audit boundary.
