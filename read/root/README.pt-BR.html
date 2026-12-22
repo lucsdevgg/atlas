@@ -61,6 +61,12 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <tr><td><code>docs/archive/</code></td><td>Documentos históricos e o catálogo pt-BR anterior (<code>docs/archive/legacy/</code>). Guardados por proveniência, não são regras atuais.</td></tr>
 </tbody></table></div>
 <h2 id="usando-o-pacote">Usando o pacote</h2>
+<blockquote><p><strong>Atenção, o caminho npm também precisa de Python.</strong> O pacote npm é um</p></blockquote>
+<blockquote><p>wrapper Node fino em volta da CLI Python embutida, então o <code>npx</code> só</p></blockquote>
+<blockquote><p>funciona com Node 18+ <strong>e</strong> Python 3.8+ no PATH. No Windows, onde</p></blockquote>
+<blockquote><p><code>python3</code> costuma não existir, aponte o <code>ATLAS_PYTHON</code> pro seu</p></blockquote>
+<blockquote><p>interpretador antes (por exemplo <code>set ATLAS_PYTHON=py</code> no cmd, ou</p></blockquote>
+<blockquote><p><code>$env:ATLAS_PYTHON = &quot;py&quot;</code> no PowerShell).</p></blockquote>
 <pre><code class="language-bash"># Via npm (Node 18+ e Python 3.8+ no PATH):
 npx -p atlas-agent-pack atlas list
 npx -p atlas-agent-pack atlas search &quot;skill discovery&quot;
@@ -96,7 +102,7 @@ python3 agent-pack/bin/atlas.py mcp-config</code></pre>
 <tr><td><img src="../../docs/screenshots/desktop-1280.png" alt="O site do ATLAS em 1280px"></td><td><img src="../../docs/screenshots/mobile-390.png" alt="O site do ATLAS em 390px"></td></tr>
 </tbody></table></div>
 <p><img src="../../docs/screenshots/catalog-1280.png" alt="A seção do catálogo de skills"></p>
-<p>São capturas reais do site atual (pacote 0.7.10), renderizadas em Chromium headless — não são montagens.</p>
+<p>São capturas reais do site, renderizadas em Chromium headless — não são montagens. A versão do pacote nelas pode estar atrás da release atual; a versão que vale está em <a href="#status">Status</a>.</p>
 <h2 id="verificando">Verificando</h2>
 <pre><code class="language-bash">python3 scripts/build_agent_pack.py   # regenera índice + zip
 bash scripts/check_all.sh             # deve terminar com &quot;All checks passed&quot;</code></pre>
@@ -105,9 +111,9 @@ bash scripts/check_all.sh             # deve terminar com &quot;All checks passe
 <h2 id="pol-tica-de-afirma-es">Política de afirmações</h2>
 <p>Este repositório não afirma que o ATLAS elimina alucinações, garante segurança ou melhora a precisão em qualquer porcentagem. Nenhuma avaliação que sustente isso existe aqui. <code>agent-pack/evals/manager-cases.json</code> especifica testes de comportamento; <code>scripts/run_evals.py</code> valida uma gravação deles. Ele não chama nenhum modelo.</p>
 <h2 id="licen-as">Licenças</h2>
-<p>O material original do ATLAS — texto e código — é CC BY 4.0 (uma escolha deliberada e explícita por enquanto; uma licença dupla para o código é decisão do dono, não algo presumido aqui). Skills e padrões de terceiros continuam sob suas próprias licenças e não são relicenciados aqui — ver <a href="../../LICENSE"><code>LICENSE</code></a> e <a href="NOTICE.html"><code>NOTICE.md</code></a>. Entradas marcadas <strong>NOT VERIFIED</strong> não têm licença confirmada; não as redistribua.</p>
+<p>O material original do ATLAS — texto e código — é CC BY 4.0 (uma escolha deliberada e explícita por enquanto; uma licença dupla para o código é decisão do dono, não algo presumido aqui). Skills e padrões de terceiros continuam sob suas próprias licenças e não são relicenciados aqui — ver <a href="../../LICENSE"><code>LICENSE</code></a> e <a href="NOTICE.html"><code>NOTICE.md</code></a>. Todas as entradas do catálogo têm hoje a licença verificada no ref pinado, com a data registrada no catálogo. A regra do <strong>NOT VERIFIED</strong> é preventiva, para entradas futuras: se alguma for marcada assim, ela não tem licença confirmada; não a redistribua.</p>
 <h2 id="status">Status</h2>
-<p>Pacote <code>0.8.1</code>, snapshot de conhecimento <code>2026-12-20</code>. Experimental. Ver <a href="CHANGELOG.html"><code>CHANGELOG.md</code></a> e <a href="COMPATIBILITY.html"><code>COMPATIBILITY.md</code></a> (as integrações de host continuam DEMO até um teste reproduzível ser registrado lá).</p>
+<p>Pacote <code>0.8.1</code>, snapshot de conhecimento <code>2026-12-20</code>. Experimental. A branch <code>main</code> está à frente da 0.8.1 publicada: o catálogo na <code>main</code> tem 57 entradas e 85 fontes registradas, das quais as quatro entradas /goal (fontes S82-S85) estão em Unreleased; a 0.8.1 publicada fechou com 53 entradas e 81 fontes. Ver <a href="CHANGELOG.html"><code>CHANGELOG.md</code></a> e <a href="COMPATIBILITY.html"><code>COMPATIBILITY.md</code></a> (as integrações de host continuam DEMO até um teste reproduzível ser registrado lá).</p>
 </main>
 </div>
 </body>

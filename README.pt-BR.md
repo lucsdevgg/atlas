@@ -46,6 +46,13 @@ conta, sem build.
 
 ## Usando o pacote
 
+> **Atenção, o caminho npm também precisa de Python.** O pacote npm é um
+> wrapper Node fino em volta da CLI Python embutida, então o `npx` só
+> funciona com Node 18+ **e** Python 3.8+ no PATH. No Windows, onde
+> `python3` costuma não existir, aponte o `ATLAS_PYTHON` pro seu
+> interpretador antes (por exemplo `set ATLAS_PYTHON=py` no cmd, ou
+> `$env:ATLAS_PYTHON = "py"` no PowerShell).
+
 ```bash
 # Via npm (Node 18+ e Python 3.8+ no PATH):
 npx -p atlas-agent-pack atlas list
@@ -108,8 +115,9 @@ registrado — ver
 
 ![A seção do catálogo de skills](docs/screenshots/catalog-1280.png)
 
-São capturas reais do site atual (pacote 0.7.10), renderizadas em Chromium
-headless — não são montagens.
+São capturas reais do site, renderizadas em Chromium headless — não são
+montagens. A versão do pacote nelas pode estar atrás da release atual; a
+versão que vale está em [Status](#status).
 
 ## Verificando
 
@@ -144,12 +152,15 @@ O material original do ATLAS — texto e código — é CC BY 4.0 (uma escolha
 deliberada e explícita por enquanto; uma licença dupla para o código é
 decisão do dono, não algo presumido aqui). Skills e padrões de terceiros
 continuam sob suas próprias licenças e não são relicenciados aqui — ver
-[`LICENSE`](LICENSE) e [`NOTICE.md`](NOTICE.md). Entradas marcadas
-**NOT VERIFIED** não têm licença confirmada; não as redistribua.
+[`LICENSE`](LICENSE) e [`NOTICE.md`](NOTICE.md).
+Todas as entradas do catálogo têm hoje a licença verificada no ref pinado,
+com a data registrada no catálogo. A regra do **NOT VERIFIED** é
+preventiva, para entradas futuras: se alguma for marcada assim, ela não
+tem licença confirmada; não a redistribua.
 
 ## Status
 
-Pacote `0.8.1`, snapshot de conhecimento `2026-12-20`. Experimental. Ver
+Pacote `0.8.1`, snapshot de conhecimento `2026-12-20`. Experimental. A branch `main` está à frente da 0.8.1 publicada: o catálogo na `main` tem 57 entradas e 85 fontes registradas, das quais as quatro entradas /goal (fontes S82-S85) estão em Unreleased; a 0.8.1 publicada fechou com 53 entradas e 81 fontes. Ver
 [`CHANGELOG.md`](CHANGELOG.md) e [`COMPATIBILITY.md`](COMPATIBILITY.md)
 (as integrações de host continuam DEMO até um teste reproduzível ser
 registrado lá).

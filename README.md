@@ -38,6 +38,13 @@ work. The agent you already use stays in control.
 
 ## Using the pack
 
+> **Heads-up, the npm path needs Python too.** The npm package is a thin
+> Node wrapper around the bundled Python CLI, so `npx` only works with
+> Node 18+ **and** Python 3.8+ on your PATH. On Windows, where `python3`
+> often does not exist, point `ATLAS_PYTHON` at your interpreter first
+> (for example `set ATLAS_PYTHON=py` in cmd, or
+> `$env:ATLAS_PYTHON = "py"` in PowerShell).
+
 ```bash
 # Via npm (Node 18+ and Python 3.8+ on your PATH):
 npx -p atlas-agent-pack atlas list
@@ -98,8 +105,9 @@ reproducible test is recorded — see
 
 ![The skill catalog section](docs/screenshots/catalog-1280.png)
 
-These are real captures of the current site (pack 0.7.10), rendered in headless
-Chromium — not mockups.
+These are real captures of the site, rendered in headless Chromium — not
+mockups. The pack version they show may lag the current release; see
+[Status](#status) for the version that counts.
 
 ## Verifying
 
@@ -132,11 +140,13 @@ Original ATLAS material — text and code — is CC BY 4.0 (a deliberate,
 explicit choice for now; a dual license for code is an owner decision, not
 assumed here). Third-party skills and standards remain
 under their own licenses and are not relicensed here — see [`LICENSE`](LICENSE).
-Catalog entries marked **NOT VERIFIED** have no confirmed license; do not
-redistribute them.
+Every catalog entry currently has a license verified at its pinned ref,
+with the date recorded in the catalog. The **NOT VERIFIED** rule is
+preventive, for future entries: if an entry is ever marked NOT VERIFIED,
+it has no confirmed license; do not redistribute it.
 
 ## Status
 
-Pack `0.8.1`, knowledge snapshot `2026-12-20`. Experimental. See
+Pack `0.8.1`, knowledge snapshot `2026-12-20`. Experimental. The `main` branch is ahead of the published 0.8.1: the catalog on `main` has 57 entries and 85 registered sources, of which the four /goal entries (sources S82-S85) are Unreleased; the published 0.8.1 closed with 53 entries and 81 sources. See `CHANGELOG.md` Unreleased. See
 [`CHANGELOG.md`](CHANGELOG.md) and [`COMPATIBILITY.md`](COMPATIBILITY.md)
 (host integrations stay DEMO until a reproducible test is recorded there).
