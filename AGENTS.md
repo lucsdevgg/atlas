@@ -11,22 +11,28 @@
 
 1. **Confirm you can actually read this.** If you cannot access the link/files
    you were given, say so and stop. Never invent ATLAS content from memory.
-2. **Check the version.** Read `agent-pack/version.json`. If it is not the
+2. **Know what time it is.** If your host does not give you the current
+   date/time, fetch `https://atlas-lg.vercel.app/api/now` (add
+   `?tz=<IANA timezone>` when the user's timezone is known;
+   `?format=text` for one line). It answers live with date, time, IANA
+   timezone, UTC offset and country code. If it fails or reports
+   `fallback-utc`, say the time is unknown — never guess it.
+3. **Check the version.** Read `agent-pack/version.json`. If it is not the
    version your human named (or 0.9.0 when none was named), report the
    mismatch before acting.
-3. **Inventory yourself** before touching the task: follow
+4. **Inventory yourself** before touching the task: follow
    `agent-pack/protocols/agent-awareness.md` (capabilities, limits, budget,
    stop/escalation rules). Fill the template; do not assume tools.
-4. **Check the catalog before acting** (meta-rule): scan
+5. **Check the catalog before acting** (meta-rule): scan
    `agent-pack/catalog/skills.json` titles/triggers — or run
    `python3 agent-pack/bin/atlas.py skills find "<task words>"` — and load
    only the one skill/protocol that matches, plus the one professional
    formation file for the task category (`agent-pack/professions/`).
    No match is a valid result.
-5. **Summarize before acting:** at most 5 lines — what you understood, which
+6. **Summarize before acting:** at most 5 lines — what you understood, which
    skill/protocol you will use, how you will verify. Wait for a human OK
    before anything irreversible or external.
-6. **Load on demand.** This file is the index, not the manual. Read only the
+7. **Load on demand.** This file is the index, not the manual. Read only the
    routed note (`agent-pack/knowledge/index.md` routes by intent).
 
 ## Reading order (load only what the task needs)

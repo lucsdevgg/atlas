@@ -134,6 +134,14 @@ if catalog_path.exists():
                 for key in ("pinned_ref", "license_verified", "reverify_due"):
                     if not skill.get(key):
                         errors.append(f"catalog/skills.json: external entry missing {key}: {sid}")
+                # source_paths, when declared, scopes the installer to the
+                # audited folders; it must stay inside the repo.
+                sp = skill.get("source_paths")
+                if sp is not None:
+                    if not isinstance(sp, list) or not sp or not all(
+                            isinstance(x, str) and x and not x.startswith(("/", "\\"))
+                            and ".." not in x.split("/") for x in sp):
+                        errors.append(f"catalog/skills.json: invalid source_paths: {sid} -> {sp!r}")
     except json.JSONDecodeError as exc:
         errors.append(f"catalog/skills.json is not valid JSON: {exc}")
 

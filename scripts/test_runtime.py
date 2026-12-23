@@ -532,6 +532,16 @@ class TestBlindTestFixes(PackFixture):
         dirs = mod._skill_dirs(root)
         self.assertEqual([d.relative_to(root).as_posix() for d in dirs], ["skills/demo"])
 
+        scoped = tarball({
+            "repo-abc/skills/demo/SKILL.md": "---\nname: demo\ndescription: d\n---\n",
+            "repo-abc/.claude/skills/dev/SKILL.md": "---\nname: dev\ndescription: d\n---\n",
+            "repo-abc/bench/variant/SKILL.md": "---\nname: variant\ndescription: d\n---\n",
+        })
+        root2 = mod._safe_extract(scoped, self.tmp / "scoped")
+        dirs2 = mod._skill_dirs(root2, ["skills/demo"])
+        self.assertEqual([d.relative_to(root2).as_posix() for d in dirs2], ["skills/demo"])
+        self.assertEqual(mod._skill_dirs(root2, ["../escape"]), [])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

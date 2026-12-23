@@ -1061,11 +1061,11 @@ td strong { color: var(--text-primary); font-weight: 600; }
           </div>
           <div class="spec-body">
             <div class="spec-row"><span class="spec-key">knowledge notes</span><span class="spec-val">{{COUNT_NOTES}}</span></div>
-            <div class="spec-row"><span class="spec-key">catalog entries (main)</span><span class="spec-val">{{COUNT_SKILLS}}</span></div>
-            <div class="spec-row"><span class="spec-key">of which unreleased</span><span class="spec-val">4 /goal entries</span></div>
+            <div class="spec-row"><span class="spec-key">catalog entries</span><span class="spec-val">{{COUNT_SKILLS}}</span></div>
+            <div class="spec-row"><span class="spec-key">installs</span><span class="spec-val">pinned refs only</span></div>
             <div class="spec-row"><span class="spec-key">registered sources</span><span class="spec-val">{{COUNT_SOURCES}}</span></div>
             <div class="spec-row"><span class="spec-key">network calls</span><span class="spec-val ok">0</span></div>
-            <div class="spec-row"><span class="spec-key">writes to disk</span><span class="spec-val ok">none</span></div>
+            <div class="spec-row"><span class="spec-key">writes to disk</span><span class="spec-val">only on atlas install</span></div>
             <div class="spec-row"><span class="spec-key">MCP transport</span><span class="spec-val">stdio (local)</span></div>
           </div>
         </div>
@@ -1078,8 +1078,8 @@ td strong { color: var(--text-primary); font-weight: 600; }
       </div>
 
       <div class="marquee" aria-hidden="true"><div class="marquee-track">
-        <span><b>Route</b> to sources</span><span><b>Verify</b> the work</span><span><b>Cite</b> the evidence</span><span><b>Compare</b> before choosing</span><span>Local-first</span><span>No telemetry</span><span>Read-only</span><span>Stdlib only</span>
-        <span><b>Route</b> to sources</span><span><b>Verify</b> the work</span><span><b>Cite</b> the evidence</span><span><b>Compare</b> before choosing</span><span>Local-first</span><span>No telemetry</span><span>Read-only</span><span>Stdlib only</span>
+        <span><b>Route</b> to sources</span><span><b>Verify</b> the work</span><span><b>Cite</b> the evidence</span><span><b>Compare</b> before choosing</span><span>Local-first</span><span>No telemetry</span><span>Pinned installs</span><span>Stdlib only</span>
+        <span><b>Route</b> to sources</span><span><b>Verify</b> the work</span><span><b>Cite</b> the evidence</span><span><b>Compare</b> before choosing</span><span>Local-first</span><span>No telemetry</span><span>Pinned installs</span><span>Stdlib only</span>
       </div></div>
     </div>
   </section>
@@ -1125,11 +1125,15 @@ td strong { color: var(--text-primary); font-weight: 600; }
               <pre class="bootstrap-preview" id="bootstrapTextEn" lang="en">You will work following Atlas, my reference protocol (pack {{PACK_VERSION}}).
 1. Read the bootstrap at https://raw.githubusercontent.com/lucsdevgg/atlas/main/AGENTS.md
    If you cannot access it, say so and stop — do not invent its contents.
-2. Check the version in agent-pack/version.json; if it is not {{PACK_VERSION}}, let me know before acting.
-3. Follow its laws and index: inventory your capabilities
+2. If you do not know the current date/time, fetch https://atlas-lg.vercel.app/api/now
+   (add ?tz=&lt;IANA timezone&gt; if my timezone is known; ?format=text for one line).
+   It answers live with date, time, timezone, UTC offset and country. If it
+   fails or says fallback-utc, say the time is unknown — never guess it.
+3. Check the version in agent-pack/version.json; if it is not {{PACK_VERSION}}, let me know before acting.
+4. Follow its laws and index: inventory your capabilities
    (agent-pack/protocols/agent-awareness.md), check the catalog before acting
    and load only the skill/protocol and the category formation (agent-pack/professions/) that the task requires.
-4. Before acting, summarize in at most 5 lines: what you understood, which skill/protocol
+5. Before acting, summarize in at most 5 lines: what you understood, which skill/protocol
    you will use, and how you will verify it. Wait for my OK if anything is irreversible.
 Task: &lt;describe the task&gt;</pre>
               <div class="bootstrap-row">
@@ -1146,11 +1150,15 @@ Task: &lt;describe the task&gt;</pre>
               <pre class="bootstrap-preview" id="bootstrapText" lang="pt-BR">Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack {{PACK_VERSION}}).
 1. Leia o bootstrap em https://raw.githubusercontent.com/lucsdevgg/atlas/main/AGENTS.md
    Se não conseguir acessar, diga isso e pare — não invente o conteúdo.
-2. Confira a versão em agent-pack/version.json; se não for {{PACK_VERSION}}, avise antes de agir.
-3. Siga as leis e o índice dele: inventarie suas capacidades
+2. Se não souber a data/hora atual, busque https://atlas-lg.vercel.app/api/now
+   (adicione ?tz=&lt;fuso IANA&gt; se meu fuso for conhecido; ?format=text p/ uma linha).
+   Responde ao vivo com data, hora, fuso, offset UTC e país. Se falhar ou
+   disser fallback-utc, diga que não sabe a hora — nunca chute.
+3. Confira a versão em agent-pack/version.json; se não for {{PACK_VERSION}}, avise antes de agir.
+4. Siga as leis e o índice dele: inventarie suas capacidades
    (agent-pack/protocols/agent-awareness.md), cheque o catálogo antes de agir
    e carregue só a skill/protocolo e a formação da categoria (agent-pack/professions/) que a tarefa pedir.
-4. Antes de agir, resuma em até 5 linhas: o que entendeu, qual skill/protocolo
+5. Antes de agir, resuma em até 5 linhas: o que entendeu, qual skill/protocolo
    vai usar e como vai verificar. Espere meu ok se algo for irreversível.
 Tarefa: &lt;descreva a tarefa&gt;</pre>
         <span class="cmd-status" id="copyStatusEn" role="status" aria-live="polite" aria-atomic="true"></span>

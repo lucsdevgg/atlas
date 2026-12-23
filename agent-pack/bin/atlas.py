@@ -722,6 +722,11 @@ def _safe_extract(data: bytes, dest: Path) -> Path:
 
 _FIXTURE_PARTS = {"test", "tests", "fixture", "fixtures", "example", "examples",
                   "__tests__", "e2e", "spec", "specs"}
+# Host-specific copies and benchmark fixtures: last resort only, so a repo
+# whose only skill lives under .claude/ still installs it instead of falling
+# back to copying the whole repository. Entries with source_paths never
+# reach this heuristic for folders outside the audited paths.
+_FALLBACK_PARTS = {".claude", "bench", "benchmarks"}
 
 
 def _skill_name(skill_md: Path) -> str:
@@ -733,7 +738,17 @@ def _skill_name(skill_md: Path) -> str:
     return m.group(1) if m else skill_md.parent.name
 
 
-def _skill_dirs(repo_root: Path) -> list:
+def _source_path_ok(rel: Path, source_paths) -> bool:
+    for raw in source_paths or []:
+        sp = Path(str(raw))
+        if sp.is_absolute() or ".." in sp.parts or not sp.parts:
+            continue
+        if rel == sp or sp in rel.parents:
+            return True
+    return False
+
+
+def _skill_dirs(repo_root: Path, source_paths=None) -> list:
     """Directories holding a SKILL.md, outermost first, no nested duplicates.
 
     Repos ship the same skill copied per host (skills/, .agents/skills/,
@@ -742,13 +757,17 @@ def _skill_dirs(repo_root: Path) -> list:
     skipped and duplicates collapse by frontmatter name, preferring the
     shallowest, most canonical location.
     """
-    candidates = []
+    candidates, fallback = [], []
     for skill_md in sorted(repo_root.rglob("SKILL.md")):
         d = skill_md.parent
         rel = d.relative_to(repo_root)
         if any(part in SCAN_SKIP_PARTS or part in _FIXTURE_PARTS for part in rel.parts):
             continue
-        candidates.append(d)
+        if source_paths and not _source_path_ok(rel, source_paths):
+            continue
+        bucket = fallback if any(part in _FALLBACK_PARTS for part in rel.parts) else candidates
+        bucket.append(d)
+    candidates = candidates or fallback
     # Outermost wins over nested (a pack root containing sub-skills is one
     # install unit only when the root itself is the skill).
     outermost = [d for d in candidates
@@ -791,12 +810,15 @@ def _install_one(pack: Path, skill: dict, dest: Path, force: bool, dry_run: bool
             repo_root = _safe_extract(data, Path(tmp))
         except (tarfile.TarError, ValueError, OSError) as exc:
             return dict(base, status="error", paths=[], message=f"extract failed: {exc}")
-        dirs = _skill_dirs(repo_root)
+        dirs = _skill_dirs(repo_root, skill.get("source_paths"))
         # (source dir, target name). A skill at the repo root takes the
         # catalog id; nested skills keep their own folder name.
         if dirs:
             plan = [(d, sid if d == repo_root else _skill_name(d / "SKILL.md")) for d in dirs]
             note = ""
+        elif skill.get("source_paths"):
+            return dict(base, status="error", paths=[],
+                        message=f"no SKILL.md under audited source_paths {skill.get('source_paths')}; refusing to copy unaudited folders")
         else:
             plan = [(repo_root, sid)]
             note = "no SKILL.md in repo; copied the whole repository"
