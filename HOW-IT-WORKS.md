@@ -59,12 +59,12 @@ An embedding index would rank better on paraphrases. It was not used because:
 
 - It adds a dependency and a model download to a pack whose promise is
   "standard-library Python, works offline".
-- For 33 notes, word-level matching with stemming is transparent and
+- For 63 notes, word-level matching with stemming is transparent and
   debuggable: you can explain any result.
 - The pack is small enough that a wrong first guess costs one extra search.
 
 **Measured honestly:** before the fixes, "how do I verify" returned *none* of
-the six verification protocols. The token `i` appeared in 33 of 33 notes and
+the six verification protocols. The token `i` appeared in every note of the then-33-note pack and
 dominated the score. After stopword removal and stemming, 8 of 8 realistic
 queries return the expected document in the top three. That is a real fix to a
 real defect, not a benchmark result.

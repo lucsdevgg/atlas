@@ -74,11 +74,11 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <p>An embedding index would rank better on paraphrases. It was not used because:</p>
 <ul><li>It adds a dependency and a model download to a pack whose promise is
  &quot;standard-library Python, works offline&quot;.
-</li><li>For 33 notes, word-level matching with stemming is transparent and
+</li><li>For 63 notes, word-level matching with stemming is transparent and
  debuggable: you can explain any result.
 </li><li>The pack is small enough that a wrong first guess costs one extra search.
 </li></ul>
-<p><strong>Measured honestly:</strong> before the fixes, &quot;how do I verify&quot; returned <em>none</em> of the six verification protocols. The token <code>i</code> appeared in 33 of 33 notes and dominated the score. After stopword removal and stemming, 8 of 8 realistic queries return the expected document in the top three. That is a real fix to a real defect, not a benchmark result.</p>
+<p><strong>Measured honestly:</strong> before the fixes, &quot;how do I verify&quot; returned <em>none</em> of the six verification protocols. The token <code>i</code> appeared in every note of the then-33-note pack and dominated the score. After stopword removal and stemming, 8 of 8 realistic queries return the expected document in the top three. That is a real fix to a real defect, not a benchmark result.</p>
 <p><strong>What this is not:</strong> there is no measurement of whether the search finds <em>the best</em> document, only that it finds <em>a correct</em> one for queries I wrote. A different author would write different queries. That is a sample of one.</p>
 <hr>
 <h2 id="the-mcp-server">The MCP server</h2>
