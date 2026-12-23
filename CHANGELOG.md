@@ -7,6 +7,7 @@ Deprecated rules are announced here one version before removal.
 ## Unreleased
 
 ### Added
+- Live clock endpoint `GET /api/now` for web agents that do not know the date/time: computed at request time (server clock + IANA rules via Intl), returns UTC, local date/time, weekday, IANA timezone, UTC offset and country code only; `?tz=` overrides, `?format=text` for one line, `Cache-Control: no-store`, labeled UTC fallback instead of guessing. Bootstrap phrases, AGENTS.md and llms.txt point to it. No city/coordinates/IP read or returned.
 - Five optional catalog entries, outside the recommended core (`playwright-cli` Microsoft Apache-2.0, `cloudflare-security-audit` Cloudflare MIT, `supabase-agent-skills` Supabase MIT, `web-quality-skills` Addy Osmani MIT, `gsap-skills` GreenSock MIT skills repo; licenses read at pinned refs on 2026-12-23; sources S86-S90). Catalog 57 -> 62 entries, sources 85 -> 90.
 
 ### Fixed

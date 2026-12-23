@@ -47,6 +47,12 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <h2 id="if-you-are-an-agent-arriving-here-do-this-in-order">If you are an agent arriving here, do this in order</h2>
 <ol><li><strong>Confirm you can actually read this.</strong> If you cannot access the link/files
  you were given, say so and stop. Never invent ATLAS content from memory.
+</li><li><strong>Know what time it is.</strong> If your host does not give you the current
+ date/time, fetch <code>https://atlas-lg.vercel.app/api/now</code> (add
+ <code>?tz=&lt;IANA timezone&gt;</code> when the user's timezone is known;
+ <code>?format=text</code> for one line). It answers live with date, time, IANA
+ timezone, UTC offset and country code. If it fails or reports
+ <code>fallback-utc</code>, say the time is unknown — never guess it.
 </li><li><strong>Check the version.</strong> Read <code>agent-pack/version.json</code>. If it is not the
  version your human named (or 0.9.0 when none was named), report the
  mismatch before acting.

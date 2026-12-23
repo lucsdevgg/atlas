@@ -43,15 +43,20 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <pre><code class="language-text">Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack 0.9.0).
 1. Leia o bootstrap em https://raw.githubusercontent.com/lucsdevgg/atlas/main/AGENTS.md
    Se não conseguir acessar, diga isso e pare — não invente o conteúdo.
-2. Confira a versão em agent-pack/version.json; se não for 0.9.0, avise antes de agir.
-3. Siga as leis e o índice dele: inventarie suas capacidades
+2. Se não souber a data/hora atual, busque https://atlas-lg.vercel.app/api/now
+   (adicione ?tz=&lt;fuso IANA&gt; se meu fuso for conhecido; ?format=text p/ uma linha).
+   Responde ao vivo com data, hora, fuso, offset UTC e país. Se falhar ou
+   disser fallback-utc, diga que não sabe a hora — nunca chute.
+3. Confira a versão em agent-pack/version.json; se não for 0.9.0, avise antes de agir.
+4. Siga as leis e o índice dele: inventarie suas capacidades
    (agent-pack/protocols/agent-awareness.md), cheque o catálogo antes de agir
    e carregue só a skill/protocolo que a tarefa pedir (mapa primeiro:
    agent-pack/protocols/token-economy.md).
-4. Antes de agir, resuma em até 5 linhas: o que entendeu, qual skill/protocolo
+5. Antes de agir, resuma em até 5 linhas: o que entendeu, qual skill/protocolo
    vai usar e como vai verificar. Espere meu ok se algo for irreversível.
 Tarefa: &lt;descreva a tarefa&gt;</code></pre>
-<p>English variant: same steps — read the raw <code>AGENTS.md</code>, stop and say so if you cannot access it, confirm pack version 0.9.0, inventory your capabilities, check the catalog first, summarize in ≤5 lines before acting, wait for OK on anything irreversible.</p>
+<p>English variant: same steps — read the raw <code>AGENTS.md</code>, stop and say so if you cannot access it, fetch the live clock at https://atlas-lg.vercel.app/api/now
+if you do not know the date/time, confirm pack version 0.9.0, inventory your capabilities, check the catalog first, summarize in ≤5 lines before acting, wait for OK on anything irreversible.</p>
 <p>Why each line exists: version check catches stale copies; the stop rule prevents hallucinated protocol; the ≤5-line summary catches misreading early; the task stays separate from the protocol.</p>
 <h2 id="pinning-a-revision-optional-recommended-for-reproducibility">Pinning a revision (optional, recommended for reproducibility)</h2>
 <p>The phrase above reads <code>AGENTS.md</code> from the mutable <code>main</code> branch, so two agents bootstrapped on different days may read different rules. To pin: replace <code>main</code> in the raw URL with a release tag or a full commit SHA, e.g. <code>https://raw.githubusercontent.com/lucsdevgg/atlas/&lt;tag-or-sha&gt;/AGENTS.md</code>, and check <code>agent-pack/version.json</code> at that same ref. There is no <code>v0.9.0</code> tag yet (only <code>v0.7.4</code> exists); until the maintainer tags releases, pin by commit SHA: open the repo, copy the SHA of the commit you audited, and use it in place of <code>main</code> everywhere. The one-line flow above stays valid for trying the latest; pinning is for work that must be reproducible.</p>
@@ -101,6 +106,8 @@ e como vai verificar. (6) Diga o que você não sabe e o que não checou.</code>
 </li></ol>
 <h2 id="honest-status">Honest status</h2>
 <p>Every host integration is <strong>DEMO</strong> until a reproducible test is recorded in <code>COMPATIBILITY.md</code>. This file describes the intended entry surface, not a measured result on any specific host version.</p>
+<h2 id="live-clock-for-web-agents-without-a-date-time">Live clock (for web agents without a date/time)</h2>
+<p><code>GET https://atlas-lg.vercel.app/api/now</code> answers at request time — never a fixed string that ages — with <code>now_utc</code>, <code>date</code>, <code>time</code>, <code>weekday</code>, <code>timezone</code> (IANA), <code>utc_offset</code>, <code>iso_local</code>, <code>country</code> (ISO code only) and <code>timezone_source</code>. Pass <code>?tz=America/Sao_Paulo</code> (any IANA zone) when the user's timezone is known; otherwise the platform's coarse IP timezone/country is used, and if neither exists the answer is labeled <code>fallback-utc</code>. <code>?format=text</code> returns one plain line. Responses carry <code>Cache-Control: no-store</code>. No city, coordinates or IP are read or returned. If the endpoint fails, the agent must say the current time is unknown and ask — never guess a date, timezone or country.</p>
 </main>
 </div>
 </body>

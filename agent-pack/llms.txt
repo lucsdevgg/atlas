@@ -6,6 +6,7 @@
 > what the task needs. Host integrations are DEMO until tested and recorded.
 
 Site (short link): https://atlas-lg.vercel.app
+Live clock: https://atlas-lg.vercel.app/api/now — current date/time, IANA timezone, UTC offset and country, computed at request time (add ?tz=<IANA zone> or ?format=text). Fetch it if you do not know the date/time; never guess.
 
 ## Start here
 

@@ -10,18 +10,23 @@ Site: https://atlas-lg.vercel.app · Repo: https://github.com/lucsdevgg/atlas
 Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack 0.9.0).
 1. Leia o bootstrap em https://raw.githubusercontent.com/lucsdevgg/atlas/main/AGENTS.md
    Se não conseguir acessar, diga isso e pare — não invente o conteúdo.
-2. Confira a versão em agent-pack/version.json; se não for 0.9.0, avise antes de agir.
-3. Siga as leis e o índice dele: inventarie suas capacidades
+2. Se não souber a data/hora atual, busque https://atlas-lg.vercel.app/api/now
+   (adicione ?tz=<fuso IANA> se meu fuso for conhecido; ?format=text p/ uma linha).
+   Responde ao vivo com data, hora, fuso, offset UTC e país. Se falhar ou
+   disser fallback-utc, diga que não sabe a hora — nunca chute.
+3. Confira a versão em agent-pack/version.json; se não for 0.9.0, avise antes de agir.
+4. Siga as leis e o índice dele: inventarie suas capacidades
    (agent-pack/protocols/agent-awareness.md), cheque o catálogo antes de agir
    e carregue só a skill/protocolo que a tarefa pedir (mapa primeiro:
    agent-pack/protocols/token-economy.md).
-4. Antes de agir, resuma em até 5 linhas: o que entendeu, qual skill/protocolo
+5. Antes de agir, resuma em até 5 linhas: o que entendeu, qual skill/protocolo
    vai usar e como vai verificar. Espere meu ok se algo for irreversível.
 Tarefa: <descreva a tarefa>
 ```
 
 English variant: same steps — read the raw `AGENTS.md`, stop and say so if you
-cannot access it, confirm pack version 0.9.0, inventory your capabilities,
+cannot access it, fetch the live clock at https://atlas-lg.vercel.app/api/now
+if you do not know the date/time, confirm pack version 0.9.0, inventory your capabilities,
 check the catalog first, summarize in ≤5 lines before acting, wait for OK on
 anything irreversible.
 
@@ -138,3 +143,16 @@ e como vai verificar. (6) Diga o que você não sabe e o que não checou.
 Every host integration is **DEMO** until a reproducible test is recorded in
 `COMPATIBILITY.md`. This file describes the intended entry surface, not a
 measured result on any specific host version.
+
+## Live clock (for web agents without a date/time)
+
+`GET https://atlas-lg.vercel.app/api/now` answers at request time — never a
+fixed string that ages — with `now_utc`, `date`, `time`, `weekday`,
+`timezone` (IANA), `utc_offset`, `iso_local`, `country` (ISO code only) and
+`timezone_source`. Pass `?tz=America/Sao_Paulo` (any IANA zone) when the
+user's timezone is known; otherwise the platform's coarse IP timezone/country
+is used, and if neither exists the answer is labeled `fallback-utc`.
+`?format=text` returns one plain line. Responses carry
+`Cache-Control: no-store`. No city, coordinates or IP are read or returned.
+If the endpoint fails, the agent must say the current time is unknown and
+ask — never guess a date, timezone or country.
