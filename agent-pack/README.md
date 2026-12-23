@@ -52,6 +52,6 @@ Markdown files are the source of truth and can be served statically from GitHub/
 
 ## Version and review
 
-Pack version: `0.9.0` (anonymous, declared-model-identified use reports presented with token economy at project start; catalog 57 entries; see `CHANGELOG.md`)
+Pack version: `0.9.0` (anonymous, declared-model-identified use reports presented with token economy at project start; catalog 62 entries; see `CHANGELOG.md`)
 Last source review: `2026-12-20`
 Status: experimental; not a claim of measured performance improvement.

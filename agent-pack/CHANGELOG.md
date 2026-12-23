@@ -6,6 +6,13 @@ Deprecated rules are announced here one version before removal.
 
 ## Unreleased
 
+### Added
+- Five optional catalog entries, outside the recommended core (`playwright-cli` Microsoft Apache-2.0, `cloudflare-security-audit` Cloudflare MIT, `supabase-agent-skills` Supabase MIT, `web-quality-skills` Addy Osmani MIT, `gsap-skills` GreenSock MIT skills repo; licenses read at pinned refs on 2026-12-23; sources S86-S90). Catalog 57 -> 62 entries, sources 85 -> 90.
+
+### Fixed
+- Installer scope: catalog entries may declare `source_paths`; `atlas install` then copies only skill folders under those audited paths and refuses unaudited SKILL.md folders from the same tarball (repo-maintenance `.claude/` skills, `bench/` variants). The five new entries declare it.
+- Stale claims: homepage spec no longer says unreleased / writes-to-disk none (installs write only on `atlas install`, pinned refs); HOW-IT-WORKS present count is 63 notes, with the 33-note measurement kept as dated history.
+
 ## 0.9.0 — 2026-12-22
 
 First npm release since 0.7.9: 0.8.0 and 0.8.1 were never published to npm, so their changes ship here too.
@@ -13,6 +20,7 @@ First npm release since 0.7.9: 0.8.0 and 0.8.1 were never published to npm, so t
 **Behavior change:** ATLAS is no longer read-only. `atlas install` downloads third-party skills and writes them to disk; in the default `auto` mode it does not ask. Use `atlas config install-mode ask` or `catalog` to change that.
 
 ### Added
+- **Install mode, chosen once**: the first interactive `atlas install` asks how installs should behave: `auto` installs without asking (recommended default), `ask` shows ids/repos/pinned refs/destination and waits for a yes (`--yes` skips), `catalog` never installs and only prints the entry. The choice is saved in `~/.config/atlas/config.json` (XDG-aware) and changeable anytime with `atlas config install-mode <auto|ask|catalog>`; `atlas config` shows the current mode. Non-interactive callers get auto. Preference respected, audit boundary unchanged: only pinned refs are ever fetched.
 - Four /goal skills catalog entries (`goal-loop` davidondrej/skills, `goal-contract` aniketpanjwani/skills, `make-goal` vosslab/vosslab-skills, `goal-draft` Yeachan-Heo/oh-my-claudecode; all MIT read at pinned refs on 2026-12-22; sources S82-S85): persistent goal loops, evidence-checkable goal contracts, plan-to-outcome distillation, and evaluator-judged goal conditions. Catalog 53 -> 57 entries, sources 81 -> 85.
 
 ## 0.8.1 — 2026-12-21

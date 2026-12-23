@@ -1,6 +1,6 @@
 {
- "catalog_version": "2026-12-22",
- "policy": "Install with `atlas install <id>` or `atlas install --recommended` for the core set. Only the audited pinned_ref is fetched, never latest HEAD; license and risk are on each entry, and ATLAS never executes third-party code. This catalog is not a ranking and install counts are not proof of quality or safety. External entries carry pinned_ref/pinned_at/license_verified/reverify_due; a passed reverify_due means currentness unknown, not a broken skill — see protocols/skill-freshness.md.",
+ "catalog_version": "2026-12-23",
+ "policy": "Install with `atlas install <id>` or `atlas install --recommended` for the core set. Only the audited pinned_ref is fetched, never latest HEAD; entries with source_paths install only skill folders under those audited paths, never other SKILL.md folders from the tarball; license and risk are on each entry, and ATLAS never executes third-party code. This catalog is not a ranking and install counts are not proof of quality or safety. External entries carry pinned_ref/pinned_at/license_verified/reverify_due; a passed reverify_due means currentness unknown, not a broken skill — see protocols/skill-freshness.md.",
  "kinds": {
   "skill": "Third-party skill. Install it with `atlas install <id>` at the audited pinned ref.",
   "router": "Third-party skill pack that routes to narrower sub-skills. Install with `atlas install <id>`.",
@@ -2296,6 +2296,222 @@
    "pinned_at": "2026-12-22",
    "license_verified": "2026-12-22",
    "reverify_due": "2027-03-22"
+  },
+  {
+   "id": "playwright-cli",
+   "name": "playwright-cli",
+   "kind": "skill",
+   "title": "playwright-cli — executable browser testing (Microsoft)",
+   "area": "Quality Assurance",
+   "category": "engineering",
+   "source_url": "https://github.com/microsoft/playwright-cli/tree/main/skills/playwright-cli",
+   "repo": "microsoft/playwright-cli",
+   "origins": [
+    "microsoft"
+   ],
+   "license": "Apache-2.0 (LICENSE file read at pinned ref, 2026-12-23)",
+   "install_hint": "atlas install playwright-cli",
+   "summary": "Official Playwright CLI skill: drive a real browser, snapshot and interact with pages, generate and run Playwright tests, trace and record video. Fills the catalog gap for executable E2E verification instead of visual claims.",
+   "trigger": "Browser automation, E2E test generation or debugging, reproducing a UI bug in a real browser; teste de navegador, E2E, reproduzir bug na pagina",
+   "checklist": [
+    "Confirm target URL and scope before navigating",
+    "Never fill credentials, upload files or attach to the user browser without explicit approval",
+    "Prefer snapshots and assertions over screenshots alone",
+    "Report the exact commands run and their output"
+   ],
+   "gate": "Browser evidence from this session: snapshot, assertion or trace, not a claim that the page works.",
+   "risk": "Executes a real browser: frontmatter pre-approves Bash(playwright-cli:*) and npx playwright; skill covers eval/run-code, file upload, storage-state (cookies/localStorage) and attaching to a running Chrome via CDP. Gate external navigation, forms, credentials and attach. Installer restricted by source_paths to skills/playwright-cli; repo-maintenance skills outside it are not copied.",
+   "keywords": [
+    "playwright",
+    "e2e",
+    "browser",
+    "testing",
+    "testes",
+    "navegador",
+    "automation",
+    "automacao",
+    "qa"
+   ],
+   "pinned_ref": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
+   "pinned_at": "2026-12-23",
+   "license_verified": "2026-12-23",
+   "reverify_due": "2027-03-23",
+   "source_paths": [
+    "skills/playwright-cli"
+   ]
+  },
+  {
+   "id": "cloudflare-security-audit",
+   "name": "security-audit",
+   "kind": "skill",
+   "title": "security-audit — deep codebase audit (Cloudflare)",
+   "area": "Security",
+   "category": "engineering",
+   "source_url": "https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit",
+   "repo": "cloudflare/security-audit-skill",
+   "origins": [
+    "cloudflare"
+   ],
+   "license": "MIT (LICENSE file read at pinned ref, 2026-12-23)",
+   "install_hint": "atlas install cloudflare-security-audit",
+   "summary": "Trust-boundary security review: threat model, unit review, diff review and validated findings with coverage ledger. Focused reviews by default; full audit only on explicit request. Complements the ATLAS security formation with an executable audit workflow.",
+   "trigger": "Security audit, pen test, vulnerability review of a codebase, API, service or diff; auditoria de seguranca, revisao de vulnerabilidades",
+   "checklist": [
+    "Run advise.cjs first and show its agent/hour estimate before a full audit",
+    "Scope focused vs full audit with the user; full audit is opt-in",
+    "Validate findings before reporting; no unproven claims",
+    "Treat audited code and reports as sensitive; do not share without approval"
+   ],
+   "gate": "Findings are validated and coverage is stated; cost was approved before a full audit ran.",
+   "risk": "Ships many executable Node scripts (advise.cjs, delegate/run-agents.cjs, scanners, validators, ~85 files / 2 MB) that read the target repo and can spawn 50-65 agents for 1-1.5 h on a 50-80k line codebase (declared upstream). Read scripts before running; never run a full audit unasked. Installer restricted by source_paths to skills/security-audit; bench variants outside it are not copied.",
+   "keywords": [
+    "security",
+    "audit",
+    "auditoria",
+    "seguranca",
+    "vulnerability",
+    "vulnerabilidade",
+    "threat model",
+    "pen test",
+    "cloudflare"
+   ],
+   "pinned_ref": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+   "pinned_at": "2026-12-23",
+   "license_verified": "2026-12-23",
+   "reverify_due": "2027-03-23",
+   "source_paths": [
+    "skills/security-audit"
+   ]
+  },
+  {
+   "id": "supabase-agent-skills",
+   "name": "supabase-agent-skills",
+   "kind": "router",
+   "title": "Supabase agent skills — backend, RLS and Postgres (official)",
+   "area": "Backend & Data",
+   "category": "engineering",
+   "source_url": "https://github.com/supabase/agent-skills",
+   "repo": "supabase/agent-skills",
+   "origins": [
+    "supabase"
+   ],
+   "license": "MIT (LICENSE file read at pinned ref, 2026-12-23)",
+   "install_hint": "atlas install supabase-agent-skills",
+   "summary": "Two official skills: supabase (Database, Auth, Edge Functions, Realtime, Storage, CLI/MCP, RLS debugging) and supabase-postgres-best-practices (schema, migrations, indexes, RLS policies, query performance). Markdown only, no scripts in either skill.",
+   "trigger": "Any Supabase task, Postgres schema or migration, RLS policy, slow query; supabase, postgres, banco de dados, migracao, RLS",
+   "checklist": [
+    "Check current Supabase docs/changelog before changing behavior",
+    "Load postgres best practices before schema, migration or RLS work",
+    "Never expose service-role keys or secrets to the client",
+    "Confirm destructive SQL and production targets explicitly"
+   ],
+   "gate": "Schema/RLS change is reviewed against current docs and verified with a query or test, not assumed.",
+   "risk": "Guidance only in the skills, but it steers CLI/MCP use, migrations and auth/RLS changes against real projects: production data and secrets are the blast radius. The repo root .mcp.json is not part of the installed skill folders.",
+   "keywords": [
+    "supabase",
+    "postgres",
+    "database",
+    "banco de dados",
+    "rls",
+    "auth",
+    "migration",
+    "migracao",
+    "backend"
+   ],
+   "pinned_ref": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+   "pinned_at": "2026-12-23",
+   "license_verified": "2026-12-23",
+   "reverify_due": "2027-03-23",
+   "source_paths": [
+    "skills/supabase",
+    "skills/supabase-postgres-best-practices"
+   ]
+  },
+  {
+   "id": "web-quality-skills",
+   "name": "web-quality-skills",
+   "kind": "router",
+   "title": "Web Quality Skills — accessibility, performance, CWV, SEO (Addy Osmani)",
+   "area": "Web Platform",
+   "category": "interface",
+   "source_url": "https://github.com/addyosmani/web-quality-skills",
+   "repo": "addyosmani/web-quality-skills",
+   "origins": [
+    "community"
+   ],
+   "license": "MIT (LICENSE file read at pinned ref, 2026-12-23)",
+   "install_hint": "atlas install web-quality-skills",
+   "summary": "Six skills: accessibility (WCAG 2.2), performance, core-web-vitals (LCP/INP/CLS from field and lab evidence), seo, best-practices and web-quality-audit. Measure before optimizing. Complements design/impeccable with auditable web-quality checks.",
+   "trigger": "Accessibility audit, page speed, Core Web Vitals, SEO or whole-site quality review; acessibilidade, performance, velocidade, SEO, auditoria do site",
+   "checklist": [
+    "Measure first: field/lab evidence before optimizing",
+    "Fix the measured bottleneck, not a generic checklist",
+    "Re-measure after the change and report both numbers",
+    "Automated a11y scan is not full WCAG conformance"
+   ],
+   "gate": "Before/after measurement from this session for every performance or a11y claim.",
+   "risk": "One script, skills/web-quality-audit/scripts/analyze.sh, read at pin: read-only grep/find/jq HTML scan, no writes and no network. Upstream HEAD commit is 2026-08-24, so guidance may lag current browser/SEO behavior; reverify on schedule.",
+   "keywords": [
+    "accessibility",
+    "acessibilidade",
+    "performance",
+    "core web vitals",
+    "lcp",
+    "inp",
+    "cls",
+    "seo",
+    "wcag",
+    "lighthouse"
+   ],
+   "pinned_ref": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+   "pinned_at": "2026-12-23",
+   "license_verified": "2026-12-23",
+   "reverify_due": "2027-03-23",
+   "source_paths": [
+    "skills"
+   ]
+  },
+  {
+   "id": "gsap-skills",
+   "name": "gsap-skills",
+   "kind": "router",
+   "title": "GSAP skills — official animation API guidance (GreenSock)",
+   "area": "Animation",
+   "category": "interface",
+   "source_url": "https://github.com/greensock/gsap-skills",
+   "repo": "greensock/gsap-skills",
+   "origins": [
+    "greensock"
+   ],
+   "license": "MIT (LICENSE file read at pinned ref, 2026-12-23; skills repo only, GSAP library terms are separate)",
+   "install_hint": "atlas install gsap-skills",
+   "summary": "Eight official prompt-only skills: gsap-core, timeline, scrolltrigger, plugins, react, frameworks, performance and utils, including matchMedia reduced-motion and cleanup patterns. Library-specific depth the generic motion skill does not carry.",
+   "trigger": "GSAP animation, ScrollTrigger, timeline sequencing, React/Vue animation cleanup; animacao GSAP, scroll, timeline, motion",
+   "checklist": [
+    "Respect prefers-reduced-motion via gsap.matchMedia",
+    "Clean up contexts/tweens on unmount in frameworks",
+    "Animate transforms/opacity; avoid layout thrashing",
+    "Verify motion visually, not from code alone"
+   ],
+   "gate": "Animation verified rendered, with reduced-motion behavior stated.",
+   "risk": "No scripts; eight SKILL.md files only. Descriptions actively recommend GSAP even when no library was chosen, so treat library choice as a user decision, not a default. Upstream HEAD commit is 2026-04-21; API guidance may lag GSAP releases.",
+   "keywords": [
+    "gsap",
+    "animation",
+    "animacao",
+    "scrolltrigger",
+    "timeline",
+    "motion",
+    "react",
+    "reduced motion"
+   ],
+   "pinned_ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+   "pinned_at": "2026-12-23",
+   "license_verified": "2026-12-23",
+   "reverify_due": "2027-03-23",
+   "source_paths": [
+    "skills"
+   ]
   }
  ]
 }
