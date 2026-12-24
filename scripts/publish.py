@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO_NAME = "atlas"
 DESCRIPTION = (
     "Local-first orientation layer for AI agents: a portable knowledge pack, "
-    "a read-only CLI, and an optional stdio MCP server."
+    "a CLI that installs catalog skills at audited pinned refs, and an optional stdio MCP server."
 )
 TOPICS = ["ai-agents", "agent-skills", "mcp", "knowledge-base", "prompt-engineering",
           "static-site", "developer-tools", "local-first"]
