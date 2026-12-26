@@ -1,10 +1,10 @@
 # Atlas Compact — optional compact notation (not a magic language)
 
-> Língua compacta opcional do Atlas: registro telegráfico em inglês para
-> comunicação agente→agente, campos fixos de handoff e dados tabulares
-> comprimidos. Honesto: não existe língua mágica de agente — símbolo
-> inventado não ajuda e quebra modelo fraco. Com o dono, sempre português
-> normal.
+> Atlas's optional compact language: telegraphic English register for
+> agent-to-agent communication, fixed handoff fields and compressed
+> tabular data. Honest: there is no magic agent language — invented
+> symbols do not help and break weak models. With the owner, always normal
+> Portuguese.
 
 Load this protocol only when agent-to-agent wording itself is the cost
 (handoffs, logs, status, repeated instructions, large uniform data) and the

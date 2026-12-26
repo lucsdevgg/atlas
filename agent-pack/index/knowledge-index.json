@@ -1,7 +1,7 @@
 {
   "pack": "atlas-agent-pack",
-  "version": "0.9.0",
-  "generated": "2026-12-20",
+  "version": "0.9.1",
+  "generated": "2026-12-23",
   "note": "Generated index. Read-only. Knowledge snapshot; verify volatile facts against the listed sources.",
   "entries": [
     {
@@ -86,7 +86,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": ".agents/skills/atlas-consult/SKILL",
@@ -153,7 +153,7 @@
       ],
       "sources": [],
       "license": "CC-BY-4.0",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": ".agents/skills/atlas-consult/references/request-triage",
@@ -220,7 +220,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": ".agents/skills/atlas-web-studio/SKILL",
@@ -287,7 +287,7 @@
       ],
       "sources": [],
       "license": "CC-BY-4.0",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "AGENTS",
@@ -363,7 +363,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "CHANGELOG",
@@ -375,9 +375,9 @@
         "atlas",
         "changelog",
         "unreleased",
+        "2026",
         "added",
         "fixed",
-        "2026",
         "what",
         "agent",
         "should",
@@ -388,8 +388,8 @@
         "agent",
         "skills",
         "atlas",
-        "pack",
         "2026",
+        "pack",
         "catalog",
         "skill",
         "protocol",
@@ -400,8 +400,8 @@
         "only",
         "license",
         "owner",
-        "sources",
         "site",
+        "sources",
         "added",
         "version",
         "before",
@@ -411,36 +411,36 @@
         "first",
         "index",
         "json",
+        "knowledge",
+        "search",
         "compact",
         "install",
-        "knowledge",
         "real",
         "release",
         "rules",
-        "search",
         "bootstrap",
         "data",
+        "host",
         "protocols",
         "check",
         "design",
-        "differently",
-        "host"
+        "differently"
       ],
       "headings": [
         "Unreleased",
+        "0.9.1 — 2026-12-25",
         "Added",
         "Fixed",
         "0.9.0 — 2026-12-22",
         "Added",
         "0.8.1 — 2026-12-21",
-        "Fixed",
-        "Added"
+        "Fixed"
       ],
       "sources": [
         "https://github.com/lucsdevgg/professional-standard"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "README",
@@ -522,7 +522,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/agent-systems/README",
@@ -582,7 +582,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/agent-systems/improving-agent-quality",
@@ -661,7 +661,7 @@
         "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/agent-systems/knowledge-vs-skills",
@@ -747,7 +747,7 @@
         "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/agent-systems/local-runtime",
@@ -839,7 +839,7 @@
         "https://agents.md/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/agent-systems/platform-support-demo",
@@ -934,7 +934,7 @@
         "https://docs.roocode.com/features/mcp/server-transports"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/context/README",
@@ -994,7 +994,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/engineering/README",
@@ -1053,7 +1053,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/index",
@@ -1128,7 +1128,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/quality/README",
@@ -1188,7 +1188,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/research/README",
@@ -1247,7 +1247,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/security/README",
@@ -1306,7 +1306,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/web-studio/01-product-and-content",
@@ -1379,7 +1379,7 @@
         "https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/web-studio/02-visual-design",
@@ -1456,7 +1456,7 @@
         "https://www.w3.org/TR/WCAG22/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/web-studio/03-ux-and-accessibility",
@@ -1529,7 +1529,7 @@
         "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/web-studio/04-frontend-engineering",
@@ -1603,7 +1603,7 @@
         "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/web-studio/05-performance",
@@ -1676,7 +1676,7 @@
         "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/web-studio/06-search-and-content",
@@ -1747,7 +1747,7 @@
         "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/web-studio/07-security",
@@ -1824,7 +1824,7 @@
         "https://github.com/micsxnn/ponte-local/blob/main/SKILL.md"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/web-studio/08-testing-and-release",
@@ -1896,7 +1896,7 @@
         "https://owasp.org/www-project-application-security-verification-standard/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "knowledge/web-studio/README",
@@ -1992,14 +1992,14 @@
         "https://www.w3.org/WAI/ARIA/apg/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/README",
       "title": "ATLAS Professions — professional formation by category",
       "area": "profession",
       "path": "professions/README.md",
-      "summary": "Formação profissional por categoria: um arquivo por profissão, síntese",
+      "summary": "Professional formation by category: one file per profession, adapted",
       "keywords": [
         "atlas",
         "professions",
@@ -2012,40 +2012,40 @@
         "readme"
       ],
       "body_keywords": [
-        "design",
         "file",
+        "design",
+        "category",
         "code",
         "video",
-        "category",
         "deploy",
         "devops",
         "marketing",
         "performance",
         "product",
         "security",
+        "sources",
         "accessibility",
         "agents",
         "business",
         "communication",
         "data",
         "engineering",
+        "formation",
         "media",
         "projects",
         "research",
-        "sources",
+        "synthesis",
         "testing",
         "writing",
+        "adapted",
         "agent",
-        "arquivo",
-        "formation",
+        "each",
         "motion",
-        "synthesis",
+        "professional",
         "task",
         "verification",
         "2026",
         "acessibilidade",
-        "adaptada",
-        "adapted",
         "agentes",
         "analysis",
         "anti",
@@ -2058,7 +2058,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/accessibility-performance",
@@ -2170,7 +2170,7 @@
         "https://github.com/GoogleChrome/modern-web-guidance"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/ai-agents",
@@ -2281,7 +2281,7 @@
         "https://www.maximem.ai/blog/interoperable-context"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/business-marketing",
@@ -2389,7 +2389,7 @@
         "https://github.com/kostja94/marketing-skills"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/code-engineering",
@@ -2503,7 +2503,7 @@
         "https://www.typescriptlang.org/tsconfig/strict.html"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/data",
@@ -2606,7 +2606,7 @@
         "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Application_Development_Cheat_Sheet.html"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/design-ux",
@@ -2733,7 +2733,7 @@
         "https://www.nngroup.com/articles/ten-usability-heuristics/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/devops-deploy",
@@ -2840,7 +2840,7 @@
         "https://github.com/lucsdevgg/professional-standard"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/media-video-3d",
@@ -2960,7 +2960,7 @@
         "https://gltf-transform.dev/cli"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/projects-product",
@@ -3092,7 +3092,7 @@
         "https://whimsical.com/learn/guides/product-roadmap"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/research",
@@ -3204,7 +3204,7 @@
         "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/security",
@@ -3317,7 +3317,7 @@
         "https://www.gov.br/mds/pt-br/acesso-a-informacao/lgpd/principios-da-lgpd"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/testing-qa",
@@ -3430,7 +3430,7 @@
         "https://github.com/beginwithu/agent-skills"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "professions/writing-communication",
@@ -3543,14 +3543,14 @@
         "https://www.gov.br/inpi/pt-br/central-de-conteudo/linguagem-simples-no-inpi/o-que-e-linguagem-simples"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/agent-awareness",
       "title": "Agent Awareness — know what you are before you act",
       "area": "protocol",
       "path": "protocols/agent-awareness.md",
-      "summary": "Conscientização do agente: inventário de capacidades, estado/handoff,",
+      "summary": "Agent awareness: capability inventory, state/handoff, budget, stop and",
       "keywords": [
         "agent",
         "awareness",
@@ -3587,33 +3587,34 @@
       "body_keywords": [
         "human",
         "host",
-        "handoff",
-        "tool",
         "agent",
+        "handoff",
+        "state",
+        "tool",
         "files",
         "list",
         "next",
         "session",
-        "state",
         "step",
         "task",
         "cannot",
-        "never",
-        "templates",
         "capability",
+        "never",
+        "stop",
+        "templates",
         "commands",
         "context",
         "done",
+        "inventory",
         "note",
         "read",
-        "stop",
         "atlas",
+        "budget",
         "each",
         "evidence",
         "exact",
         "fill",
         "first",
-        "inventory",
         "keep",
         "know",
         "line",
@@ -3623,8 +3624,7 @@
         "results",
         "same",
         "steps",
-        "unknown",
-        "verified"
+        "unknown"
       ],
       "headings": [
         "Weak model first (modelo fraco)",
@@ -3637,14 +3637,14 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/atlas-compact",
       "title": "Atlas Compact — optional compact notation (not a magic language)",
       "area": "protocol",
       "path": "protocols/atlas-compact.md",
-      "summary": "Língua compacta opcional do Atlas: registro telegráfico em inglês para",
+      "summary": "Atlas's optional compact language: telegraphic English register for",
       "keywords": [
         "atlas",
         "compact",
@@ -3690,44 +3690,44 @@
       "body_keywords": [
         "model",
         "markdown",
+        "agent",
         "only",
         "cost",
         "format",
         "output",
         "tokens",
-        "never",
-        "agent",
-        "compression",
         "data",
+        "never",
+        "compression",
         "https",
         "instructions",
+        "portuguese",
         "arxiv",
         "json",
-        "portuguese",
         "token",
+        "weak",
+        "compact",
+        "english",
         "input",
+        "language",
         "task",
         "test",
-        "weak",
         "without",
         "atlas",
-        "compact",
         "economy",
-        "english",
         "handoff",
         "host",
         "short",
+        "telegraphic",
         "thinking",
         "after",
         "first",
-        "language",
         "lean",
+        "models",
         "next",
         "parse",
         "reasoning",
-        "scope",
-        "small",
-        "telegraphic"
+        "scope"
       ],
       "headings": [
         "The honest verdict first",
@@ -3750,7 +3750,7 @@
         "https://github.com/toon-format/toon"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/context-management",
@@ -3831,7 +3831,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/contribute-use-report",
@@ -3940,7 +3940,7 @@
         "https://atlas-lg.vercel.app"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/intake-optimized-question",
@@ -4011,7 +4011,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/motion-cinema",
@@ -4106,7 +4106,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/professional-standard",
@@ -4172,7 +4172,7 @@
         "https://github.com/lucsdevgg/professional-standard"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/provenance-and-attribution",
@@ -4262,7 +4262,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/public-apis",
@@ -4355,7 +4355,7 @@
         "https://github.com/public-apis/public-apis"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/research-routing",
@@ -4447,7 +4447,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/security-and-consent",
@@ -4532,7 +4532,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/site-launch",
@@ -4606,18 +4606,19 @@
         "button",
         "never",
         "only",
+        "pages",
         "search",
         "visitor",
         "address",
         "checklist",
         "content",
-        "pages",
         "real",
         "launch",
         "owner",
         "without",
         "before",
         "clean",
+        "live",
         "loading",
         "privacy",
         "short",
@@ -4627,17 +4628,16 @@
         "every",
         "images",
         "legal",
-        "live",
         "notice",
         "progress",
         "project",
         "small",
+        "static",
         "tracking",
         "2026",
         "accounts",
         "analytics",
-        "canonical",
-        "check"
+        "canonical"
       ],
       "headings": [
         "1. Technical checklist",
@@ -4651,7 +4651,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/skill-discovery",
@@ -4747,7 +4747,7 @@
         "https://skills.sh/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/skill-freshness",
@@ -4832,7 +4832,7 @@
         "https://github.com/<owner>/<repo>.git"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/task-lifecycle",
@@ -4918,14 +4918,14 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/token-economy",
       "title": "Token Economy — map first (atlas-mapa-primeiro)",
       "area": "protocol",
       "path": "protocols/token-economy.md",
-      "summary": "Economia de tokens e localização: mapa primeiro, leitura depois — e só a",
+      "summary": "Token economy and locating: map first, reading after — and only the",
       "keywords": [
         "token",
         "economy",
@@ -4975,46 +4975,46 @@
         "2026"
       ],
       "body_keywords": [
-        "context",
         "only",
+        "context",
         "file",
         "protocol",
         "tokens",
         "agent",
-        "line",
         "before",
+        "line",
+        "token",
         "never",
         "pack",
         "read",
-        "token",
         "body",
         "budget",
         "exact",
         "handoff",
+        "reading",
         "trigger",
+        "whole",
+        "excerpt",
         "index",
         "llms",
         "summary",
-        "whole",
-        "excerpt",
         "full",
         "grep",
         "project",
+        "task",
+        "first",
         "lines",
         "repo",
-        "task",
         "date",
+        "economy",
         "files",
-        "first",
         "https",
         "optional",
         "output",
-        "reading",
         "rule",
         "agents",
         "atlas",
-        "below",
-        "cold"
+        "below"
       ],
       "headings": [
         "Why: context is an attention budget, not a warehouse",
@@ -5036,7 +5036,7 @@
         "https://cms.llms.blog/how-your-coding-agent-reads-your-codebase-four-strategies-compared/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "protocols/verification-and-evals",
@@ -5135,7 +5135,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "sources/knowledge-note-template",
@@ -5219,7 +5219,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "sources/registry",
@@ -5303,7 +5303,7 @@
         "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "templates/capability-inventory",
@@ -5357,7 +5357,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "templates/handoff",
@@ -5416,7 +5416,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     },
     {
       "id": "templates/verification-report",
@@ -5463,7 +5463,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-20"
+      "reviewed": "2026-12-23"
     }
   ],
   "skills": [
@@ -5482,8 +5482,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original)",
       "install_hint": "Nothing to install. Read skills/atlas-consult/SKILL.md or copy .agents/skills/atlas-consult into your project.",
-      "summary": "Orchestrator skill: classify the request, check the catalog, load only the relevant protocol, verify with evidence. Consulta e triagem de tarefas.",
-      "trigger": "Non-trivial task needing planning, research, skill discovery or verification; tarefa complexa, planejamento, pesquisa",
+      "summary": "Orchestrator skill: classify the request, check the catalog, load only the relevant protocol, verify with evidence.",
+      "trigger": "Non-trivial task needing planning, research, skill discovery or verification; pt-BR: tarefa complexa, planejamento, pesquisa",
       "checklist": [
         "Classify the request first",
         "Check the catalog before acting",
@@ -5521,8 +5521,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original)",
       "install_hint": "Nothing to install. Read skills/atlas-web-studio/SKILL.md or copy .agents/skills/atlas-web-studio into your project.",
-      "summary": "Router for building/revising professional websites: product, design, UX/accessibility, engineering, performance, security, release. Criar ou revisar site, landing page, portfólio.",
-      "trigger": "Creating or substantially revising a website, landing page or portfolio; criar site, página, landing page",
+      "summary": "Router for building/revising professional websites: product, design, UX/accessibility, engineering, performance, security, release.",
+      "trigger": "Creating or substantially revising a website, landing page or portfolio; pt-BR: criar site, página, landing page",
       "checklist": [
         "Understand brief and definition of done",
         "Route to only relevant modules",
@@ -5559,8 +5559,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original)",
       "install_hint": "Nothing to install. Read protocols/agent-awareness.md or run: python3 bin/atlas.py read protocols/agent-awareness",
-      "summary": "Conscientização do agente: capability inventory, state/handoff, context budget, stop and escalation rules, with fill-in templates.",
-      "trigger": "Session start, unfamiliar host, handoff between agents, weak model; início de sessão, capacidades, memória, handoff",
+      "summary": "Agent awareness: capability inventory, state/handoff, context budget, stop and escalation rules, with fill-in templates.",
+      "trigger": "Session start, unfamiliar host, handoff between agents, weak model; pt-BR: início de sessão, capacidades, memória, handoff",
       "checklist": [
         "Inventory capabilities; unknown counts as no",
         "Write state down; memory is not state",
@@ -5753,8 +5753,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original)",
       "install_hint": "Nothing to install. Read protocols/token-economy.md or run: python3 bin/atlas.py read protocols/token-economy",
-      "summary": "Economia de tokens: mapa primeiro (atlas-mapa-primeiro), orçamentos por camada L0-L3, busca antes de leitura, trecho vs arquivo inteiro, handoff compacto, prefixo estável para cache.",
-      "trigger": "Arriving cold at a repo/pack, context or token cost concern, exploring unfamiliar code; economia de tokens, mapa primeiro, localizar sem ler tudo, orçamento de contexto",
+      "summary": "Token economy: map first (atlas-mapa-primeiro), layer budgets L0-L3, search before reading, excerpt vs whole file, compact handoff, stable cache prefix.",
+      "trigger": "Arriving cold at a repo/pack, context or token cost concern, exploring unfamiliar code; pt-BR: economia de tokens, mapa primeiro, localizar sem ler tudo, orçamento de contexto",
       "checklist": [
         "Read only the map (L0 ≤1,500 tok), then one protocol (L2 ≤5,000 tok)",
         "Search (glob/grep) before reading; excerpt before whole file",
@@ -5801,8 +5801,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original)",
       "install_hint": "Nothing to install. Read protocols/atlas-compact.md or run: python3 bin/atlas.py read protocols/atlas-compact",
-      "summary": "Língua compacta opcional (Atlas Compact): inglês telegráfico agente→agente, campos fixos de handoff, dicionário ≤20 siglas, tabelas comprimidas, perfil AC-Lite para modelo fraco. Não é língua mágica; nunca com o dono.",
-      "trigger": "Agent-to-agent handoff/log/status cost, repeated instructions, large uniform data; língua compacta, linguagem de agente, notação compacta, telegráfico, handoff compacto",
+      "summary": "Optional compact language (Atlas Compact): telegraphic English agent-to-agent, fixed handoff fields, ≤20-abbreviation dictionary, compressed tables, AC-Lite profile for weak models. Not a magic language; never with the owner.",
+      "trigger": "Agent-to-agent handoff/log/status cost, repeated instructions, large uniform data; pt-BR: língua compacta, linguagem de agente, notação compacta, telegráfico, handoff compacto",
       "checklist": [
         "Telegraphic English + lean Markdown; never compress negation/scope/numbers/paths",
         "Fixed handoff fields; dictionary ≤20 stable abbreviations, no private glyphs",
@@ -6747,8 +6747,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
       "install_hint": "Nothing to install. Read professions/design-ux.md or run: python3 bin/atlas.py read professions/design-ux",
-      "summary": "Formação profissional de Design e UX: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Design & UX professional formation.",
-      "trigger": "visual design, UX, UI, design systems, typography, color, layout, interface motion; design, interface, experiência do usuário, tipografia, cor",
+      "summary": "Professional formation in Design & UX: principles, standards with numbers, anti-patterns, workflow and verification checklist, adapted synthesis with credits.",
+      "trigger": "visual design, UX, UI, design systems, typography, color, layout, interface motion; pt-BR: design, interface, experiência do usuário, tipografia, cor",
       "checklist": [
         "Load only this category file",
         "Apply principles and standards",
@@ -6788,8 +6788,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
       "install_hint": "Nothing to install. Read professions/code-engineering.md or run: python3 bin/atlas.py read professions/code-engineering",
-      "summary": "Formação profissional de Código e Engenharia: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Code & Engineering professional formation.",
-      "trigger": "architecture, clean code, refactoring, APIs, debugging, code review; código, arquitetura, refatoração, depuração, revisão de código",
+      "summary": "Professional formation in Code & Engineering: principles, standards with numbers, anti-patterns, workflow and verification checklist, adapted synthesis with credits.",
+      "trigger": "architecture, clean code, refactoring, APIs, debugging, code review; pt-BR: código, arquitetura, refatoração, depuração, revisão de código",
       "checklist": [
         "Load only this category file",
         "Apply principles and standards",
@@ -6827,8 +6827,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
       "install_hint": "Nothing to install. Read professions/projects-product.md or run: python3 bin/atlas.py read professions/projects-product",
-      "summary": "Formação profissional de Projetos e Produto: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Projects & Product professional formation.",
-      "trigger": "specs, planning, roadmap, prioritization, delivery, product; projeto, planejamento, especificação, priorização, entrega, produto",
+      "summary": "Professional formation in Projects & Product: principles, standards with numbers, anti-patterns, workflow and verification checklist, adapted synthesis with credits.",
+      "trigger": "specs, planning, roadmap, prioritization, delivery, product; pt-BR: projeto, planejamento, especificação, priorização, entrega, produto",
       "checklist": [
         "Load only this category file",
         "Apply principles and standards",
@@ -6867,8 +6867,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
       "install_hint": "Nothing to install. Read professions/research.md or run: python3 bin/atlas.py read professions/research",
-      "summary": "Formação profissional de Pesquisa: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Research professional formation.",
-      "trigger": "primary sources, fact verification, synthesis, citation, comparison; pesquisa, fontes, verificação, citação, comparação",
+      "summary": "Professional formation in Research: principles, standards with numbers, anti-patterns, workflow and verification checklist, adapted synthesis with credits.",
+      "trigger": "primary sources, fact verification, synthesis, citation, comparison; pt-BR: pesquisa, fontes, verificação, citação, comparação",
       "checklist": [
         "Load only this category file",
         "Apply principles and standards",
@@ -6905,8 +6905,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
       "install_hint": "Nothing to install. Read professions/writing-communication.md or run: python3 bin/atlas.py read professions/writing-communication",
-      "summary": "Formação profissional de Escrita e Comunicação: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Writing & Communication professional formation.",
-      "trigger": "documentation, README, reports, messages, copy, tone; escrita, documentação, relatório, mensagem, comunicação",
+      "summary": "Professional formation in Writing & Communication: principles, standards with numbers, anti-patterns, workflow and verification checklist, adapted synthesis with credits.",
+      "trigger": "documentation, README, reports, messages, copy, tone; pt-BR: escrita, documentação, relatório, mensagem, comunicação",
       "checklist": [
         "Load only this category file",
         "Apply principles and standards",
@@ -6944,8 +6944,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
       "install_hint": "Nothing to install. Read professions/data.md or run: python3 bin/atlas.py read professions/data",
-      "summary": "Formação profissional de Dados: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Data professional formation.",
-      "trigger": "modeling, SQL, spreadsheets, analysis, visualization, pipelines, privacy; dados, planilha, análise, gráfico, banco de dados",
+      "summary": "Professional formation in Data: principles, standards with numbers, anti-patterns, workflow and verification checklist, adapted synthesis with credits.",
+      "trigger": "modeling, SQL, spreadsheets, analysis, visualization, pipelines, privacy; pt-BR: dados, planilha, análise, gráfico, banco de dados",
       "checklist": [
         "Load only this category file",
         "Apply principles and standards",
@@ -6984,8 +6984,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
       "install_hint": "Nothing to install. Read professions/security.md or run: python3 bin/atlas.py read professions/security",
-      "summary": "Formação profissional de Segurança: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Security professional formation.",
-      "trigger": "app security, secrets, auth, OWASP, prompt injection, consent; segurança, segredos, autenticação, vulnerabilidade",
+      "summary": "Professional formation in Security: principles, standards with numbers, anti-patterns, workflow and verification checklist, adapted synthesis with credits.",
+      "trigger": "app security, secrets, auth, OWASP, prompt injection, consent; pt-BR: segurança, segredos, autenticação, vulnerabilidade",
       "checklist": [
         "Load only this category file",
         "Apply principles and standards",
@@ -7022,8 +7022,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
       "install_hint": "Nothing to install. Read professions/testing-qa.md or run: python3 bin/atlas.py read professions/testing-qa",
-      "summary": "Formação profissional de Testes e QA: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Testing & QA professional formation.",
-      "trigger": "unit, integration, E2E, TDD, regression, quality gates; testes, qualidade, regressão, verificação",
+      "summary": "Professional formation in Testing & QA: principles, standards with numbers, anti-patterns, workflow and verification checklist, adapted synthesis with credits.",
+      "trigger": "unit, integration, E2E, TDD, regression, quality gates; pt-BR: testes, qualidade, regressão, verificação",
       "checklist": [
         "Load only this category file",
         "Apply principles and standards",
@@ -7060,8 +7060,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
       "install_hint": "Nothing to install. Read professions/devops-deploy.md or run: python3 bin/atlas.py read professions/devops-deploy",
-      "summary": "Formação profissional de DevOps e Deploy: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. DevOps & Deploy professional formation.",
-      "trigger": "CI/CD, hosting, domains, observability, rollback, cost; deploy, publicação, hospedagem, domínio, rollback",
+      "summary": "Professional formation in DevOps & Deploy: principles, standards with numbers, anti-patterns, workflow and verification checklist, adapted synthesis with credits.",
+      "trigger": "CI/CD, hosting, domains, observability, rollback, cost; pt-BR: deploy, publicação, hospedagem, domínio, rollback",
       "checklist": [
         "Load only this category file",
         "Apply principles and standards",
@@ -7099,8 +7099,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
       "install_hint": "Nothing to install. Read professions/ai-agents.md or run: python3 bin/atlas.py read professions/ai-agents",
-      "summary": "Formação profissional de IA e Agentes: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. AI & Agents professional formation.",
-      "trigger": "agent design, skills, prompts, MCP, memory, evals, harness; agentes, skills, prompts, memória, avaliação",
+      "summary": "Professional formation in AI & Agents: principles, standards with numbers, anti-patterns, workflow and verification checklist, adapted synthesis with credits.",
+      "trigger": "agent design, skills, prompts, MCP, memory, evals, harness; pt-BR: agentes, skills, prompts, memória, avaliação",
       "checklist": [
         "Load only this category file",
         "Apply principles and standards",
@@ -7139,8 +7139,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
       "install_hint": "Nothing to install. Read professions/business-marketing.md or run: python3 bin/atlas.py read professions/business-marketing",
-      "summary": "Formação profissional de Negócios e Marketing: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Business & Marketing professional formation.",
-      "trigger": "positioning, landing, conversion, SEO, metrics, pricing, brand; negócios, marketing, vendas, marca, preço",
+      "summary": "Professional formation in Business & Marketing: principles, standards with numbers, anti-patterns, workflow and verification checklist, adapted synthesis with credits.",
+      "trigger": "positioning, landing, conversion, SEO, metrics, pricing, brand; pt-BR: negócios, marketing, vendas, marca, preço",
       "checklist": [
         "Load only this category file",
         "Apply principles and standards",
@@ -7179,8 +7179,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
       "install_hint": "Nothing to install. Read professions/media-video-3d.md or run: python3 bin/atlas.py read professions/media-video-3d",
-      "summary": "Formação profissional de Mídia, Vídeo e 3D: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Media, Video & 3D professional formation.",
-      "trigger": "video editing, Shorts, motion graphics, 3D, audio, image; vídeo, edição, shorts, animação, áudio, imagem",
+      "summary": "Professional formation in Media, Video & 3D: principles, standards with numbers, anti-patterns, workflow and verification checklist, adapted synthesis with credits.",
+      "trigger": "video editing, Shorts, motion graphics, 3D, audio, image; pt-BR: vídeo, edição, shorts, animação, áudio, imagem",
       "checklist": [
         "Load only this category file",
         "Apply principles and standards",
@@ -7219,8 +7219,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original synthesis; sources credited in file)",
       "install_hint": "Nothing to install. Read professions/accessibility-performance.md or run: python3 bin/atlas.py read professions/accessibility-performance",
-      "summary": "Formação profissional de Acessibilidade e Performance: princípios, padrões com números, anti-padrões, workflow e checklist de verificação, síntese adaptada com créditos. Accessibility & Performance professional formation.",
-      "trigger": "WCAG, keyboard, screen reader, Core Web Vitals, weak devices; acessibilidade, performance, velocidade, celular fraco",
+      "summary": "Professional formation in Accessibility & Performance: principles, standards with numbers, anti-patterns, workflow and verification checklist, adapted synthesis with credits.",
+      "trigger": "WCAG, keyboard, screen reader, Core Web Vitals, weak devices; pt-BR: acessibilidade, performance, velocidade, celular fraco",
       "checklist": [
         "Load only this category file",
         "Apply principles and standards",
@@ -7443,8 +7443,8 @@
       ],
       "license": "MIT (adaptation; credit mankidev)",
       "install_hint": "Nothing to install. Read skills/anti-algorithm/SKILL.md or copy .agents/skills/anti-algorithm into your project.",
-      "summary": "Creative choices without the generic first pick: name the obvious default, escape through what is specific to the project. Ideias sem cara de IA, fugir do genérico.",
-      "trigger": "Brainstorm, names, titles, taglines, visual direction, creative copy; user says generic, boring, cliché, typical AI; brainstorm, nomes, slogan, genérico",
+      "summary": "Creative choices without the generic first pick: name the obvious default, escape through what is specific to the project.",
+      "trigger": "Brainstorm, names, titles, taglines, visual direction, creative copy; user says generic, boring, cliché, typical AI; pt-BR: brainstorm, nomes, slogan, genérico",
       "checklist": [
         "Name the default in one line",
         "Escape through the specific, not randomness",
@@ -7482,8 +7482,8 @@
       ],
       "license": "CC BY 4.0 (ATLAS original; sources credited in file)",
       "install_hint": "Nothing to install. Read protocols/site-launch.md.",
-      "summary": "Launch checklist: llms.txt, robots, sitemap, meta, speed, domain; proportional privacy/terms/cookies/accessibility; 10 named micro-transitions with reduced-motion. Colocar site no ar sem problema jurídico.",
-      "trigger": "Putting a site online, launch checklist, privacy page, terms, cookies, micro-transitions; colocar site no ar, lançamento, privacidade, termos, transições",
+      "summary": "Launch checklist: llms.txt, robots, sitemap, meta, speed, domain; proportional privacy/terms/cookies/accessibility; 10 named micro-transitions with reduced-motion.",
+      "trigger": "Putting a site online, launch checklist, privacy page, terms, cookies, micro-transitions; pt-BR: colocar site no ar, lançamento, privacidade, termos, transições",
       "checklist": [
         "llms.txt + robots.txt + sitemap.xml respond live",
         "Privacy page always; terms/cookies only when proportional",
@@ -7525,7 +7525,7 @@
       "license": "CC BY 4.0 (Lucas Gabriel; anti-algorithm method mankidev MIT, credited in file)",
       "install_hint": "Nothing to install. Read protocols/professional-standard.md, then the full guide at https://github.com/lucsdevgg/professional-standard (llms.txt, then ai/AGENTS.md).",
       "summary": "The owner's shipping standard distilled: discoverable truthful sites, proportional legal, English-first i18n, beautiful responsive, installer releases, functional motion, anti-generic writing, proof before done, legacies handled. Full guide: github.com/lucsdevgg/professional-standard.",
-      "trigger": "Shipping like a big company, professional standard, padrão profissional, launch quality, responsive polish, release quality",
+      "trigger": "Shipping like a big company, professional standard, pt-BR: padrão profissional, launch quality, responsive polish, release quality",
       "checklist": [
         "llms.txt/robots/sitemap/meta respond live and truthful",
         "Privacy/terms proportional and true to the code",
@@ -7608,7 +7608,7 @@
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-22)",
       "install_hint": "atlas install goal-loop",
       "summary": "Draft and explain persistent /goal loops (plan, act, test, review, iterate) with a five-part contract: objective, constraints, validation command, verifiable stop condition and documentation. Goal enforces a contract through verification; it is not a budget command or safety boundary.",
-      "trigger": "Setting up long-running autonomous agent work; /goal or Ralph loop; monitoring or troubleshooting a goal loop; trabalho autonomo longo com condicao de parada",
+      "trigger": "Setting up long-running autonomous agent work; /goal or Ralph loop; monitoring or troubleshooting a goal loop; pt-BR: trabalho autonomo longo com condicao de parada",
       "checklist": [
         "Verify goal support, flags, auth and limits in the actual host first",
         "One objective, one verifiable stop condition",
@@ -7648,7 +7648,7 @@
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-22)",
       "install_hint": "atlas install goal-contract",
       "summary": "Turn a rough intent, plan or weak /goal text into a durable completion contract: outcome, verification surface, constraints, boundaries, iteration rule and blocked stop. Draft, critique or refine; never activate a Goal without explicit user request.",
-      "trigger": "Creating, strengthening or judging a Codex/Claude Code goal; turning a plan into a goal; multi-turn work contract; contrato de objetivo verificavel",
+      "trigger": "Creating, strengthening or judging a Codex/Claude Code goal; turning a plan into a goal; multi-turn work contract; pt-BR: contrato de objetivo verificavel",
       "checklist": [
         "Anchor scope in the strongest source document",
         "Define done as evidence, not effort",
@@ -7688,7 +7688,7 @@
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-22)",
       "install_hint": "atlas install make-goal",
       "summary": "Distill an existing plan file into a concise outcome-only goal: finished result in present tense, positive phrasing, plan named as primary source. An agent given steps optimizes steps; given the destination it optimizes the destination.",
-      "trigger": "Starting long-running agent work from a plan file; writing a short /goal from a plan; destilar plano em objetivo",
+      "trigger": "Starting long-running agent work from a plan file; writing a short /goal from a plan; pt-BR: destilar plano em objetivo",
       "checklist": [
         "Read the plan end to end first",
         "State the finished state, not the steps",
@@ -7728,7 +7728,7 @@
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-22)",
       "install_hint": "atlas install goal-draft",
       "summary": "Turn fuzzy intention into a /goal condition an independent evaluator can judge from transcript evidence: one Outcome, numbered binary Done-when checks, Must-not guardrails, Budget, On-block protocol and Context. Explicit invocation only; writes the condition, never sets the Goal or starts work. Adapted upstream from qwen-code (Apache-2.0); repo license MIT read at pin.",
-      "trigger": "Drafting or tightening a /goal condition; evaluator-judged completion; condicao de conclusao julgavel por evidencia",
+      "trigger": "Drafting or tightening a /goal condition; evaluator-judged completion; pt-BR: condicao de conclusao julgavel por evidencia",
       "checklist": [
         "Say no when it should not be a Goal at all",
         "Done-when checks are binary and leave transcript evidence",
@@ -7769,7 +7769,7 @@
       "license": "Apache-2.0 (LICENSE file read at pinned ref, 2026-12-23)",
       "install_hint": "atlas install playwright-cli",
       "summary": "Official Playwright CLI skill: drive a real browser, snapshot and interact with pages, generate and run Playwright tests, trace and record video. Fills the catalog gap for executable E2E verification instead of visual claims.",
-      "trigger": "Browser automation, E2E test generation or debugging, reproducing a UI bug in a real browser; teste de navegador, E2E, reproduzir bug na pagina",
+      "trigger": "Browser automation, E2E test generation or debugging, reproducing a UI bug in a real browser; pt-BR: teste de navegador, E2E, reproduzir bug na pagina",
       "checklist": [
         "Confirm target URL and scope before navigating",
         "Never fill credentials, upload files or attach to the user browser without explicit approval",
@@ -7812,7 +7812,7 @@
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-23)",
       "install_hint": "atlas install cloudflare-security-audit",
       "summary": "Trust-boundary security review: threat model, unit review, diff review and validated findings with coverage ledger. Focused reviews by default; full audit only on explicit request. Complements the ATLAS security formation with an executable audit workflow.",
-      "trigger": "Security audit, pen test, vulnerability review of a codebase, API, service or diff; auditoria de seguranca, revisao de vulnerabilidades",
+      "trigger": "Security audit, pen test, vulnerability review of a codebase, API, service or diff; pt-BR: auditoria de seguranca, revisao de vulnerabilidades",
       "checklist": [
         "Run advise.cjs first and show its agent/hour estimate before a full audit",
         "Scope focused vs full audit with the user; full audit is opt-in",
@@ -7855,7 +7855,7 @@
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-23)",
       "install_hint": "atlas install supabase-agent-skills",
       "summary": "Two official skills: supabase (Database, Auth, Edge Functions, Realtime, Storage, CLI/MCP, RLS debugging) and supabase-postgres-best-practices (schema, migrations, indexes, RLS policies, query performance). Markdown only, no scripts in either skill.",
-      "trigger": "Any Supabase task, Postgres schema or migration, RLS policy, slow query; supabase, postgres, banco de dados, migracao, RLS",
+      "trigger": "Any Supabase task, Postgres schema or migration, RLS policy, slow query; pt-BR: supabase, postgres, banco de dados, migracao, RLS",
       "checklist": [
         "Check current Supabase docs/changelog before changing behavior",
         "Load postgres best practices before schema, migration or RLS work",
@@ -7899,7 +7899,7 @@
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-23)",
       "install_hint": "atlas install web-quality-skills",
       "summary": "Six skills: accessibility (WCAG 2.2), performance, core-web-vitals (LCP/INP/CLS from field and lab evidence), seo, best-practices and web-quality-audit. Measure before optimizing. Complements design/impeccable with auditable web-quality checks.",
-      "trigger": "Accessibility audit, page speed, Core Web Vitals, SEO or whole-site quality review; acessibilidade, performance, velocidade, SEO, auditoria do site",
+      "trigger": "Accessibility audit, page speed, Core Web Vitals, SEO or whole-site quality review; pt-BR: acessibilidade, performance, velocidade, SEO, auditoria do site",
       "checklist": [
         "Measure first: field/lab evidence before optimizing",
         "Fix the measured bottleneck, not a generic checklist",
@@ -7943,7 +7943,7 @@
       "license": "MIT (LICENSE file read at pinned ref, 2026-12-23; skills repo only, GSAP library terms are separate)",
       "install_hint": "atlas install gsap-skills",
       "summary": "Eight official prompt-only skills: gsap-core, timeline, scrolltrigger, plugins, react, frameworks, performance and utils, including matchMedia reduced-motion and cleanup patterns. Library-specific depth the generic motion skill does not carry.",
-      "trigger": "GSAP animation, ScrollTrigger, timeline sequencing, React/Vue animation cleanup; animacao GSAP, scroll, timeline, motion",
+      "trigger": "GSAP animation, ScrollTrigger, timeline sequencing, React/Vue animation cleanup; pt-BR: animacao GSAP, scroll, timeline, motion",
       "checklist": [
         "Respect prefers-reduced-motion via gsap.matchMedia",
         "Clean up contexts/tweens on unmount in frameworks",

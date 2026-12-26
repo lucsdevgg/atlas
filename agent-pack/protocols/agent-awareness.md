@@ -1,7 +1,7 @@
 # Agent Awareness — know what you are before you act
 
-> Conscientização do agente: inventário de capacidades, estado/handoff,
-> orçamento, parada e escalação. Written for weak models first: numbered
+> Agent awareness: capability inventory, state/handoff, budget, stop and
+> escalation. Written for weak models first: numbered
 > steps, fill-in templates, explicit stop conditions. Strong models may
 > compress it, but may not skip the checks.
 

@@ -1,7 +1,7 @@
 # ATLAS Professions — professional formation by category
 
-> Formação profissional por categoria: um arquivo por profissão, síntese
-> adaptada das melhores fontes com créditos no fim de cada arquivo.
+> Professional formation by category: one file per profession, adapted
+> synthesis of the best sources with credits at the end of each file.
 > Load exactly one category file for the task at hand; do not dump all 13.
 > Pack 0.6.0 · updated 2026-12-12 · original synthesis CC BY 4.0; sources credited per file.
 

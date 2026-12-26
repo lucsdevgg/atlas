@@ -6,13 +6,17 @@ Deprecated rules are announced here one version before removal.
 
 ## Unreleased
 
+## 0.9.1 — 2026-12-25
+
 ### Added
-- Live clock endpoint `GET /api/now` for web agents that do not know the date/time: computed at request time (server clock + IANA rules via Intl), returns UTC, local date/time, weekday, IANA timezone, UTC offset and country code only; `?tz=` overrides, `?format=text` for one line, `Cache-Control: no-store`, labeled UTC fallback instead of guessing. Bootstrap phrases, AGENTS.md and llms.txt point to it. No city/coordinates/IP read or returned.
+- Live clock endpoint `GET /api/now` for web agents that do not know the date/time: computed at request time (server clock + IANA rules via Intl), returns UTC, local date/time, weekday, IANA timezone, UTC offset and country code only (derived from the requester's IP — for a web agent its host, not necessarily the user); `?tz=` overrides, `?format=text` for one line, `Cache-Control: no-store`, labeled UTC fallback instead of guessing. Bootstrap phrases, AGENTS.md and llms.txt point to it. No city or coordinates; the IP itself is neither stored nor returned.
 - Five optional catalog entries, outside the recommended core (`playwright-cli` Microsoft Apache-2.0, `cloudflare-security-audit` Cloudflare MIT, `supabase-agent-skills` Supabase MIT, `web-quality-skills` Addy Osmani MIT, `gsap-skills` GreenSock MIT skills repo; licenses read at pinned refs on 2026-12-23; sources S86-S90). Catalog 57 -> 62 entries, sources 85 -> 90.
 
 ### Fixed
 - Installer scope: catalog entries may declare `source_paths`; `atlas install` then copies only skill folders under those audited paths and refuses unaudited SKILL.md folders from the same tarball (repo-maintenance `.claude/` skills, `bench/` variants). The five new entries declare it.
 - Stale claims: homepage spec no longer says unreleased / writes-to-disk none (installs write only on `atlas install`, pinned refs); HOW-IT-WORKS present count is 63 notes, with the 33-note measurement kept as dated history.
+- Catalog descriptions translated to English; pt-BR trigger segments kept and marked `pt-BR:` (bilingual search triggers, intentional). Knowledge snapshot moved to 2026-12-23, the last source-review date (S86-S90 read that day).
+- Ambiguity fixes: `/api/now` `country` documented as the requester's IP country, and "no server" claims qualified (the pack needs no server; the site hosts one stateless live-clock endpoint).
 
 ## 0.9.0 — 2026-12-22
 

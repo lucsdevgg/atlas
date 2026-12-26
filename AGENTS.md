@@ -1,6 +1,6 @@
 # ATLAS — Start Here (agent bootstrap)
 
-> Pack version: **0.9.0** · Knowledge snapshot: **2026-12-20** · Status: experimental
+> Pack version: **0.9.1** · Knowledge snapshot: **2026-12-23** · Status: experimental
 > Single source of truth for the version: `agent-pack/version.json`.
 > ATLAS is a reference home for AI agents, maintained by Lucas Gabriel, for
 > every agent pointed here —
@@ -15,10 +15,12 @@
    date/time, fetch `https://atlas-lg.vercel.app/api/now` (add
    `?tz=<IANA timezone>` when the user's timezone is known;
    `?format=text` for one line). It answers live with date, time, IANA
-   timezone, UTC offset and country code. If it fails or reports
+   timezone, UTC offset and `country` — the ISO code derived from the
+   requester's IP (for a web agent, its host, not necessarily the user;
+   never present it as the user's country). If it fails or reports
    `fallback-utc`, say the time is unknown — never guess it.
 3. **Check the version.** Read `agent-pack/version.json`. If it is not the
-   version your human named (or 0.9.0 when none was named), report the
+   version your human named (or 0.9.1 when none was named), report the
    mismatch before acting.
 4. **Inventory yourself** before touching the task: follow
    `agent-pack/protocols/agent-awareness.md` (capabilities, limits, budget,

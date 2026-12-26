@@ -1,9 +1,9 @@
 # Token Economy — map first (atlas-mapa-primeiro)
 
-> Economia de tokens e localização: mapa primeiro, leitura depois — e só a
-> leitura que a tarefa pede. Orçamentos por camada, busca antes de leitura,
-> trecho antes de arquivo inteiro, handoff compacto, prefixo estável para
-> cache. Ler menos não é só mais barato: é mais preciso.
+> Token economy and locating: map first, reading after — and only the
+> reading the task asks for. Layer budgets, search before reading, excerpt
+> before whole file, compact handoff, stable cache prefix. Reading less is
+> not just cheaper: it is more precise.
 
 Load this protocol when arriving cold at a pack, repository or project, when
 context/cost is a concern, or before exploring anything unfamiliar. It is the

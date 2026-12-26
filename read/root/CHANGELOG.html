@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>ATLAS Changelog — ATLAS reader</title>
-<meta name="description" content="Human-readable rendering of CHANGELOG.md from the ATLAS pack v0.9.0. The raw Markdown stays the normative source for agents.">
+<meta name="description" content="Human-readable rendering of CHANGELOG.md from the ATLAS pack v0.9.1. The raw Markdown stays the normative source for agents.">
 <link rel="canonical" href="https://atlas-lg.vercel.app/read/root/CHANGELOG.html">
 <style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
 --muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
@@ -34,19 +34,22 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <div class="wrap">
 <nav class="reader-nav" aria-label="Reader">
   <a href="../../index.html">&larr; Back to ATLAS</a>
-  <span>pack v0.9.0 · <a href="../../CHANGELOG.md">raw Markdown</a></span>
+  <span>pack v0.9.1 · <a href="../../CHANGELOG.md">raw Markdown</a></span>
 </nav>
 <main>
 <h1 id="atlas-changelog">ATLAS Changelog</h1>
 <p>Pack contract versions. Version source of truth: <code>agent-pack/version.json</code>. Each entry says what changed and what an agent/human should do differently. Deprecated rules are announced here one version before removal.</p>
 <h2 id="unreleased">Unreleased</h2>
+<h2 id="0-9-1-2026-12-25">0.9.1 — 2026-12-25</h2>
 <h3 id="added">Added</h3>
-<ul><li>Live clock endpoint <code>GET /api/now</code> for web agents that do not know the date/time: computed at request time (server clock + IANA rules via Intl), returns UTC, local date/time, weekday, IANA timezone, UTC offset and country code only; <code>?tz=</code> overrides, <code>?format=text</code> for one line, <code>Cache-Control: no-store</code>, labeled UTC fallback instead of guessing. Bootstrap phrases, AGENTS.md and llms.txt point to it. No city/coordinates/IP read or returned.
+<ul><li>Live clock endpoint <code>GET /api/now</code> for web agents that do not know the date/time: computed at request time (server clock + IANA rules via Intl), returns UTC, local date/time, weekday, IANA timezone, UTC offset and country code only (derived from the requester&#x27;s IP — for a web agent its host, not necessarily the user); <code>?tz=</code> overrides, <code>?format=text</code> for one line, <code>Cache-Control: no-store</code>, labeled UTC fallback instead of guessing. Bootstrap phrases, AGENTS.md and llms.txt point to it. No city or coordinates; the IP itself is neither stored nor returned.
 </li><li>Five optional catalog entries, outside the recommended core (<code>playwright-cli</code> Microsoft Apache-2.0, <code>cloudflare-security-audit</code> Cloudflare MIT, <code>supabase-agent-skills</code> Supabase MIT, <code>web-quality-skills</code> Addy Osmani MIT, <code>gsap-skills</code> GreenSock MIT skills repo; licenses read at pinned refs on 2026-12-23; sources S86-S90). Catalog 57 -&gt; 62 entries, sources 85 -&gt; 90.
 </li></ul>
 <h3 id="fixed">Fixed</h3>
 <ul><li>Installer scope: catalog entries may declare <code>source_paths</code>; <code>atlas install</code> then copies only skill folders under those audited paths and refuses unaudited SKILL.md folders from the same tarball (repo-maintenance <code>.claude/</code> skills, <code>bench/</code> variants). The five new entries declare it.
 </li><li>Stale claims: homepage spec no longer says unreleased / writes-to-disk none (installs write only on <code>atlas install</code>, pinned refs); HOW-IT-WORKS present count is 63 notes, with the 33-note measurement kept as dated history.
+</li><li>Catalog descriptions translated to English; pt-BR trigger segments kept and marked <code>pt-BR:</code> (bilingual search triggers, intentional). Knowledge snapshot moved to 2026-12-23, the last source-review date (S86-S90 read that day).
+</li><li>Ambiguity fixes: <code>/api/now</code> <code>country</code> documented as the requester&#x27;s IP country, and &quot;no server&quot; claims qualified (the pack needs no server; the site hosts one stateless live-clock endpoint).
 </li></ul>
 <h2 id="0-9-0-2026-12-22">0.9.0 — 2026-12-22</h2>
 <p>First npm release since 0.7.9: 0.8.0 and 0.8.1 were never published to npm, so their changes ship here too.</p>

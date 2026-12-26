@@ -3,7 +3,7 @@
 A practical, proportional checklist for launching a website well — technically
 discoverable, legally honest for what the site actually does, and polished in
 the small interactions people feel. It is written for a static site like
-Atlas (atlas-lg.vercel.app: no accounts, no server of its own, no telemetry),
+Atlas (atlas-lg.vercel.app: no accounts, no server of its own — static pages plus one stateless live-clock endpoint — no telemetry),
 but each item says when it applies, so the same protocol scales to sites that
 do more.
 
