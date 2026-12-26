@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — ATLAS</title>
-<meta name="description" content="ATLAS privacy: no account, no server of its own, no telemetry, no analytics. Static content with external links to third parties.">
+<meta name="description" content="ATLAS privacy: no account, no server of its own, no telemetry, no analytics. Static content plus one stateless live-clock endpoint, with external links to third parties.">
 <style>body{font-family:system-ui,sans-serif;max-width:44rem;margin:0 auto;padding:2rem 1.25rem;line-height:1.65}h1{font-size:2rem}a{color:inherit}</style>
 </head>
 <body>
 <p><a href="/">← ATLAS</a></p>
 <h1>Privacy</h1>
-<p>Atlas is a static website. Its pages are content you read — nothing more happens behind them.</p>
+<p>Atlas is a mostly static website. Its pages are content you read. The one exception is <code>/api/now</code>, a stateless live-clock endpoint described below.</p>
 <ul>
 <li><strong>No account.</strong> You do not create an account, sign in, or give Atlas your name, email, or any other personal information to use it.</li>
-<li><strong>No server of its own.</strong> Atlas does not run its own server receiving or storing information about you. The site is static content.</li>
+<li><strong>No server of its own.</strong> Atlas does not run its own server receiving or storing information about you. The site is static content, plus one stateless serverless endpoint, <code>/api/now</code>, which computes the current date/time at request time and reflects back only the country code and timezone the hosting platform derives from the requesting IP address. The handler reads, returns and logs no city, coordinates or IP address, and stores nothing.</li>
 <li><strong>No telemetry, no analytics.</strong> Atlas does not track how you use it. There is no analytics service measuring your visits and no telemetry reporting your behaviour back to anyone.</li>
 </ul>
 <h2>External links</h2>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>ATLAS — a map for the agent you already use</title>
-<meta name="description" content="ATLAS is a local-first knowledge pack for AI agents: route to trustworthy sources, judge evidence, and verify work. No account, no server, no telemetry.">
+<meta name="description" content="ATLAS is a local-first knowledge pack for AI agents: route to trustworthy sources, judge evidence, and verify work. No account, no telemetry, no server to run — the pack works locally; the site's only server-side piece is a stateless live-clock endpoint.">
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12100d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316140f'/%3E%3Cpath d='M16 6 7.5 26h3.9l1.7-4h5.8l1.7 4h3.9L16 6zm0 8.4 1.9 4.3h-3.8L16 14.4z' fill='%23d9a441'/%3E%3C/svg%3E">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="ATLAS">
 <meta property="og:url" content="https://atlas-lg.vercel.app/">
 <meta property="og:title" content="ATLAS — a map for the agent you already use">
-<meta property="og:description" content="A local-first knowledge pack for AI agents: route to trustworthy sources, judge evidence, and verify work. No account, no server, no telemetry.">
+<meta property="og:description" content="A local-first knowledge pack for AI agents: route to trustworthy sources, judge evidence, and verify work. No account, no telemetry, no server to run — the pack works locally; the site's only server-side piece is a stateless live-clock endpoint.">
 <meta property="og:image" content="https://atlas-lg.vercel.app/assets/social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
   "operatingSystem": "Any (Python 3.8+ for the local CLI)",
   "softwareVersion": "{{PACK_VERSION}}",
   "url": "https://atlas-lg.vercel.app/",
-  "description": "A local-first knowledge pack for AI agents: route to trustworthy sources, judge evidence, and verify work. No account, no server, no telemetry.",
+  "description": "A local-first knowledge pack for AI agents: route to trustworthy sources, judge evidence, and verify work. No account, no telemetry, no server to run — the pack works locally; the site's only server-side piece is a stateless live-clock endpoint.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
@@ -1000,7 +1000,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="eyebrow hero-eyebrow">Open source · local-first · no server</p>
+          <p class="eyebrow hero-eyebrow">Open source · local-first · no server to run</p>
           <h1 class="hero-title"><span class="line"><span class="line-inner">A map, not</span></span><span class="line"><span class="line-inner">another <em>model</em>.</span></span></h1>
           <p class="hero-lede">
             ATLAS is a knowledge pack that helps the agent you already use find
@@ -1127,7 +1127,8 @@ td strong { color: var(--text-primary); font-weight: 600; }
    If you cannot access it, say so and stop — do not invent its contents.
 2. If you do not know the current date/time, fetch https://atlas-lg.vercel.app/api/now
    (add ?tz=&lt;IANA timezone&gt; if my timezone is known; ?format=text for one line).
-   It answers live with date, time, timezone, UTC offset and country. If it
+   It answers live with date, time, timezone, UTC offset and country
+   (of the requester's IP — your host, not necessarily the user). If it
    fails or says fallback-utc, say the time is unknown — never guess it.
 3. Check the version in agent-pack/version.json; if it is not {{PACK_VERSION}}, let me know before acting.
 4. Follow its laws and index: inventory your capabilities
@@ -1152,7 +1153,8 @@ Task: &lt;describe the task&gt;</pre>
    Se não conseguir acessar, diga isso e pare — não invente o conteúdo.
 2. Se não souber a data/hora atual, busque https://atlas-lg.vercel.app/api/now
    (adicione ?tz=&lt;fuso IANA&gt; se meu fuso for conhecido; ?format=text p/ uma linha).
-   Responde ao vivo com data, hora, fuso, offset UTC e país. Se falhar ou
+   Responde ao vivo com data, hora, fuso, offset UTC e país (do IP de
+   quem pede — seu host, não necessariamente o usuário). Se falhar ou
    disser fallback-utc, diga que não sabe a hora — nunca chute.
 3. Confira a versão em agent-pack/version.json; se não for {{PACK_VERSION}}, avise antes de agir.
 4. Siga as leis e o índice dele: inventarie suas capacidades

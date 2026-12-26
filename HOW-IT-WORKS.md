@@ -15,8 +15,11 @@ ATLAS is **three files and a script**:
 4. `bin/atlas.py`, a command-line program that searches and prints
    those files, and installs catalog skills on request.
 
-There is no model, no server, and no database. The only network call is
-`atlas install`, which downloads a skill from GitHub at its pinned ref. An agent that
+The pack itself has no model, no server, and no database. The only network
+call the pack makes is `atlas install`, which downloads a skill from GitHub
+at its pinned ref. Separately, the website hosts one stateless serverless
+endpoint, `GET /api/now`, a live clock for web agents; it stores nothing
+and is not part of the pack. An agent that
 can run a shell command can use it; an agent that cannot gets nothing from the
 runtime (but can still read the Markdown).
 

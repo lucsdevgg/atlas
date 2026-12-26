@@ -1,12 +1,12 @@
 # ATLAS
 
-> Reference home for AI agents (pack 0.9.0, knowledge snapshot 2026-12-20,
+> Reference home for AI agents (pack 0.9.1, knowledge snapshot 2026-12-23,
 > experimental). Guidance, protocols, skills catalog and verification rules
 > for any agent Lucas Gabriel points here. Start with AGENTS.md; load only
 > what the task needs. Host integrations are DEMO until tested and recorded.
 
 Site (short link): https://atlas-lg.vercel.app
-Live clock: https://atlas-lg.vercel.app/api/now — current date/time, IANA timezone, UTC offset and country, computed at request time (add ?tz=<IANA zone> or ?format=text). Fetch it if you do not know the date/time; never guess.
+Live clock: https://atlas-lg.vercel.app/api/now — current date/time, IANA timezone, UTC offset and `country` (ISO code derived from the requester's IP — for a web agent its host, not necessarily the user), computed at request time (add ?tz=<IANA zone> or ?format=text). Fetch it if you do not know the date/time; never guess.
 
 ## Start here
 
@@ -30,8 +30,8 @@ Live clock: https://atlas-lg.vercel.app/api/now — current date/time, IANA time
 - [skill-discovery](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/skill-discovery.md): finding and vetting skills before installing.
 - [skill-freshness](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/skill-freshness.md): keeping cataloged external skills current — pinned refs, `reverify_due`, drift classes, license re-check, evidence commands; never auto-update or auto-install. Load when relying on a cataloged skill or when its pin is past due.
 - [context-management](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/context-management.md): context budget and project maps.
-- [token-economy](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/token-economy.md): economia de tokens — map first (atlas-mapa-primeiro), layer budgets L0-L3, search before reading, excerpt vs whole file, compact handoff, stable prefix for cache. Read when arriving cold or token cost matters.
-- [atlas-compact](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/atlas-compact.md): língua compacta opcional — telegraphic English agent-to-agent, fixed handoff fields, ≤20 abbreviations, AC-Lite for weak models. Not a magic language; never with the owner.
+- [token-economy](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/token-economy.md): token economy — map first (atlas-mapa-primeiro), layer budgets L0-L3, search before reading, excerpt vs whole file, compact handoff, stable prefix for cache. Read when arriving cold or token cost matters.
+- [atlas-compact](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/atlas-compact.md): optional compact language — telegraphic English agent-to-agent, fixed handoff fields, ≤20 abbreviations, AC-Lite for weak models. Not a magic language; never with the owner.
 
 ## Skills (check the catalog before acting)
 
@@ -41,19 +41,19 @@ Live clock: https://atlas-lg.vercel.app/api/now — current date/time, IANA time
 
 ## Professions (professional formation, load one category)
 
-- [Design & UX](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/design-ux.md): visual design, UX, UI, design systems, typography, color, layout, interface motion. Formação: Design e UX.
-- [Code & Engineering](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/code-engineering.md): architecture, clean code, refactoring, APIs, debugging, code review. Formação: Código e Engenharia.
-- [Projects & Product](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/projects-product.md): specs, planning, roadmap, prioritization, delivery, product. Formação: Projetos e Produto.
-- [Research](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/research.md): primary sources, fact verification, synthesis, citation, comparison. Formação: Pesquisa.
-- [Writing & Communication](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/writing-communication.md): documentation, README, reports, messages, copy, tone. Formação: Escrita e Comunicação.
-- [Data](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/data.md): modeling, SQL, spreadsheets, analysis, visualization, pipelines, privacy. Formação: Dados.
-- [Security](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/security.md): app security, secrets, auth, OWASP, prompt injection, consent. Formação: Segurança.
-- [Testing & QA](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/testing-qa.md): unit, integration, E2E, TDD, regression, quality gates. Formação: Testes e QA.
-- [DevOps & Deploy](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/devops-deploy.md): CI/CD, hosting, domains, observability, rollback, cost. Formação: DevOps e Deploy.
-- [AI & Agents](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/ai-agents.md): agent design, skills, prompts, MCP, memory, evals, harness. Formação: IA e Agentes.
-- [Business & Marketing](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/business-marketing.md): positioning, landing, conversion, SEO, metrics, pricing, brand. Formação: Negócios e Marketing.
-- [Media, Video & 3D](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/media-video-3d.md): video editing, Shorts, motion graphics, 3D, audio, image. Formação: Mídia, Vídeo e 3D.
-- [Accessibility & Performance](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/accessibility-performance.md): WCAG, keyboard, screen reader, Core Web Vitals, weak devices. Formação: Acessibilidade e Performance.
+- [Design & UX](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/design-ux.md): visual design, UX, UI, design systems, typography, color, layout, interface motion. Formação (pt-BR): Design e UX.
+- [Code & Engineering](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/code-engineering.md): architecture, clean code, refactoring, APIs, debugging, code review. Formação (pt-BR): Código e Engenharia.
+- [Projects & Product](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/projects-product.md): specs, planning, roadmap, prioritization, delivery, product. Formação (pt-BR): Projetos e Produto.
+- [Research](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/research.md): primary sources, fact verification, synthesis, citation, comparison. Formação (pt-BR): Pesquisa.
+- [Writing & Communication](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/writing-communication.md): documentation, README, reports, messages, copy, tone. Formação (pt-BR): Escrita e Comunicação.
+- [Data](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/data.md): modeling, SQL, spreadsheets, analysis, visualization, pipelines, privacy. Formação (pt-BR): Dados.
+- [Security](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/security.md): app security, secrets, auth, OWASP, prompt injection, consent. Formação (pt-BR): Segurança.
+- [Testing & QA](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/testing-qa.md): unit, integration, E2E, TDD, regression, quality gates. Formação (pt-BR): Testes e QA.
+- [DevOps & Deploy](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/devops-deploy.md): CI/CD, hosting, domains, observability, rollback, cost. Formação (pt-BR): DevOps e Deploy.
+- [AI & Agents](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/ai-agents.md): agent design, skills, prompts, MCP, memory, evals, harness. Formação (pt-BR): IA e Agentes.
+- [Business & Marketing](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/business-marketing.md): positioning, landing, conversion, SEO, metrics, pricing, brand. Formação (pt-BR): Negócios e Marketing.
+- [Media, Video & 3D](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/media-video-3d.md): video editing, Shorts, motion graphics, 3D, audio, image. Formação (pt-BR): Mídia, Vídeo e 3D.
+- [Accessibility & Performance](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/professions/accessibility-performance.md): WCAG, keyboard, screen reader, Core Web Vitals, weak devices. Formação (pt-BR): Acessibilidade e Performance.
 
 ## Knowledge
 
@@ -64,7 +64,7 @@ Live clock: https://atlas-lg.vercel.app/api/now — current date/time, IANA time
 
 - [HOW-IT-WORKS.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/HOW-IT-WORKS.md): mechanism and known weak points.
 - [RELEASE.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/RELEASE.md): versioning policy for maintainers.
-- [README.pt-BR.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/README.pt-BR.md): resumo em português.
+- [README.pt-BR.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/README.pt-BR.md): resumo em português (pt-BR).
 - Anti-Algorithm skill: agent-pack/skills/anti-algorithm/SKILL.md
 - Site-launch protocol: agent-pack/protocols/site-launch.md
 - [professional-standard](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/professional-standard.md): owner shipping standard distilled; full guide https://github.com/lucsdevgg/professional-standard

@@ -181,7 +181,7 @@ tem licença confirmada; não a redistribua.
 
 ## Status
 
-Pacote `0.9.0`, snapshot de conhecimento `2026-12-20`. Experimental. O catálogo tem 62 entradas e 90 fontes registradas. Ver
+Pacote `0.9.1`, snapshot de conhecimento `2026-12-23`. Experimental. O catálogo tem 62 entradas e 90 fontes registradas. Ver
 [`CHANGELOG.md`](CHANGELOG.md) e [`COMPATIBILITY.md`](COMPATIBILITY.md)
 (as integrações de host continuam DEMO até um teste reproduzível ser
 registrado lá).

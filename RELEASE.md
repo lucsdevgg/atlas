@@ -82,9 +82,12 @@ two maintainers at all times, each with 2FA enabled on their npm account.
 Grant or revoke access only with the owner's explicit approval
 (`npm access grant read-write atlas-agent-pack <user>` /
 `npm access revoke atlas-agent-pack <user>`), and record the change in the
-changelog. Tokens never enter the repo, chat, or logs: publish with an
-interactive login + 2FA, or a granular token in a temporary `0600` npmrc
-that is deleted right after use. If a token is ever exposed, revoke it
+changelog. Tokens never enter the repo, chat, or logs. Preferred path: the
+`publish-npm.yml` GitHub Actions workflow (workflow_dispatch on main, OIDC
+trusted publishing, no token) once a maintainer has configured the Trusted
+Publisher on npmjs.com (package settings → Trusted Publisher: GitHub
+Actions, org `lucsdevgg`, repo `atlas`, workflow `publish-npm.yml`, allow
+`npm publish`). Fallback: interactive login + 2FA. If a token is ever exposed, revoke it
 first, then investigate.
 
 **Publish only from merged `main`.** The 0.7.8/0.7.9 publishes came from

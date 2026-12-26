@@ -1,13 +1,18 @@
 // ATLAS real-time clock for web agents that do not know the date/time.
 //
-// GET /api/now                  -> JSON, timezone from the platform's coarse
-//                                  IP geolocation header when available.
+// GET /api/now                  -> JSON, timezone and country from the
+//                                  platform's coarse IP geolocation of the
+//                                  requester (see below).
 // GET /api/now?tz=America/Sao_Paulo -> JSON in that IANA timezone.
 // GET /api/now?format=text      -> one plain-text line for weak parsers.
 //
-// Privacy: only the country code and IANA timezone the platform already
-// derives from the request are reflected back. No city, coordinates, IP or
-// any precise location is read, returned or logged by this handler.
+// What "country" means: the ISO country code the platform derives from
+// the IP address that made this request. That is the requester — for a
+// web agent, typically its host/datacenter — NOT necessarily the human
+// user. Never present it as the user's country.
+// Privacy: only that country code and IANA timezone are reflected back.
+// No city, coordinates, IP or any precise location is read, returned or
+// logged by this handler.
 // Freshness: Cache-Control no-store; every response is computed at request
 // time from the server clock. Nothing here is a fixed string that ages.
 
@@ -70,7 +75,7 @@ function buildNow({ now = new Date(), tzParam = null, headerTz = null, country =
     country: country && /^[A-Z]{2}$/.test(country) ? country : null,
     timezone_source: source,
     clock_source: "server clock at request time; IANA timezone rules via Intl",
-    note: "Computed live on every request. If timezone_source is fallback-utc, pass ?tz=<IANA zone> (e.g. ?tz=America/Sao_Paulo) or ask the user; never guess the user's timezone or country.",
+    note: "Computed live on every request. country is the ISO code derived from the requester's IP (for a web agent, its host — not necessarily the user). If timezone_source is fallback-utc, pass ?tz=<IANA zone> (e.g. ?tz=America/Sao_Paulo) or ask the user; never guess the user's timezone or country.",
   };
 }
 

@@ -43,7 +43,7 @@ The included `atlas-consult` skill is original ATLAS guidance. It is not the Ver
 ## Safety and honesty
 
 - `bin/atlas-mcp.py` and the CLI query commands are read-only. `atlas install` downloads catalog skills from GitHub at their pinned refs and writes them to a skills directory (default `~/.agents/skills`); in the default `auto` mode it does not ask first. ATLAS never executes the downloaded code. Running third-party code still requires inspecting the source and explicit user approval.
-- The knowledge index is a snapshot (reviewed 2026-12-20). For volatile facts, verify against the live sources in `sources/registry.md` and record the checked date.
+- The knowledge index is a snapshot (reviewed 2026-12-23). For volatile facts, verify against the live sources in `sources/registry.md` and record the checked date.
 - MCP support varies by host; the bundled server implements only core JSON-RPC methods over stdio.
 
 ## Publishing model
@@ -52,6 +52,6 @@ Markdown files are the source of truth and can be served statically from GitHub/
 
 ## Version and review
 
-Pack version: `0.9.0` (anonymous, declared-model-identified use reports presented with token economy at project start; catalog 62 entries; see `CHANGELOG.md`)
-Last source review: `2026-12-20`
+Pack version: `0.9.1` (anonymous, declared-model-identified use reports presented with token economy at project start; catalog 62 entries; see `CHANGELOG.md`)
+Last source review: `2026-12-23`
 Status: experimental; not a claim of measured performance improvement.
