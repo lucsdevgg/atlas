@@ -357,7 +357,7 @@ reuse; link and summarize only.
 | Source | URL | License | What was adapted |
 |---|---|---|---|
 | GitHub Spec Kit | https://github.com/github/spec-kit | MIT | Constitution → specify (what/why) → plan → tasks → implement → converge flow; spec before code, reviewed artifacts |
-| OpenSpec (Fission-AI) | https://github.com/Fission-AI/OpenSpec/ | MIT | Change folder (proposal/specs/design/tasks), delta specs ADDED/MODIFIED/REMOVED, SHALL + WHEN/THEN scenarios, archive step |
+| OpenSpec (Fission-AI) | https://github.com/Fission-AI/OpenSpec/ | MIT | Change folder (proposal/specs/design/tasks), delta specs ADDED/MODIFIED/REMOVED, SHALL + WHEN/THEN scenarios, archive step; v2.4.2 (2026-12-21) compressed the Explore skill ~3,300 -> ~1,400 words with progressive-disclosure references — run `openspec update` after upgrading |
 | Superpowers (obra / Jesse Vincent, Prime Radiant) | https://github.com/obra/superpowers | MIT | Brainstorming before building (alternatives, design approval gate), writing-plans (small tasks, exact files, verification steps) |
 | Shape Up — Ryan Singer, Basecamp | https://basecamp.com/shapeup | unknown (free to read; copyright Basecamp) | Pitch ingredients, appetite, fixed time/variable scope, scope hammering, circuit breaker, scopes |
 | Working Backwards PR/FAQ — Amazon practice, Bryar & Carr | https://www.pmmkb.com/framework/working-backwards-pr-faq | unknown | Press-release-first, external/internal FAQ split, so-what test (secondary summary) |

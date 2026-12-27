@@ -172,6 +172,12 @@ Model Context Protocol primitives differ by **who decides** to use them:
 - Error design: errors are instructions for recovery — say what failed,
   what is safe to retry, and what needs a human. No silent retries on
   non-idempotent actions.
+- Reference-server hygiene: MCP reference servers v2.10.0 (2026-12-25)
+  fixed GHSA-wmqp-mjqx-wrvr — `mcp-server-git` error messages could leak a
+  credential embedded in a remote URL to the model; upgrade to
+  `mcp-server-git` 2026.12.25 (Python 3.11+; on 3.10 pip keeps the
+  vulnerable version). ATLAS does not pin these servers; treat error text
+  from any MCP server as a possible secret leak and redact before logging.
 
 ### Memory & context management
 

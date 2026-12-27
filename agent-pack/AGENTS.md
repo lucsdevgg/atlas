@@ -51,6 +51,7 @@
 - `CHANGELOG.md` / `llms.txt` — version history and machine index.
 - `knowledge/index.md` — routing map for domain guidance.
 - `.agents/skills/atlas-web-studio/SKILL.md` — optional router for professional website creation and review.
+- `.agents/skills/image-edition/SKILL.md` — identity-preserving image editing/generation: probe, change + invariants brief, smallest sufficient route, pose-by-pose sets, contact-sheet gate, verify by looking.
 - `knowledge/web-studio/` — modular original synthesis for product/content, design, UX/accessibility, engineering, performance, search, security, and release QA.
 - `protocols/task-lifecycle.md` — request intake, ambiguity, and action policy.
 - `protocols/research-routing.md` — how to choose sources and research depth.

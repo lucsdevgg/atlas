@@ -174,6 +174,11 @@ def render_credits_rows(catalog_skills: list) -> str:
         name = skill.get("name") or skill["id"]
         kind = (skill.get("kind") or "skill").replace("-", " ").title()
         url = skill.get("source_url") or ""
+        if url and not url.startswith(("http://", "https://")):
+            # Pack-local skill: link its reader page, not the raw pack path
+            # (which does not resolve from the site root).
+            pack_path = skill.get("pack_path") or url
+            url = "read/agent-pack/" + pack_path.removesuffix(".md") + ".html"
         origin = (f'<a href="{html_escape(url, quote=True)}" target="_blank" '
                   f'rel="noopener">{html_escape(repo)}</a>') if url else html_escape(repo)
         rows.append(

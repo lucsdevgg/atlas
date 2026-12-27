@@ -627,9 +627,9 @@
    "origins": [
     "vercel"
    ],
-   "license": "MIT (repository LICENSE read at pinned ref, 2026-12-17)",
+   "license": "MIT (repository LICENSE read at pinned ref, 2026-12-27)",
    "install_hint": "atlas install find-skills",
-   "summary": "Meta-skill to discover and install external agent skills through the Skills CLI ecosystem; ordinary how-to questions that need no new capability are skipped.",
+   "summary": "Meta-skill to discover and install external agent skills through the Skills CLI ecosystem; hardened upstream (v1.12.1) to require explicit user confirmation and security-audit checks before installing, never -y to skip prompts. Ordinary how-to questions that need no new capability are skipped.",
    "trigger": "User asks to find or install a skill, whether one exists for a task, or wants to extend agent capabilities with skills",
    "checklist": [
     "Query with the Skills CLI",
@@ -650,10 +650,10 @@
     "habilidade",
     "descoberta"
    ],
-   "pinned_ref": "97dc068369c333513f644050f39315cb745d73d4",
-   "pinned_at": "2026-12-17",
-   "license_verified": "2026-12-17",
-   "reverify_due": "2027-03-17"
+   "pinned_ref": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+   "pinned_at": "2026-12-27",
+   "license_verified": "2026-12-27",
+   "reverify_due": "2027-03-27"
   },
   {
    "id": "superpowers",
@@ -2008,6 +2008,53 @@
     "tagline",
     "slogan",
     "anti-algorithm"
+   ]
+  },
+  {
+   "id": "image-edition",
+   "name": "image-edition",
+   "kind": "atlas-skill",
+   "title": "Image Edition — identity-preserving image work",
+   "area": "Media",
+   "category": "atlas",
+   "source_url": "skills/image-edition/SKILL.md",
+   "pack_path": "skills/image-edition/SKILL.md",
+   "repo": "ATLAS Agent Pack (synthesis of credited MIT skills; see Sources & credits in file)",
+   "origins": [
+    "pack",
+    "kajisho5/imagemagick-skill (MIT)",
+    "jlbauss/konrad image-editing (MIT)",
+    "lovstudio/skills professional-portrait (MIT)"
+   ],
+   "license": "CC BY 4.0 (ATLAS original synthesis; adapted methods credited in file)",
+   "install_hint": "Nothing to install. Read skills/image-edition/SKILL.md or copy .agents/skills/image-edition into your project.",
+   "summary": "Edit/generate raster images without losing identity: probe first, change + invariants brief, smallest sufficient route, pose-by-pose sets, contact-sheet gate, verify by looking.",
+   "trigger": "Edit, retouch, generate or compose an image; character poses/expressions, photo framing, screenshot UI removal, cutouts, thumbnails, avatars, image sets; pt-BR: editar imagem, gerar imagem, trocar pose, enquadrar foto, recortar, thumbnail, capa",
+   "checklist": [
+    "Probe and look at every source; name each input role",
+    "Brief = exact change + invariants (identity, height, style)",
+    "Smallest route: deterministic crop before generative redraw",
+    "Sets one by one from same base; contact sheet before announcing",
+    "View final at 100% and delivery size; original untouched"
+   ],
+   "gate": "Final image viewed and matching brief; identity preserved; prompt/source/license recorded.",
+   "risk": "Generative passes drift identity; mitigate with fewest passes and surgical corrections.",
+   "keywords": [
+    "image",
+    "imagem",
+    "image editing",
+    "editar imagem",
+    "pose",
+    "character",
+    "personagem",
+    "thumbnail",
+    "avatar",
+    "cutout",
+    "recorte",
+    "retouch",
+    "retoque",
+    "identity",
+    "identidade"
    ]
   },
   {

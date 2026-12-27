@@ -19,6 +19,16 @@ Use discovery when the task would materially benefit from reusable specialized i
 
 The Vercel Labs repository provides a `find-skills` meta-skill for discovering skills with the Skills CLI. Official source: `https://github.com/vercel-labs/skills/tree/main/skills/find-skills`. The documented manual install command is `npx skills add vercel-labs/skills --skill find-skills`; verify the latest instructions before use. The website `https://skills.sh/` is a discovery/catalog surface; consult the original repo for authoritative content and licensing.
 
+Since Skills CLI v1.12.1 (2026-12-21; registry S91), `add`/`update`/`use`
+run a risk-tier security audit: interactive runs prompt on flagged skills
+(default No), non-interactive/host-agent runs warn on medium/high and block
+CRITICAL findings (`SKILLS_AUDIT_BLOCKED`) — but `-y`/`--bypass-audit`
+bypasses that block, so step 7 above is now also an audit rule: never pass
+`-y` without the user's explicit request. `skills install` from a lockfile
+skips audits entirely, so a lockfile is only as trustworthy as its review.
+The same release standardized the universal `.agents/skills` directory and
+added `skills migrate` to consolidate legacy agent directories.
+
 ## Portable packages: Agent Plugins / Interoperable Context
 
 Since Dec 2026 the ecosystem also packages capability as **Agent Plugins**

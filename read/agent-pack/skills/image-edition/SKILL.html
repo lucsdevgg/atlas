@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Image Edition — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/skills/image-edition/SKILL.md from the ATLAS pack v0.10.0. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/skills/image-edition/SKILL.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.10.0 · <a href="../../../../agent-pack/skills/image-edition/SKILL.md">raw Markdown</a></span>
+</nav>
+<main>
+<blockquote><p>Generated mirror. The canonical file is <code>agent-pack/.agents/skills/image-edition/SKILL.md</code>.</p></blockquote>
+<blockquote><p>This copy exists because static hosts often skip dot-directories.</p></blockquote>
+<blockquote><p>Do not edit here: run <code>python3 scripts/sync_skill_mirror.py</code>.</p></blockquote>
+<hr>
+<p>name: image-edition description: &quot;Edit, retouch, compose and generate raster images with identity and quality preserved: pose/expression variants of a character, photo framing and screenshot-UI removal, cutouts of real objects, thumbnails, covers, avatars and image sets. Use when creating or changing an image — editar imagem, gerar imagem, trocar pose, enquadrar foto, recortar, thumbnail, capa. Do not use for video editing, interface design with no image deliverable, or pure format conversion with no visual judgement — não use para vídeo nem só converter formato.&quot; license: CC-BY-4.0 metadata: author: ATLAS version: &quot;0.1.0&quot; compatibility: Requires an image viewing tool and either a generative image-edit tool or a local raster editor (Pillow/ImageMagick class); neither may be assumed — inventory first.</p>
+<hr>
+<h1 id="image-edition">Image Edition</h1>
+<p>Original ATLAS synthesis. It fuses credited open skills (see Sources &amp; credits) with field lessons from real deliveries; it is not a bundled copy of any third-party skill. The companion formation file <code>professions/media-video-3d.md</code> (Image section) covers delivery formats, thumbnail rules and licensing records — load it alongside this skill for delivery work, do not duplicate it here.</p>
+<h2 id="the-contract">The contract</h2>
+<p>An image task is done when the <strong>final file was actually looked at</strong> and matches the brief: same identity, same style, intended change only. A prompt sent, a tool exit code, or a file size is not proof. Never declare an image ready without viewing it; if you cannot view it, say so plainly and name what remains unchecked.</p>
+<h2 id="workflow">Workflow</h2>
+<ol><li><strong>Inventory.</strong> Confirm what exists: image viewing, generative edit,
+ local raster tools, output formats supported. Unknown capability
+ counts as absent. A missing tool is a stated limit, not a silent
+ downgrade (no SVG/CSS mockup passed off as the requested raster).
+</li><li><strong>Probe before editing.</strong> Open and look at every source image.
+ Record real dimensions, format, alpha, EXIF/GPS presence. Decide
+ what each input <em>is</em>: edit target, identity reference, style
+ reference, or raw material to cut from. Confusing these roles is
+ the most common cause of identity drift.
+</li><li><strong>Write the brief as change + invariants.</strong> Every edit instruction
+ names what changes AND what must stay fixed: identity/face,
+ proportions and height, pose, framing, palette, style, text.
+ &quot;Make it prettier&quot; is not a brief. The user&#x27;s choices (size, crop,
+ color, strength) are theirs; do not invent defaults that change
+ the result — ask one concise question only when it materially does.
+</li><li><strong>Pick the smallest sufficient route.</strong>
+<ul><li><em>Deterministic pixels</em> (crop, resize, frame, strip UI/metadata,
+ format, watermark, batch): local raster tool. Pixel-exact,
+ repeatable, no identity risk. Never regenerate what a crop solves.
+</li><li><em>Generative edit</em> (pose, expression, background, retouch,
+ inpaint): image model, fewest passes possible — every extra
+ pass drifts identity. Combine compatible changes into one
+ identity-locked pass; isolate structural changes.
+</li><li><em>Real object, real quality:</em> when a real thing must look real
+ (a specific vehicle, product, place), cut it out of a real
+ photo instead of asking a model to redraw it. Generated
+ stand-ins read as fake exactly where the user cares most.
+</li><li><em>Generation from scratch:</em> only when no source must be preserved.
+</li></ul>
+</li><li><strong>Non-destructive always.</strong> Originals are never overwritten; output
+ is a new file, versioned (<code>name-v1.png</code>, <code>name-v2.png</code>). Refuse an
+ output path that resolves to the input. Keep the source, prompt
+ and settings so the result is reproducible.
+</li><li><strong>Verify by looking.</strong> Open the final image. Check at 100%: hands
+ and fingers, text spelling, edges and cutout seams, eyes/teeth/
+ ears/hairline on people, repeated patterns, watermarks or UI
+ leftovers. Then check at delivery size: readable, focal subject
+ clear, nothing clipped. For sets, build a contact sheet and
+ compare side by side before announcing (see Sets).
+</li><li><strong>Correct surgically.</strong> One targeted correction pass for the named
+ defect, repeating all invariants in the prompt. Translate vague
+ feedback into one changed dimension (&quot;brighter&quot; = lift exposure,
+ not whiten globally; &quot;cleaner&quot; = blemishes, keep pores and shape).
+ If a correction makes identity worse, revert to the previous
+ version instead of stacking passes.
+</li><li><strong>Deliver with records.</strong> Final path, dimensions, format, what
+ changed, what was preserved, prompt/source/license record, and
+ honest limits. Label AI-generated media where platform or policy
+ requires. Never send/post an image to anyone without the user&#x27;s
+ approval of the exact file, caption and recipient.
+</li></ol>
+<h2 id="identity-and-character-work">Identity and character work</h2>
+<p>Identity fidelity outranks beautification and outranks the requested change when they conflict — surface the conflict instead of silently trading the face away.</p>
+<ul><li>Lock by default: face geometry and recognizable details, apparent
+ age, skin-tone family, body proportions and height, art style,
+ line work, palette, framing. Unlock only what the user named.
+</li><li><strong>Pose/expression libraries: one pose at a time.</strong> Edit the original
+ reference at its original height and framing, changing only the
+ gesture/expression. Asking for a whole A–Z sheet in one generation
+ shrinks the character, lowers the framing and genericizes the face
+ — the sheet looks complete and every cell is wrong. Build the set
+ cell by cell from the same originals, then assemble the sheet.
+</li><li>Keep the same base across a set: same character, same style, same
+ scale and ground line; only the named item changes. A set where
+ each image quietly re-invents the subject is a failed set even if
+ each image is pretty alone.
+</li><li>Portraits: restrained retouch, believable skin texture and
+ asymmetry preserved; &quot;more professional&quot; must not become a
+ different, AI-perfect person. Reconstruct only the hidden region
+ (hat removal, background repair), nothing else.
+</li></ul>
+<h2 id="photos-screenshots-and-framing">Photos, screenshots and framing</h2>
+<ul><li>Frame to the final aspect first (portrait 4:5, wide 16:10, square,
+ platform size), then crop inside it — cropping first and framing
+ later loses the subject.
+</li><li>Screenshot sources: remove <em>all</em> app/phone UI (status bar, buttons,
+ watermarks, map chrome) by cropping to the photo region; verify no
+ UI fragment survives at the edges at 100%. If UI overlaps the
+ subject, say so instead of painting over people.
+</li><li>Strip EXIF/GPS before any external delivery unless the user wants
+ it kept; bake orientation into pixels first. Unknown metadata
+ state is not &quot;clean&quot; — check, or state unchecked.
+</li><li>Cutouts: clean alpha edges, no halo/fringe against both light and
+ dark backgrounds; keep the original photo as provenance.
+</li></ul>
+<h2 id="sets-and-batches">Sets and batches</h2>
+<ul><li>One recipe for the whole set: same base, style, framing, naming.
+ Batch deterministic operations in one pipeline pass with a fixed
+ operation order; report per-file success/failure, never a blanket
+ &quot;done&quot; over partial failures.
+</li><li><strong>Contact-sheet gate:</strong> assemble all items side by side at equal
+ scale and inspect before announcing. Drift in height, style, face
+ or palette is invisible one-by-one and obvious in the sheet.
+</li><li>Refuse rather than degrade: out-of-scope requests (vector work,
+ RAW, animation frames, generative fill with only a raster tool)
+ get a plain refusal and the nearest honest alternative.
+</li></ul>
+<h2 id="prompt-craft-for-generative-edits">Prompt craft for generative edits</h2>
+<ul><li>Label each input&#x27;s role in the prompt (&quot;Image 1: edit target and
+ identity reference; Image 2: style reference only&quot;).
+</li><li>Structure: intended use → exact changes → invariants → realism/style
+ requirements → short avoid list. Specific beats adjectives.
+</li><li>Read back the saved file&#x27;s real dimensions/format; models rescale
+ internally — never assume requested size equals delivered size.
+</li><li>Keep prompt, model/tool, source files and license in the delivery
+ record. An image nobody can reproduce or attribute is a liability.
+</li></ul>
+<h2 id="done-gate">Done gate</h2>
+<ul><li>Final image viewed by the agent (or viewing explicitly declared
+ impossible), at 100% and at delivery size.
+</li><li>Identity/style/framing match the source where preservation was
+ required; only the named change differs.
+</li><li>Sets passed the contact-sheet comparison; batches report per file.
+</li><li>Original untouched; final path, dimensions and format reported
+ from the file itself, not from the request.
+</li><li>Prompt/source/license recorded; AI labeling applied where required.
+</li><li>Nothing sent, posted or published without exact-file approval.
+</li></ul>
+<h2 id="sources-credits">Sources &amp; credits</h2>
+<p>Original synthesis in ATLAS&#x27;s own words; no source text reproduced. Methods were adapted from the credited open skills below — verify license at the pinned source before redistributing any of <em>their</em> material; this file itself is CC BY 4.0 (ATLAS).</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Source</th>
+<th scope="col">URL</th>
+<th scope="col">License</th>
+<th scope="col">What was adapted</th>
+</tr></thead><tbody>
+<tr><td>kajisho5/imagemagick-skill</td><td>https://github.com/kajisho5/imagemagick-skill/tree/ab7e59bb3ac49f8b0b31a2dbd60d9e18128021c8</td><td>MIT</td><td>Probe → edit to new file → check → look; never overwrite originals; refuse instead of silently degrading; unknown metadata is not clean</td></tr>
+<tr><td>konrad image-editing skill (jlbauss/konrad)</td><td>https://github.com/jlbauss/konrad/blob/4f687dc65bd204377bda8b950aefd69eba20bfef/image/opencode/skills/image-editing/SKILL.md</td><td>MIT (per file frontmatter)</td><td>Fixed pipeline order, batch per-file reporting, quality/format guide, verify-before-reporting with honest verdicts</td></tr>
+<tr><td>lovstudio professional-portrait</td><td>https://github.com/lovstudio/skills/blob/1ecae2759307bd9093ae5f7e724a69b30be2ca5c/skills/professional-portrait/SKILL.md</td><td>MIT (per file frontmatter)</td><td>Identity fidelity over beautification, invariant locking, fewest generative passes, one-dimension feedback translation</td></tr>
+<tr><td>ATLAS media-video-3d profession</td><td><code>professions/media-video-3d.md</code></td><td>CC BY 4.0 (ATLAS original)</td><td>Delivery formats, thumbnail rules, hands/text/edges at 100%, prompt/source/license record</td></tr>
+<tr><td>Lucas Gabriel field lessons</td><td>ATLAS owner deliveries, Dec 2026</td><td>CC BY 4.0 (ATLAS original)</td><td>Pose-by-pose at original height, real-photo cutout over redraw, screenshot-UI removal framing, contact-sheet gate for sets</td></tr>
+</tbody></table></div>
+</main>
+</div>
+</body>
+</html>

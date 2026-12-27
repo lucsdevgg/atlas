@@ -6,6 +6,12 @@ Deprecated rules are announced here one version before removal.
 
 ## Unreleased
 
+## 0.10.0 — 2026-12-27
+
+### Added
+- **Image-edition skill** (`agent-pack/.agents/skills/image-edition/SKILL.md`, mirror in `agent-pack/skills/`): identity-preserving image editing/generation — probe every source and name each input's role, brief as exact change + invariants (identity, height, style), smallest sufficient route (deterministic crop before generative redraw; real objects from real-photo cutouts), non-destructive versioned edits, pose-by-pose sets from the same base with a contact-sheet gate before announcing, screenshot-UI removal when framing photos, and verification by looking at the final image at 100% and at delivery size. Original ATLAS synthesis (CC BY 4.0) adapting credited MIT methods (kajisho5/imagemagick-skill, jlbauss/konrad image-editing, lovstudio/skills professional-portrait; sources and licenses in the skill's Sources & credits table). Catalog 62 -> 63 entries. The skill's sources are credited in-file, not yet registered in `sources/registry.md`. Do differently: load this skill for any image edit/generation task instead of improvising prompts; never declare an image done without looking at the final file.
+- **Weekly research refresh** (sources re-verified 2026-12-27; snapshot 2026-12-23 -> 2026-12-27, sources 90 -> 91): Skills CLI v1.12.1 risk-tier security audit registered as S91 — non-interactive `add`/`update`/`use` blocks CRITICAL findings unless `-y`/`--bypass-audit`, lockfile `skills install` skips audits, universal `.agents/skills` + `skills migrate`; `protocols/skill-discovery.md` now states `-y` also bypasses the CRITICAL audit block. Catalog `find-skills` repinned 97dc068 -> cf40f6e (SKILL.md + MIT LICENSE read at pin; upstream hardened to require explicit confirmation and audit checks before installing). OpenSpec v2.4.2 note (Explore skill ~3,300 -> ~1,400 words; run `openspec update`) in `professions/projects-product.md`; MCP reference servers v2.10.0 advisory GHSA-wmqp-mjqx-wrvr (`mcp-server-git` credential leak in error messages; upgrade to 2026.12.25, Python 3.11+) in `professions/ai-agents.md`. Do differently: never pass `-y` to the Skills CLI without the user's explicit request — it now also disables a security block.
+
 ## 0.9.1 — 2026-12-25
 
 ### Added
