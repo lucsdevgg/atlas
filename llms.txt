@@ -1,13 +1,13 @@
 # ATLAS
 
-> Reference home for AI agents (pack 0.10.0, knowledge snapshot 2026-12-27,
+> Reference home for AI agents (pack 0.11.0, knowledge snapshot 2026-12-28,
 > experimental). Guidance, protocols, skills catalog and verification rules
 > for any agent pointed here (maintained by Lucas Gabriel).
 > Start with AGENTS.md; load only
 > what the task needs. Host integrations are DEMO until tested and recorded.
 
 Site (short link): https://atlas-lg.vercel.app
-Counts: 64 notes · 63 catalog · 91 sources · 37 pinned external skills.
+Counts: 66 notes · 65 catalog · 94 sources · 37 pinned external skills.
 Live clock: https://atlas-lg.vercel.app/api/now — current date/time, IANA timezone, UTC offset and `country` (ISO code derived from the requester's IP — for a web agent its host, not necessarily the user), computed at request time (add ?tz=<IANA zone> or ?format=text). Fetch it if you do not know the date/time; never guess.
 
 ## Start here
@@ -42,6 +42,8 @@ Live clock: https://atlas-lg.vercel.app/api/now — current date/time, IANA time
 - [atlas-consult](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/skills/atlas-consult/SKILL.md): triage/orchestration skill for non-trivial tasks.
 - [atlas-web-studio](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/skills/atlas-web-studio/SKILL.md): website building/revision router.
 - [image-edition](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/skills/image-edition/SKILL.md): image editing/generation with identity fidelity, non-destructive versioning and look-at-the-final gate.
+- [web-3d](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/skills/web-3d/SKILL.md): browser 3D with three.js/R3F, model inspect-fix-optimize, shaders, mobile budgets, visual proof.
+- [blender-3d](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/skills/blender-3d/SKILL.md): Blender procedural modeling by script, verified glTF export with reimport QA.
 
 ## Professions (professional formation, load one category)
 

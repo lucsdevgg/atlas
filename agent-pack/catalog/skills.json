@@ -1,5 +1,5 @@
 {
- "catalog_version": "2026-12-23",
+ "catalog_version": "2026-12-28",
  "policy": "Install with `atlas install <id>` or `atlas install --recommended` for the core set. Only the audited pinned_ref is fetched, never latest HEAD; entries with source_paths install only skill folders under those audited paths, never other SKILL.md folders from the tarball; license and risk are on each entry, and ATLAS never executes third-party code. This catalog is not a ranking and install counts are not proof of quality or safety. External entries carry pinned_ref/pinned_at/license_verified/reverify_due; a passed reverify_due means currentness unknown, not a broken skill — see protocols/skill-freshness.md.",
  "kinds": {
   "skill": "Third-party skill. Install it with `atlas install <id>` at the audited pinned ref.",
@@ -2558,6 +2558,90 @@
    "reverify_due": "2027-03-23",
    "source_paths": [
     "skills"
+   ]
+  },
+  {
+   "id": "web-3d",
+   "name": "web-3d",
+   "kind": "atlas-skill",
+   "title": "Web 3D — three.js/R3F models, shaders, mobile budgets",
+   "area": "Media",
+   "category": "atlas",
+   "source_url": "skills/web-3d/SKILL.md",
+   "pack_path": "skills/web-3d/SKILL.md",
+   "repo": "ATLAS Agent Pack (synthesis of credited open skills; see Sources & credits in file)",
+   "origins": [
+    "pack",
+    "CloudAI-X/threejs-skills (MIT)",
+    "emiliodominguez/threejs-skills (MIT)",
+    "iart-ai/webgl-animation-skills (MIT)",
+    "cesartevisual/threejs-skills (MIT)"
+   ],
+   "license": "CC BY 4.0 (ATLAS original synthesis; adapted methods credited in file)",
+   "install_hint": "Nothing to install. Read skills/web-3d/SKILL.md or copy .agents/skills/web-3d into your project.",
+   "summary": "Polished browser 3D: router vanilla/R3F, procedural vs glTF, inspect-fix-optimize with name preservation, shaders/particles, mobile performance budget, visual proof at phone and desktop sizes.",
+   "trigger": "Build interactive 3D for the web, product viewer, simulator, three.js, react-three-fiber, WebGL, glTF model in browser, shaders; pt-BR: site 3D, modelo 3D, three.js, WebGL, shader",
+   "checklist": [
+    "Router first: vanilla/R3F, procedural/glTF, shader type, mobile budget",
+    "Inspect model: names, clips, bounds, bytes, contact sheet",
+    "Optimize with preset + before/after report; never lose named parts",
+    "Measure frame time on representative phone proportion",
+    "View rendered scene at phone and desktop sizes"
+   ],
+   "gate": "Scene rendered and viewed at both sizes within declared budget; named parts verified after optimization.",
+   "risk": "GPU performance varies by device; measure, cap DPR/shadows, state untested devices.",
+   "keywords": [
+    "3d",
+    "three.js",
+    "webgl",
+    "gltf",
+    "shader",
+    "modelo 3d",
+    "site 3d",
+    "react-three-fiber",
+    "particles",
+    "particulas"
+   ]
+  },
+  {
+   "id": "blender-3d",
+   "name": "blender-3d",
+   "kind": "atlas-skill",
+   "title": "Blender 3D — procedural modeling and verified export",
+   "area": "Media",
+   "category": "atlas",
+   "source_url": "skills/blender-3d/SKILL.md",
+   "pack_path": "skills/blender-3d/SKILL.md",
+   "repo": "ATLAS Agent Pack (synthesis of credited open skills; see Sources & credits in file)",
+   "origins": [
+    "pack",
+    "EL4CTEO/blender-skills (MIT)",
+    "TerminalSkills/skills blender-scripting (Apache-2.0)",
+    "arjun988/blender-skills procedural-modeling (MIT)"
+   ],
+   "license": "CC BY 4.0 (ATLAS original synthesis; adapted methods credited in file)",
+   "install_hint": "Nothing to install. Read skills/blender-3d/SKILL.md or copy .agents/skills/blender-3d into your project.",
+   "summary": "Author models by script: headless bpy first, procedural parameters with extreme testing, retopology/UV/PBR, budgets, export-reimport-verify gate into web-3d.",
+   "trigger": "Create or fix 3D models/assets in Blender, procedural modeling, Geometry Nodes, export glTF/FBX/USD; pt-BR: modelo 3D, Blender, modelagem procedural, exportar glTF",
+   "checklist": [
+    "Headless bpy by default; live MCP only with approval, disposable scene",
+    "Procedural: parameters, extremes, realize/bake before export",
+    "Budgets measured: triangles, textures, file bytes",
+    "Export then reimport clean and verify mesh/skin/names",
+    "Multi-angle preview viewed before delivery"
+   ],
+   "gate": "Model exported, reimported and viewed; budgets measured; script + Blender version recorded.",
+   "risk": "Live bridge/MCP executes Python unsandboxed; generation-service keys/costs need prior confirmation.",
+   "keywords": [
+    "blender",
+    "3d",
+    "modelo 3d",
+    "procedural",
+    "geometry nodes",
+    "gltf",
+    "export",
+    "modelagem",
+    "asset"
    ]
   }
  ]

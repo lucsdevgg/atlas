@@ -6,6 +6,17 @@ Deprecated rules are announced here one version before removal.
 
 ## Unreleased
 
+## 0.11.0 — 2026-12-28
+
+### Added
+- **Web-3D skill** (`agent-pack/.agents/skills/web-3d/SKILL.md`, mirror in `agent-pack/skills/`): three.js/R3F scenes, procedural and glTF models (inspect, fix, optimize without losing part names), shaders/particles, mobile performance budgets and visual proof. Original ATLAS synthesis (CC BY 4.0) adapting credited MIT methods (CloudAI-X, emiliodominguez, iart-ai, cesartevisual; pins in the skill). Catalog 63 -> 65 entries with blender-3d; notes 64 -> 66.
+- **Blender-3D skill** (`agent-pack/.agents/skills/blender-3d/SKILL.md`, mirror in `agent-pack/skills/`): procedural modeling by script (headless bpy first), Geometry Nodes, retopology/UV/PBR, export-reimport-verify gate. Original ATLAS synthesis (CC BY 4.0) adapting credited MIT/Apache-2.0 methods (EL4CTEO, TerminalSkills, arjun988; pins in the skill). Do differently: load web-3d for browser 3D and blender-3d for authored assets instead of improvising.
+
+### Fixed
+- **Registry completeness**: image-edition sources registered as S92-S94 (sources 91 -> 94, snapshot 2026-12-28); `catalog_version` refreshed to 2026-12-28.
+- **Sitemap clean URLs**: sitemap now lists clean URLs instead of `.html` paths that redirected (308) under cleanUrls.
+- **BOOTSTRAP tag truth**: v0.10.0 is tagged; only v0.9.1 was never tagged.
+
 ## 0.10.0 — 2026-12-27
 
 ### Added

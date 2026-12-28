@@ -1,6 +1,6 @@
 # ATLAS — Start Here (agent bootstrap)
 
-> Pack version: **0.10.0** · Knowledge snapshot: **2026-12-27** · Status: experimental
+> Pack version: **0.11.0** · Knowledge snapshot: **2026-12-28** · Status: experimental
 > Single source of truth for the version: `agent-pack/version.json`.
 > ATLAS is a reference home for AI agents, maintained by Lucas Gabriel, for
 > every agent pointed here —
@@ -20,7 +20,7 @@
    never present it as the user's country). If it fails or reports
    `fallback-utc`, say the time is unknown — never guess it.
 3. **Check the version.** Read `agent-pack/version.json`. If it is not the
-   version your human named (or 0.10.0 when none was named), report the
+   version your human named (or 0.11.0 when none was named), report the
    mismatch before acting.
 4. **Inventory yourself** before touching the task: follow
    `agent-pack/protocols/agent-awareness.md` (capabilities, limits, budget,

@@ -168,6 +168,6 @@ it has no confirmed license; do not redistribute it.
 
 ## Status
 
-Pack `0.10.0`, knowledge snapshot `2026-12-27`. Experimental. The catalog has 63 entries and 91 registered sources. See
+Pack `0.11.0`, knowledge snapshot `2026-12-28`. Experimental. The catalog has 65 entries and 94 registered sources. See
 [`CHANGELOG.md`](CHANGELOG.md) and [`COMPATIBILITY.md`](COMPATIBILITY.md)
 (host integrations stay DEMO until a reproducible test is recorded there).

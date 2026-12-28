@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Blender 3D — ATLAS reader</title>
+<meta name="description" content="Human-readable rendering of agent-pack/skills/blender-3d/SKILL.md from the ATLAS pack v0.11.0. The raw Markdown stays the normative source for agents.">
+<link rel="canonical" href="https://atlas-lg.vercel.app/read/agent-pack/skills/blender-3d/SKILL.html">
+<style>:root{color-scheme:light dark;--bg:#f6f3ec;--surface:#fffdf8;--ink:#16140f;
+--muted:#4b463b;--accent:#7d4c0d;--rule:#cfc5b0}
+@media (prefers-color-scheme:dark){:root{--bg:#12100d;--surface:#1a1713;
+--ink:#f4efe4;--muted:#c5bcab;--accent:#d9a441;--rule:#453d31}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+.reader-nav{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;
+border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:2rem;
+font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem}
+a{color:var(--accent)}h1,h2,h3{font-family:Georgia,Palatino,serif;font-weight:400;
+line-height:1.2}h1{font-size:2.25rem}h2{margin-top:2.25rem}h3{margin-top:1.75rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.875em}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:.625rem;
+padding:1rem;overflow-x:auto}pre code{font-size:.8125rem}
+blockquote{border-left:3px solid var(--rule);margin-left:0;padding-left:1rem;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem}
+th,td{border-bottom:1px solid var(--rule);padding:.5rem .75rem;text-align:left;vertical-align:top}
+img{max-width:100%;height:auto}
+img[src*="logo"]:not([width]){width:96px}
+hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="reader-nav" aria-label="Reader">
+  <a href="../../../../index.html">&larr; Back to ATLAS</a>
+  <span>pack v0.11.0 · <a href="../../../../agent-pack/skills/blender-3d/SKILL.md">raw Markdown</a></span>
+</nav>
+<main>
+<blockquote><p>Generated mirror. The canonical file is <code>agent-pack/.agents/skills/blender-3d/SKILL.md</code>.</p></blockquote>
+<blockquote><p>This copy exists because static hosts often skip dot-directories.</p></blockquote>
+<blockquote><p>Do not edit here: run <code>python3 scripts/sync_skill_mirror.py</code>.</p></blockquote>
+<hr>
+<p>name: blender-3d description: &quot;Author 3D models in Blender by script: procedural modeling (Geometry Nodes/modifiers), hard-surface, retopology/UV, PBR/baking, game optimization with budgets, and verified glTF/FBX/USD export with reimport QA. Use for creating or fixing 3D models, assets and scenes in Blender — modelo 3D, Blender, modelagem procedural, exportar glTF. Do not use for browser rendering (see web-3d).&quot; license: CC-BY-4.0 metadata: author: ATLAS version: &quot;0.1.0&quot; compatibility: Requires Blender installed (methods target 4.x-5.x; declare exact version). Headless bpy is the default path; live MCP/bridge executes generated Python without sandbox — only with owner approval in a disposable environment.</p>
+<hr>
+<h1 id="blender-3d">Blender 3D</h1>
+<p>Original ATLAS synthesis fusing credited open skills (see Sources &amp; credits). Companion: <code>web-3d</code> receives the exported model.</p>
+<h2 id="the-contract">The contract</h2>
+<p>A model is done when it was <strong>exported, reimported and looked at</strong>: mesh, skin/motion and materials survive the round trip, budgets are measured, and a multi-angle preview was viewed. A .blend that only looks right in the authoring viewport is not proof.</p>
+<h2 id="paths">Paths</h2>
+<ul><li><strong>Headless first:</strong> <code>blender --background --python script.py</code>.
+ Deterministic, reviewable, no live session to corrupt. bpy scene
+ setup/cleanup, objects/transforms, raw mesh data, bmesh,
+ modifiers, Principled materials, import/export operators (note
+ 4.x vs 5.x operator renames, e.g. wm.obj_*).
+</li><li><strong>Live MCP/bridge:</strong> only with explicit owner approval, disposable
+ scene, and the understanding that generated Python runs unsandboxed.
+</li><li>Never embed API keys for generation services (Tripo/Meshy/etc.);
+ cost and key use are confirmed before any call.
+</li></ul>
+<h2 id="procedural-modeling">Procedural modeling</h2>
+<p>Parameters → variations → realize/bake → optimize → export. Geometry Nodes or modifier stacks for rocks, modular buildings, vegetation, roads, pipes, cables, panels. Test parameter extremes, not just defaults — procedural systems break at the edges. Bake/ realize before export; the receiving engine gets geometry, not your node graph.</p>
+<h2 id="craft-checklist">Craft checklist</h2>
+<ul><li>Hard-surface: bevels catch light; no razor edges on hero assets.
+</li><li>Retopology/UV: quad flow where deformation happens, UV islands
+ with margin, texel density declared.
+</li><li>PBR/baking: bake maps at declared resolution, check seams in the
+ preview, not in the node editor.
+</li><li>Game/web optimization: triangle and texture budgets per asset
+ class, LODs compared visually, not just counted.
+</li><li>Asset QA: topology, UVs, weights, missing textures, scale/origin,
+ multi-angle preview renders viewed before delivery.
+</li></ul>
+<h2 id="export-gate-the-seam-that-matters">Export gate (the seam that matters)</h2>
+<p>Export GLB (web) / FBX / USD → <strong>reimport into a clean scene</strong> → verify mesh count, skin, animation frames, materials, scale and part names → preview renders. Then hand to <code>web-3d</code> inspect/ optimize with the name list the code will use. This Blender → glTF → three.js seam, verified on both sides, is the deliverable.</p>
+<h2 id="done-gate">Done gate</h2>
+<ul><li>Export reimported and verified; preview viewed from several angles.
+</li><li>Budgets measured (triangles, texture bytes, file bytes).
+</li><li>Blender version and script recorded; scene reproducible from script.
+</li><li>Licenses/CREDITS for any third-party asset kept with the model.
+</li><li>Nothing published without the owner&#x27;s approval.
+</li></ul>
+<h2 id="sources-credits">Sources &amp; credits</h2>
+<p>Original synthesis in ATLAS&#x27;s own words; no source text reproduced. Verify license at the pinned source before redistributing any of <em>their</em> material; this file itself is CC BY 4.0 (ATLAS).</p>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">Source</th>
+<th scope="col">URL</th>
+<th scope="col">License</th>
+<th scope="col">What was adapted</th>
+</tr></thead><tbody>
+<tr><td>EL4CTEO/blender-skills</td><td>https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e</td><td>MIT</td><td>Geometry Nodes, hard-surface, retopology/UV, PBR/baking, game optimization, export pipelines with reimport QA, asset QA</td></tr>
+<tr><td>TerminalSkills/skills blender-scripting</td><td>https://github.com/TerminalSkills/skills/tree/7e76370418c652bea0e656b351cdc1644b446fee</td><td>Apache-2.0</td><td>Headless bpy without MCP, bmesh/modifiers/materials, import/export, procedural examples</td></tr>
+<tr><td>arjun988/blender-skills procedural-modeling</td><td>https://github.com/arjun988/blender-skills/tree/7738b6a02d974a4c6c40ae071ac9e5976b104f26</td><td>MIT</td><td>Procedural parameters→variations→realize/bake→optimize→export, parameter-extreme testing</td></tr>
+</tbody></table></div>
+</main>
+</div>
+</body>
+</html>

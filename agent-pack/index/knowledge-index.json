@@ -1,7 +1,7 @@
 {
   "pack": "atlas-agent-pack",
-  "version": "0.10.0",
-  "generated": "2026-12-27",
+  "version": "0.11.0",
+  "generated": "2026-12-28",
   "note": "Generated index. Read-only. Knowledge snapshot; verify volatile facts against the listed sources.",
   "entries": [
     {
@@ -86,7 +86,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": ".agents/skills/atlas-consult/SKILL",
@@ -153,7 +153,7 @@
       ],
       "sources": [],
       "license": "CC-BY-4.0",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": ".agents/skills/atlas-consult/references/request-triage",
@@ -220,7 +220,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": ".agents/skills/atlas-web-studio/SKILL",
@@ -287,7 +287,90 @@
       ],
       "sources": [],
       "license": "CC-BY-4.0",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
+    },
+    {
+      "id": ".agents/skills/blender-3d/SKILL",
+      "title": "Blender 3D",
+      "area": "skill",
+      "path": ".agents/skills/blender-3d/SKILL.md",
+      "summary": "Author 3D models in Blender by script: procedural modeling (Geometry Nodes/modifiers), hard-surface, retopology/UV, PBR/baking, game optimization with budgets, and verified glTF/FBX/USD export with reimport QA.",
+      "keywords": [
+        "blender",
+        "contract",
+        "paths",
+        "procedural",
+        "modeling",
+        "craft",
+        "checklist",
+        "export",
+        "gate",
+        "seam",
+        "that",
+        "matters",
+        "done",
+        "sources",
+        "credits",
+        "skill"
+      ],
+      "body_keywords": [
+        "blender",
+        "export",
+        "procedural",
+        "skills",
+        "preview",
+        "asset",
+        "atlas",
+        "before",
+        "budgets",
+        "geometry",
+        "materials",
+        "scene",
+        "script",
+        "approval",
+        "bake",
+        "baking",
+        "credits",
+        "game",
+        "github",
+        "gltf",
+        "hard",
+        "headless",
+        "https",
+        "license",
+        "live",
+        "mesh",
+        "model",
+        "modeling",
+        "modifiers",
+        "nodes",
+        "only",
+        "optimization",
+        "owner",
+        "python",
+        "reimport",
+        "retopology",
+        "source",
+        "surface",
+        "tree",
+        "verified"
+      ],
+      "headings": [
+        "The contract",
+        "Paths",
+        "Procedural modeling",
+        "Craft checklist",
+        "Export gate (the seam that matters)",
+        "Done gate",
+        "Sources & credits"
+      ],
+      "sources": [
+        "https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e",
+        "https://github.com/TerminalSkills/skills/tree/7e76370418c652bea0e656b351cdc1644b446fee",
+        "https://github.com/arjun988/blender-skills/tree/7738b6a02d974a4c6c40ae071ac9e5976b104f26"
+      ],
+      "license": "CC-BY-4.0",
+      "reviewed": "2026-12-28"
     },
     {
       "id": ".agents/skills/image-edition/SKILL",
@@ -376,7 +459,90 @@
         "https://github.com/lovstudio/skills/blob/1ecae2759307bd9093ae5f7e724a69b30be2ca5c/skills/professional-portrait/SKILL.md"
       ],
       "license": "CC-BY-4.0",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
+    },
+    {
+      "id": ".agents/skills/web-3d/SKILL",
+      "title": "Web 3D",
+      "area": "skill",
+      "path": ".agents/skills/web-3d/SKILL.md",
+      "summary": "Build polished interactive 3D for the web with three.js or react-three-fiber/drei: procedural models, glTF loading/inspection/optimization, PBR materials, lighting/shadows, shaders/particles, animation, mobile performance budgets, accessibility and visual proof.",
+      "keywords": [
+        "contract",
+        "router",
+        "decide",
+        "first",
+        "models",
+        "inspect",
+        "optimize",
+        "scene",
+        "craft",
+        "performance",
+        "gate",
+        "done",
+        "sources",
+        "credits",
+        "skill"
+      ],
+      "body_keywords": [
+        "skills",
+        "before",
+        "three",
+        "model",
+        "performance",
+        "code",
+        "gltf",
+        "never",
+        "threejs",
+        "animation",
+        "budget",
+        "license",
+        "mobile",
+        "proof",
+        "report",
+        "after",
+        "atlas",
+        "github",
+        "https",
+        "materials",
+        "name",
+        "optimize",
+        "react",
+        "scene",
+        "shader",
+        "tree",
+        "accessibility",
+        "blender",
+        "bytes",
+        "calls",
+        "contact",
+        "credits",
+        "declared",
+        "draw",
+        "file",
+        "geometry",
+        "inside",
+        "inspect",
+        "measure",
+        "models"
+      ],
+      "headings": [
+        "The contract",
+        "Router — decide first",
+        "Models: inspect → fix → optimize",
+        "Scene craft",
+        "Performance gate",
+        "Done gate",
+        "Sources & credits"
+      ],
+      "sources": [
+        "https://github.com/cloudai-x/threejs-skills/tree/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
+        "https://github.com/emiliodominguez/threejs-skills/tree/03856a2a49c3b5ad33045117941e9681ce8800e8",
+        "https://github.com/iart-ai/webgl-animation-skills/tree/e4430a8537dbc7427941ba717a6af4b5e9ca8d32",
+        "https://github.com/cesartevisual/threejs-skills/tree/5cfa51613fe0182dcca3a9369eb87ea51c4918a0"
+      ],
+      "license": "CC-BY-4.0",
+      "reviewed": "2026-12-28"
     },
     {
       "id": "AGENTS",
@@ -452,7 +618,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "CHANGELOG",
@@ -477,59 +643,59 @@
         "skills",
         "agent",
         "2026",
-        "atlas",
         "pack",
+        "atlas",
         "catalog",
         "skill",
         "agents",
+        "sources",
         "entries",
         "protocol",
         "read",
-        "sources",
         "never",
         "only",
         "license",
+        "added",
         "before",
         "owner",
         "site",
-        "added",
         "version",
         "entry",
         "pinned",
+        "first",
         "real",
         "report",
-        "first",
+        "differently",
         "index",
         "install",
+        "instead",
         "json",
         "knowledge",
         "search",
+        "bootstrap",
         "compact",
-        "differently",
         "protocols",
         "release",
         "rules",
-        "audit",
-        "bootstrap",
-        "data",
-        "host",
-        "instead"
+        "snapshot",
+        "without",
+        "audit"
       ],
       "headings": [
         "Unreleased",
+        "0.11.0 — 2026-12-28",
+        "Added",
+        "Fixed",
         "0.10.0 — 2026-12-27",
         "Added",
         "0.9.1 — 2026-12-25",
-        "Added",
-        "Fixed",
-        "0.9.0 — 2026-12-22",
         "Added"
       ],
       "sources": [
         "https://github.com/lucsdevgg/professional-standard"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "README",
@@ -560,8 +726,8 @@
       ],
       "body_keywords": [
         "atlas",
-        "agents",
         "skills",
+        "agents",
         "index",
         "knowledge",
         "pack",
@@ -611,7 +777,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/agent-systems/README",
@@ -671,7 +837,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/agent-systems/improving-agent-quality",
@@ -750,7 +916,7 @@
         "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/agent-systems/knowledge-vs-skills",
@@ -836,7 +1002,7 @@
         "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/agent-systems/local-runtime",
@@ -928,7 +1094,7 @@
         "https://agents.md/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/agent-systems/platform-support-demo",
@@ -1023,7 +1189,7 @@
         "https://docs.roocode.com/features/mcp/server-transports"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/context/README",
@@ -1083,7 +1249,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/engineering/README",
@@ -1142,7 +1308,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/index",
@@ -1217,7 +1383,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/quality/README",
@@ -1277,7 +1443,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/research/README",
@@ -1336,7 +1502,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/security/README",
@@ -1395,7 +1561,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/web-studio/01-product-and-content",
@@ -1468,7 +1634,7 @@
         "https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/web-studio/02-visual-design",
@@ -1545,7 +1711,7 @@
         "https://www.w3.org/TR/WCAG22/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/web-studio/03-ux-and-accessibility",
@@ -1618,7 +1784,7 @@
         "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/web-studio/04-frontend-engineering",
@@ -1692,7 +1858,7 @@
         "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/web-studio/05-performance",
@@ -1765,7 +1931,7 @@
         "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/web-studio/06-search-and-content",
@@ -1836,7 +2002,7 @@
         "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/web-studio/07-security",
@@ -1913,7 +2079,7 @@
         "https://github.com/micsxnn/ponte-local/blob/main/SKILL.md"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/web-studio/08-testing-and-release",
@@ -1985,7 +2151,7 @@
         "https://owasp.org/www-project-application-security-verification-standard/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "knowledge/web-studio/README",
@@ -2081,7 +2247,7 @@
         "https://www.w3.org/WAI/ARIA/apg/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/README",
@@ -2147,7 +2313,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/accessibility-performance",
@@ -2259,7 +2425,7 @@
         "https://github.com/GoogleChrome/modern-web-guidance"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/ai-agents",
@@ -2370,7 +2536,7 @@
         "https://www.maximem.ai/blog/interoperable-context"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/business-marketing",
@@ -2478,7 +2644,7 @@
         "https://github.com/kostja94/marketing-skills"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/code-engineering",
@@ -2592,7 +2758,7 @@
         "https://www.typescriptlang.org/tsconfig/strict.html"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/data",
@@ -2695,7 +2861,7 @@
         "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Application_Development_Cheat_Sheet.html"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/design-ux",
@@ -2822,7 +2988,7 @@
         "https://www.nngroup.com/articles/ten-usability-heuristics/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/devops-deploy",
@@ -2929,7 +3095,7 @@
         "https://github.com/lucsdevgg/professional-standard"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/media-video-3d",
@@ -3049,7 +3215,7 @@
         "https://gltf-transform.dev/cli"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/projects-product",
@@ -3181,7 +3347,7 @@
         "https://whimsical.com/learn/guides/product-roadmap"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/research",
@@ -3293,7 +3459,7 @@
         "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/security",
@@ -3406,7 +3572,7 @@
         "https://www.gov.br/mds/pt-br/acesso-a-informacao/lgpd/principios-da-lgpd"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/testing-qa",
@@ -3519,7 +3685,7 @@
         "https://github.com/beginwithu/agent-skills"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "professions/writing-communication",
@@ -3632,7 +3798,7 @@
         "https://www.gov.br/inpi/pt-br/central-de-conteudo/linguagem-simples-no-inpi/o-que-e-linguagem-simples"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/agent-awareness",
@@ -3726,7 +3892,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/atlas-compact",
@@ -3839,7 +4005,7 @@
         "https://github.com/toon-format/toon"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/context-management",
@@ -3920,7 +4086,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/contribute-use-report",
@@ -4029,7 +4195,7 @@
         "https://atlas-lg.vercel.app"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/intake-optimized-question",
@@ -4100,7 +4266,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/motion-cinema",
@@ -4195,7 +4361,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/professional-standard",
@@ -4261,7 +4427,7 @@
         "https://github.com/lucsdevgg/professional-standard"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/provenance-and-attribution",
@@ -4351,7 +4517,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/public-apis",
@@ -4444,7 +4610,7 @@
         "https://github.com/public-apis/public-apis"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/research-routing",
@@ -4536,7 +4702,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/security-and-consent",
@@ -4621,7 +4787,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/site-launch",
@@ -4740,7 +4906,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/skill-discovery",
@@ -4836,7 +5002,7 @@
         "https://skills.sh/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/skill-freshness",
@@ -4921,7 +5087,7 @@
         "https://github.com/<owner>/<repo>.git"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/task-lifecycle",
@@ -5007,7 +5173,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/token-economy",
@@ -5125,7 +5291,7 @@
         "https://cms.llms.blog/how-your-coding-agent-reads-your-codebase-four-strategies-compared/"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "protocols/verification-and-evals",
@@ -5224,7 +5390,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "sources/knowledge-note-template",
@@ -5308,7 +5474,7 @@
       ],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "sources/registry",
@@ -5354,8 +5520,8 @@
         "text",
         "clone",
         "guidance",
-        "scripts",
         "tree",
+        "scripts",
         "design",
         "owasp",
         "reference",
@@ -5373,7 +5539,7 @@
         "only",
         "quality",
         "review",
-        "cost"
+        "check"
       ],
       "headings": [
         "Credit and reuse policy",
@@ -5392,7 +5558,7 @@
         "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices"
       ],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "templates/capability-inventory",
@@ -5446,7 +5612,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "templates/handoff",
@@ -5505,7 +5671,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     },
     {
       "id": "templates/verification-report",
@@ -5552,7 +5718,7 @@
       "headings": [],
       "sources": [],
       "license": "CC BY 4.0 (ATLAS original)",
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-28"
     }
   ],
   "skills": [
@@ -8105,6 +8271,90 @@
       "source_paths": [
         "skills"
       ]
+    },
+    {
+      "id": "web-3d",
+      "name": "web-3d",
+      "kind": "atlas-skill",
+      "title": "Web 3D — three.js/R3F models, shaders, mobile budgets",
+      "area": "Media",
+      "category": "atlas",
+      "source_url": "skills/web-3d/SKILL.md",
+      "pack_path": "skills/web-3d/SKILL.md",
+      "repo": "ATLAS Agent Pack (synthesis of credited open skills; see Sources & credits in file)",
+      "origins": [
+        "pack",
+        "CloudAI-X/threejs-skills (MIT)",
+        "emiliodominguez/threejs-skills (MIT)",
+        "iart-ai/webgl-animation-skills (MIT)",
+        "cesartevisual/threejs-skills (MIT)"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; adapted methods credited in file)",
+      "install_hint": "Nothing to install. Read skills/web-3d/SKILL.md or copy .agents/skills/web-3d into your project.",
+      "summary": "Polished browser 3D: router vanilla/R3F, procedural vs glTF, inspect-fix-optimize with name preservation, shaders/particles, mobile performance budget, visual proof at phone and desktop sizes.",
+      "trigger": "Build interactive 3D for the web, product viewer, simulator, three.js, react-three-fiber, WebGL, glTF model in browser, shaders; pt-BR: site 3D, modelo 3D, three.js, WebGL, shader",
+      "checklist": [
+        "Router first: vanilla/R3F, procedural/glTF, shader type, mobile budget",
+        "Inspect model: names, clips, bounds, bytes, contact sheet",
+        "Optimize with preset + before/after report; never lose named parts",
+        "Measure frame time on representative phone proportion",
+        "View rendered scene at phone and desktop sizes"
+      ],
+      "gate": "Scene rendered and viewed at both sizes within declared budget; named parts verified after optimization.",
+      "risk": "GPU performance varies by device; measure, cap DPR/shadows, state untested devices.",
+      "keywords": [
+        "3d",
+        "three.js",
+        "webgl",
+        "gltf",
+        "shader",
+        "modelo 3d",
+        "site 3d",
+        "react-three-fiber",
+        "particles",
+        "particulas"
+      ]
+    },
+    {
+      "id": "blender-3d",
+      "name": "blender-3d",
+      "kind": "atlas-skill",
+      "title": "Blender 3D — procedural modeling and verified export",
+      "area": "Media",
+      "category": "atlas",
+      "source_url": "skills/blender-3d/SKILL.md",
+      "pack_path": "skills/blender-3d/SKILL.md",
+      "repo": "ATLAS Agent Pack (synthesis of credited open skills; see Sources & credits in file)",
+      "origins": [
+        "pack",
+        "EL4CTEO/blender-skills (MIT)",
+        "TerminalSkills/skills blender-scripting (Apache-2.0)",
+        "arjun988/blender-skills procedural-modeling (MIT)"
+      ],
+      "license": "CC BY 4.0 (ATLAS original synthesis; adapted methods credited in file)",
+      "install_hint": "Nothing to install. Read skills/blender-3d/SKILL.md or copy .agents/skills/blender-3d into your project.",
+      "summary": "Author models by script: headless bpy first, procedural parameters with extreme testing, retopology/UV/PBR, budgets, export-reimport-verify gate into web-3d.",
+      "trigger": "Create or fix 3D models/assets in Blender, procedural modeling, Geometry Nodes, export glTF/FBX/USD; pt-BR: modelo 3D, Blender, modelagem procedural, exportar glTF",
+      "checklist": [
+        "Headless bpy by default; live MCP only with approval, disposable scene",
+        "Procedural: parameters, extremes, realize/bake before export",
+        "Budgets measured: triangles, textures, file bytes",
+        "Export then reimport clean and verify mesh/skin/names",
+        "Multi-angle preview viewed before delivery"
+      ],
+      "gate": "Model exported, reimported and viewed; budgets measured; script + Blender version recorded.",
+      "risk": "Live bridge/MCP executes Python unsandboxed; generation-service keys/costs need prior confirmation.",
+      "keywords": [
+        "blender",
+        "3d",
+        "modelo 3d",
+        "procedural",
+        "geometry nodes",
+        "gltf",
+        "export",
+        "modelagem",
+        "asset"
+      ]
     }
   ],
   "sources": [
@@ -8835,6 +9085,30 @@
       "type": "read 2026-12-27, shallow clone at HEAD cf40f6e (2026-12-23); SKILL.md + LICENSE read at pin",
       "accessed": "MIT (LICENSE read at pin)",
       "notes": "Risk-tier security audit in Skills CLI add/update/use (non-TTY blocks CRITICAL unless -y/--bypass-audit; lockfile install skips audits), universal `.agents/skills` + `skills migrate`, find-skills hardened to require confirmation/audit checks; catalog `find-skills` repinned 97dc068 -> cf40f6e; no upstream text copied, no scripts executed"
+    },
+    {
+      "id": "S92",
+      "title": "kajisho5/imagemagick-skill",
+      "url": "https://github.com/kajisho5/imagemagick-skill/tree/ab7e59bb3ac49f8b0b31a2dbd60d9e18128021c8",
+      "type": "read 2026-12-27, pin ab7e59b",
+      "accessed": "MIT",
+      "notes": "Probe/edit/check/look method fused into `image-edition`; credited in skill, registered 2026-12-28"
+    },
+    {
+      "id": "S93",
+      "title": "jlbauss/konrad image-editing",
+      "url": "https://github.com/jlbauss/konrad/blob/4f687dc65bd204377bda8b950aefd69eba20bfef/image/opencode/skills/image-editing/SKILL.md",
+      "type": "read 2026-12-27, pin 4f687dc",
+      "accessed": "MIT (per file frontmatter)",
+      "notes": "Fixed pipeline/batch reporting fused into `image-edition`; registered 2026-12-28"
+    },
+    {
+      "id": "S94",
+      "title": "lovstudio/skills professional-portrait",
+      "url": "https://github.com/lovstudio/skills/blob/1ecae2759307bd9093ae5f7e724a69b30be2ca5c/skills/professional-portrait/SKILL.md",
+      "type": "read 2026-12-27, pin 1ecae27",
+      "accessed": "MIT (per file frontmatter)",
+      "notes": "Identity fidelity/invariants fused into `image-edition`; registered 2026-12-28"
     }
   ]
 }

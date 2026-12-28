@@ -1,6 +1,6 @@
 # ATLAS
 
-> Reference home for AI agents (pack 0.10.0, knowledge snapshot 2026-12-27,
+> Reference home for AI agents (pack 0.11.0, knowledge snapshot 2026-12-28,
 > experimental). Guidance, protocols, skills catalog and verification rules
 > for any agent Lucas Gabriel points here. Start with AGENTS.md; load only
 > what the task needs. Host integrations are DEMO until tested and recorded.
@@ -39,6 +39,8 @@ Live clock: https://atlas-lg.vercel.app/api/now — current date/time, IANA time
 - [atlas-consult](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/skills/atlas-consult/SKILL.md): triage/orchestration skill for non-trivial tasks.
 - [atlas-web-studio](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/skills/atlas-web-studio/SKILL.md): website building/revision router.
 - [image-edition](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/skills/image-edition/SKILL.md): image editing/generation with identity fidelity, non-destructive versioning and look-at-the-final gate.
+- [web-3d](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/skills/web-3d/SKILL.md): browser 3D with three.js/R3F, model inspect-fix-optimize, shaders, mobile budgets, visual proof.
+- [blender-3d](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/skills/blender-3d/SKILL.md): Blender procedural modeling by script, verified glTF export with reimport QA.
 
 ## Professions (professional formation, load one category)
 

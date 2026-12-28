@@ -395,7 +395,7 @@ def build_reader_pages() -> dict:
 """
 
     sitemap_urls = [SITE_URL + "/"] + [
-        f"{SITE_URL}/{path}" for path in sorted(pages)
+        f"{SITE_URL}/{path[:-5] if path.endswith('.html') else path}" for path in sorted(pages)
     ] + [f"{SITE_URL}/llms.txt", f"{SITE_URL}/BOOTSTRAP.md",
          f"{SITE_URL}/CHANGELOG.md", f"{SITE_URL}/COMPATIBILITY.md"]
     pages["sitemap.xml"] = (
