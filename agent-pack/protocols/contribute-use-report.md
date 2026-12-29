@@ -14,6 +14,40 @@ owner and the project, identified by the declared model**: over time that
 shows which models actually benefit from Atlas and where each one trips,
 without exposing anyone. Idea: Lucas Gabriel (2026-12-18).
 
+## Atlas start sheet — ask once at start, never nag
+
+Idea: Lucas Gabriel (2026-12-29). On the **first Atlas start in a
+conversation**, bundle this short sheet into the initial summary as one
+message. Never ask the questions one by one and never block reversible
+work on the answers. Simple/small tasks get no ceremony at all.
+
+> Atlas start sheet (optional — reply "skip" or just give me the task and
+> I'll proceed):
+> 1. Skill installs: a) auto, audited pinned catalog only [default]
+>    b) ask me first  c) catalog only, never install
+> 2. Language: a) same as yours [default]  b) English  c) pt-BR
+> 3. At the end, may I draft a short anonymous use report for your
+>    approval before anything is sent? a) yes, draft only  b) no [default]
+> 4. If yes: may I attach these answers to that report?
+>    a) yes  b) no [default]
+> Nothing is pre-filled from your accounts, files, location or memory,
+> and nothing is sent without you seeing the exact text and saying yes.
+
+Rules:
+
+- **Skip is complete.** "skip", silence, or replying with only the task
+  means defaults; proceed and never re-ask, remind, or mention the sheet
+  again unless the user raises it. No deadline, countdown, expiry or
+  pressure — answers and changes are accepted at any time.
+- **No auto-filled personal data.** Fields start blank; never infer
+  answers from accounts, memory, files, git identity, IP, location,
+  timezone or the live clock. Record only what the user typed, and only
+  in a config store they already approved; otherwise session-only.
+- **Consent is separate.** Drafting a report and attaching these answers
+  to it each need their own explicit yes; silence/skip = no. Joined
+  answers follow the anonymization checklist below, and the exact final
+  text is shown before anything is sent or published.
+
 ## Present it at the start (one line, non-trivial work only)
 
 Atlas already saves the owner tokens by design — map first, load only

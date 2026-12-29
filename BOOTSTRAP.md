@@ -20,7 +20,12 @@ Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack 0.11.0)
    (agent-pack/protocols/agent-awareness.md), cheque o catálogo antes de agir
    e carregue só a skill/protocolo que a tarefa pedir (mapa primeiro:
    agent-pack/protocols/token-economy.md).
-5. Antes de agir, resuma em até 5 linhas: o que entendeu, qual skill/protocolo
+5. Na primeira iniciação, junte ao resumo a folhinha opcional do Atlas
+   (4 perguntas: instalação, idioma, rascunho de relato, anexar respostas;
+   protocolo contribute-use-report). "pular"/silêncio/só a tarefa = padrões,
+   nunca repita, sem vencimento nem pressão, nada pré-preenchido de conta,
+   arquivo, local ou memória, nada enviado sem meu sim explícito.
+6. Antes de agir, resuma em até 5 linhas: o que entendeu, qual skill/protocolo
    vai usar e como vai verificar. Espere meu ok se algo for irreversível.
 Tarefa: <descreva a tarefa>
 ```
@@ -28,8 +33,12 @@ Tarefa: <descreva a tarefa>
 English variant: same steps — read the raw `AGENTS.md`, stop and say so if you
 cannot access it, fetch the live clock at https://atlas-lg.vercel.app/api/now
 if you do not know the date/time, confirm pack version 0.11.0, inventory your capabilities,
-check the catalog first, summarize in ≤5 lines before acting, wait for OK on
-anything irreversible.
+check the catalog first, bundle the optional 4-question Atlas start sheet
+(install mode, language, report draft, attach answers; contribute-use-report
+protocol) into the first summary — "skip"/silence/task-only means defaults,
+never re-ask, no expiry or pressure, nothing pre-filled, nothing sent
+without explicit consent — summarize in ≤5 lines before acting, wait for OK
+on anything irreversible.
 
 Why each line exists: version check catches stale copies; the stop rule
 prevents hallucinated protocol; the ≤5-line summary catches misreading early;

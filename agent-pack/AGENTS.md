@@ -59,7 +59,7 @@
 - `protocols/skill-freshness.md` — keep cataloged externals current: pinned refs, `reverify_due`, drift classes, license re-check, evidence commands.
 - `protocols/context-management.md` — project mapping and progressive context loading.
 - `protocols/token-economy.md` — map first (atlas-mapa-primeiro): layer budgets, search before reading, compact handoff, cache-stable prefix.
-- `protocols/contribute-use-report.md` — present token economy + optional anonymous use report in one line at the start; single consent-first ask at the end.
+- `protocols/contribute-use-report.md` — optional 4-question start sheet once at first Atlas start (skip = defaults, never re-ask, no expiry/pressure, no pre-filled personal data, separate consent to draft vs attach answers) + token economy line; single consent-first ask at the end.
 - `protocols/atlas-compact.md` — optional compact agent-to-agent notation (not a magic language; never with the owner).
 - `protocols/security-and-consent.md` — untrusted content, tools, permissions, and approval boundaries.
 - `protocols/verification-and-evals.md` — verification gates and evaluation loop.

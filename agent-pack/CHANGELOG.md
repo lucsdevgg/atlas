@@ -6,6 +6,9 @@ Deprecated rules are announced here one version before removal.
 
 ## Unreleased
 
+### Added
+- **Atlas start sheet** (`agent-pack/protocols/contribute-use-report.md`, wired into `AGENTS.md`/`BOOTSTRAP.md`): on first Atlas start the agent bundles 4 optional questions (install mode, language, anonymous report draft, attach answers) into its summary. "skip"/silence/task-only = defaults and it is never re-asked; no deadline/expiry/pressure, no answers pre-filled from accounts/files/location/memory, and drafting vs attaching answers need separate explicit consent before anything is sent. Do differently: ask once, lightly, then proceed either way.
+
 ## 0.11.0 — 2026-12-28
 
 ### Added

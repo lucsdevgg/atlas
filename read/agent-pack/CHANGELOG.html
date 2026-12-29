@@ -40,6 +40,9 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <h1 id="atlas-changelog">ATLAS Changelog</h1>
 <p>Pack contract versions. Version source of truth: <code>agent-pack/version.json</code>. Each entry says what changed and what an agent/human should do differently. Deprecated rules are announced here one version before removal.</p>
 <h2 id="unreleased">Unreleased</h2>
+<h3 id="added">Added</h3>
+<ul><li><strong>Atlas start sheet</strong> (<code>agent-pack/protocols/contribute-use-report.md</code>, wired into <code>AGENTS.md</code>/<code>BOOTSTRAP.md</code>): on first Atlas start the agent bundles 4 optional questions (install mode, language, anonymous report draft, attach answers) into its summary. &quot;skip&quot;/silence/task-only = defaults and it is never re-asked; no deadline/expiry/pressure, no answers pre-filled from accounts/files/location/memory, and drafting vs attaching answers need separate explicit consent before anything is sent. Do differently: ask once, lightly, then proceed either way.
+</li></ul>
 <h2 id="0-11-0-2026-12-28">0.11.0 — 2026-12-28</h2>
 <h3 id="added">Added</h3>
 <ul><li><strong>Web-3D skill</strong> (<code>agent-pack/.agents/skills/web-3d/SKILL.md</code>, mirror in <code>agent-pack/skills/</code>): three.js/R3F scenes, procedural and glTF models (inspect, fix, optimize without losing part names), shaders/particles, mobile performance budgets and visual proof. Original ATLAS synthesis (CC BY 4.0) adapting credited MIT methods (CloudAI-X, emiliodominguez, iart-ai, cesartevisual; pins in the skill). Catalog 63 -&gt; 65 entries with blender-3d; notes 64 -&gt; 66.

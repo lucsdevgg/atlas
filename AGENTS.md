@@ -31,10 +31,15 @@
    only the one skill/protocol that matches, plus the one professional
    formation file for the task category (`agent-pack/professions/`).
    No match is a valid result.
-6. **Summarize before acting:** at most 5 lines — what you understood, which
+6. **Start sheet, once:** on the first Atlas start, bundle the optional
+   4-question sheet (install mode, language, report draft, attach answers)
+   into the summary; "skip"/silence/task-only = defaults, never re-ask,
+   no expiry or pressure, nothing pre-filled or sent without explicit
+   consent (`agent-pack/protocols/contribute-use-report.md`).
+7. **Summarize before acting:** at most 5 lines — what you understood, which
    skill/protocol you will use, how you will verify. Wait for a human OK
    before anything irreversible or external.
-7. **Load on demand.** This file is the index, not the manual. Read only the
+8. **Load on demand.** This file is the index, not the manual. Read only the
    routed note (`agent-pack/knowledge/index.md` routes by intent).
 
 ## Reading order (load only what the task needs)
