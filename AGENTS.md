@@ -32,7 +32,7 @@
    formation file for the task category (`agent-pack/professions/`).
    No match is a valid result.
 6. **Start sheet, once:** on the first Atlas start, bundle the optional
-   4-question sheet (install mode, language, report draft, attach answers)
+   4-question sheet — reply with only a letter sequence, e.g. `ABSS`, or "skip" (install mode, language, report draft, attach answers)
    into the summary; "skip"/silence/task-only = defaults, never re-ask,
    no expiry or pressure, nothing pre-filled or sent without explicit
    consent (`agent-pack/protocols/contribute-use-report.md`).

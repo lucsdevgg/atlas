@@ -21,20 +21,25 @@ conversation**, bundle this short sheet into the initial summary as one
 message. Never ask the questions one by one and never block reversible
 work on the answers. Simple/small tasks get no ceremony at all.
 
-> Atlas start sheet (optional — reply "skip" or just give me the task and
-> I'll proceed):
-> 1. Skill installs: a) auto, audited pinned catalog only [default]
->    b) ask me first  c) catalog only, never install
-> 2. Language: a) same as yours [default]  b) English  c) pt-BR
+> Atlas start sheet (optional — reply with only the letter sequence,
+> e.g. `ABSS`, or "skip" / just give me the task and I'll proceed):
+> 1. Skill installs: A) auto, audited pinned catalog only [default]
+>    B) ask me first  C) catalog only, never install
+> 2. Language: A) same as yours [default]  B) English  C) pt-BR
 > 3. At the end, may I draft a short anonymous use report for your
->    approval before anything is sent? a) yes, draft only  b) no [default]
-> 4. If yes: may I attach these answers to that report?
->    a) yes  b) no [default]
+>    approval before anything is sent? S) yes, draft only  N) no [default]
+> 4. If S: may I attach these answers to that report?
+>    S) yes  N) no [default]
+> Example: `ABSS` = ask before installs, English, draft report, attach
+> answers. Spaces are optional (`A B S S` works too).
 > Nothing is pre-filled from your accounts, files, location or memory,
 > and nothing is sent without you seeing the exact text and saying yes.
 
 Rules:
 
+- **Letters only is enough.** Accept a case-insensitive sequence with
+  or without spaces (`ABSS`, `A B S S`); fewer than four letters means
+  defaults for the rest. Never ask the user to retype answers as words.
 - **Skip is complete.** "skip", silence, or replying with only the task
   means defaults; proceed and never re-ask, remind, or mention the sheet
   again unless the user raises it. No deadline, countdown, expiry or

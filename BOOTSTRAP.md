@@ -21,7 +21,7 @@ Você vai trabalhar seguindo o Atlas, meu protocolo de referência (pack 0.11.0)
    e carregue só a skill/protocolo que a tarefa pedir (mapa primeiro:
    agent-pack/protocols/token-economy.md).
 5. Na primeira iniciação, junte ao resumo a folhinha opcional do Atlas
-   (4 perguntas: instalação, idioma, rascunho de relato, anexar respostas;
+   (responda só com a sequência de letras, ex. `ABSS`, ou "pular"; 4 perguntas: instalação, idioma, rascunho de relato, anexar respostas;
    protocolo contribute-use-report). "pular"/silêncio/só a tarefa = padrões,
    nunca repita, sem vencimento nem pressão, nada pré-preenchido de conta,
    arquivo, local ou memória, nada enviado sem meu sim explícito.
@@ -33,7 +33,7 @@ Tarefa: <descreva a tarefa>
 English variant: same steps — read the raw `AGENTS.md`, stop and say so if you
 cannot access it, fetch the live clock at https://atlas-lg.vercel.app/api/now
 if you do not know the date/time, confirm pack version 0.11.0, inventory your capabilities,
-check the catalog first, bundle the optional 4-question Atlas start sheet
+check the catalog first, bundle the optional 4-question Atlas start sheet (reply with only a letter sequence, e.g. `ABSS`, or "skip")
 (install mode, language, report draft, attach answers; contribute-use-report
 protocol) into the first summary — "skip"/silence/task-only means defaults,
 never re-ask, no expiry or pressure, nothing pre-filled, nothing sent
