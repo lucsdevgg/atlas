@@ -39,7 +39,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <main>
 <h1 id="atlas-compatibility-matrix">ATLAS Compatibility Matrix</h1>
 <p>Dated claims only. A host leaves <code>DEMO</code> when a reproducible test is recorded here: host version, OS, date, entry surface used, and what was observed. Until then, &quot;should work&quot; is a hypothesis, not support.</p>
-<p>Last updated: <strong>2026-12-28</strong> · Pack: <strong>0.11.0</strong></p>
+<p>Last updated: <strong>2026-12-29</strong> · Pack: <strong>0.11.0</strong></p>
 <div class="table-wrap"><table><thead><tr>
 <th scope="col">Host</th>
 <th scope="col">Entry surface</th>
@@ -52,10 +52,10 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <tr><td>Gemini CLI</td><td><code>GEMINI.md</code> pointer</td><td>copy folder</td><td>via <code>mcp-config</code> output</td><td>DEMO — not tested</td></tr>
 <tr><td>Cursor</td><td><code>AGENTS.md</code></td><td>copy folder</td><td><code>mcpServers</code> JSON</td><td>DEMO — not tested</td></tr>
 <tr><td>Copilot</td><td><code>.github/muse-instructions.md</code> pointer + <code>AGENTS.md</code></td><td>varies by surface</td><td>varies</td><td>DEMO — not tested</td></tr>
-<tr><td>Custom harness</td><td><code>AGENTS.md</code> + JSON data files / CLI <code>--json</code></td><td>read <code>SKILL.md</code> files</td><td>optional</td><td>DEMO — contract documented in <code>BOOTSTRAP.md</code>, not tested</td></tr>
-<tr><td>Web agent (no shell)</td><td>copy-paste phrase / <code>llms.txt</code> fetch</td><td>fetched <code>SKILL.md</code> text</td><td>cannot reach local stdio</td><td>DEMO — entry designed for it, not tested</td></tr>
+<tr><td>Custom harness</td><td><code>AGENTS.md</code> + JSON data files / CLI <code>--json</code></td><td>read <code>SKILL.md</code> files</td><td>optional</td><td>PARTIAL 2026-12-29 — CLI/JSON/MCP contract exercised by the Muse harness, not an independent harness</td></tr>
+<tr><td>Web agent (no shell)</td><td>copy-paste phrase / <code>llms.txt</code> fetch</td><td>fetched <code>SKILL.md</code> text</td><td>cannot reach local stdio</td><td>PARTIAL 2026-12-29 — cold agent used the homepage catalog; following external bootstrap links was blocked by its safety check, so llms→AGENTS is not proven</td></tr>
 <tr><td>Chat-only / weak model</td><td>pasted minimal block (<code>BOOTSTRAP.md</code>)</td><td>pasted skill text</td><td>no</td><td>DEMO — not tested</td></tr>
-<tr><td>Muse agent (Meta), shell + files</td><td>root <code>AGENTS.md</code> read from a local clone</td><td>read <code>SKILL.md</code> files as text; not installed</td><td>not tested</td><td>TESTED 2026-12-18 for the file/CLI entry only; MCP stays DEMO</td></tr>
+<tr><td>Muse agent (Meta), shell + files</td><td>root <code>AGENTS.md</code> read from a local clone; <code>llms.txt</code>/<code>BOOTSTRAP.md</code> fetched 200</td><td>installed a pinned skill into a clean dir (7 <code>SKILL.md</code>)</td><td>stdio initialize + tools/list answered (<code>atlas-local</code> 0.11.0)</td><td>TESTED 2026-12-29 for file/CLI/install/MCP-stdio; MCP inside a host UI not tested</td></tr>
 </tbody></table></div>
 <h2 id="recording-a-test-how-a-row-stops-being-demo">Recording a test (how a row stops being DEMO)</h2>
 <p>Append a row below; do not edit history.</p>
@@ -68,6 +68,15 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <th scope="col">Observed</th>
 </tr></thead><tbody>
 <tr><td>2026-12-18</td><td>Muse agent (Meta); host version not exposed to the agent</td><td>Linux x86_64 VM, Python 3.12.3</td><td>0.7.8</td><td>Local clone: root <code>AGENTS.md</code>, <code>agent-pack/catalog/skills.json</code>, CLI, build and checks</td><td>Read the bootstrap and catalog, ran <code>atlas.py version</code> (reported pack v0.7.8, snapshot 2026-12-17) and <code>atlas.py search &quot;skill discovery&quot;</code> (8 ranked results, top hit <code>protocols/skill-discovery</code>), then <code>bash scripts/check_all.sh</code> on the clean main tree: All checks passed, with the WebKitGTK browser step skipped locally (not installed). The agent then used the pack guidance to review and patch this repository. Not covered: MCP stdio, skill installation, any other host.</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><thead><tr>
+<th scope="col">2026-12-29</th>
+<th scope="col">Muse agent (Meta); host version not exposed to the agent</th>
+<th scope="col">Linux x86_64 VM, Python 3.12.3, Node v24.22.1</th>
+<th scope="col">0.11.0 (snapshot 2026-12-28)</th>
+<th scope="col">Live site fetch, npm CLI, clean-dir install, MCP stdio, cold agent</th>
+<th scope="col">Fetch 200: <code>llms.txt</code>, <code>AGENTS.md</code>, <code>BOOTSTRAP.md</code>, this file, <code>/api/now</code> live clock. <code>npx atlas-agent-pack@0.11.0</code>: version, <code>search &quot;web 3d&quot;</code> (web-3d #1), <code>skills find &quot;web 3d&quot;</code> (web-3d first), <code>verify</code> PASS, <code>mcp-config</code> printed. Clean empty dir: <code>atlas install ponytail --dir .agents/skills --yes</code> installed 7 <code>SKILL.md</code> from the audited pin. MCP stdio <code>initialize</code> + <code>tools/list</code> answered as <code>atlas-local</code> 0.11.0. Cold agent given only &quot;Use o Atlas: https://atlas-lg.vercel.app&quot; plus a small task found web-3d, the mobile budget and the router-first step from the homepage catalog; its safety check blocked following external bootstrap links, so the llms→AGENTS path is NOT proven by a cold agent. Not covered: Claude Code, Codex, Gemini CLI, Cursor, Copilot, chat-only/weak model (hosts unavailable here), MCP inside a real host UI.</th>
+</tr></thead><tbody>
 </tbody></table></div>
 <h2 id="notes">Notes</h2>
 <ul><li>Entry-file conventions (which file each host loads) change between host
