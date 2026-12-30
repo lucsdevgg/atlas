@@ -1,36 +1,36 @@
 # Deploying the ATLAS site
 
 The site is fully static: HTML, CSS and JavaScript in one file, plus the
-`agent-pack/` folder and `agent-pack.zip`. Any static host works. There is no
-build step for the site itself.
+`agent-pack/` folder and `agent-pack.zip`. Any static host works. The site
+itself has no build step; the one build step in `vercel.json` only zips
+`agent-pack/` into `agent-pack.zip` at deploy time (the zip is gitignored,
+never committed — without that step `/agent-pack.zip` 404s).
 
-## Current deployment (2026-12-05)
+## Current deployment (2026-12-30)
 
 | | |
 |---|---|
 | Repository | https://github.com/lucsdevgg/atlas |
 | Live site | https://atlas-lg.vercel.app |
 
-Both were created without the Vercel Git integration being available, so this
-deployment is **not** wired for auto-deploy on push. Redeploying means
-re-running the upload (see "Deploying again" below).
+The Vercel project `lukepalys-projects/atlas` is connected to
+`lucsdevgg/atlas` (main = Production) since 2026-12-30: pushing to `main`
+auto-deploys, and the buildCommand generates `agent-pack.zip`.
 
 ### What was verified on the live host
 
 - `/` returns 200 and serves the real page (not a Vercel login screen).
-- `/agent-pack.zip` returns `application/zip` and its SHA-256 is identical to
-  the local file.
-- `/agent-pack/version.json` reports `0.4.0`.
+- `/agent-pack.zip` returns `application/zip` (prove it after every deploy:
+  `python3 scripts/smoke_production_zip.py` — no skip mode).
+- `/agent-pack/version.json` reports the current pack version.
 - `.md` files are served as `text/markdown`, so browsers display them instead
   of downloading.
 
-### Known limitation: `vercel.json` is not applied
+### Note: `vercel.json` only applies to git/CLI deploys
 
-Deployments created through the REST API **ignore `vercel.json`**. Redirects
-and custom headers from that file had no effect, so they were removed rather
-than left in place as a false promise. To get them: import the repo through the
-Vercel dashboard (which requires the GitHub integration), or deploy with the
-Vercel CLI, which does read the file.
+Deployments created through the REST API **ignore `vercel.json`** — including
+the zip-generating buildCommand. Use the git integration (current setup) or
+the Vercel CLI, which read the file.
 
 ## 1. Before deploying
 

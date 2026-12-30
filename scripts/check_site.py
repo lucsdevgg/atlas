@@ -555,11 +555,17 @@ if vercel.is_file():
     try:
         cfg = json.loads(vercel.read_text(encoding="utf-8"))
         if cfg.get("outputDirectory") != ".":
-            fail("deploy: vercel.json outputDirectory must be '.' for a no-build static site")
-        elif cfg.get("buildCommand") or cfg.get("installCommand"):
-            fail("deploy: vercel.json declares a build step, but the site is served as-is")
+            fail("deploy: vercel.json outputDirectory must be '.' for the static site")
+        elif cfg.get("installCommand"):
+            fail("deploy: vercel.json declares an install step; the site needs none")
+        elif not cfg.get("buildCommand") or "make_archive" not in cfg["buildCommand"] \
+                or "agent-pack" not in cfg["buildCommand"]:
+            # agent-pack.zip is gitignored: without this one build step the
+            # git deploy serves no zip and /agent-pack.zip 404s (2026-12-30).
+            fail("deploy: vercel.json buildCommand must generate agent-pack.zip "
+                 "from agent-pack/ (zip is gitignored, never committed)")
         else:
-            ok("deploy: vercel.json is a valid no-build static config")
+            ok("deploy: vercel.json static config + zip-generating buildCommand")
     except json.JSONDecodeError as exc:
         fail(f"deploy: vercel.json is not valid JSON: {exc}")
 else:

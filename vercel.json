@@ -1,5 +1,5 @@
 {
-  "buildCommand": null,
+  "buildCommand": "python3 -c \"import shutil;shutil.make_archive('agent-pack','zip','agent-pack','.')\"",
   "outputDirectory": ".",
   "installCommand": null,
   "framework": null,
@@ -44,6 +44,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/agent-pack.zip",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/zip"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"agent-pack.zip\""
         }
       ]
     }

@@ -6,6 +6,9 @@ Deprecated rules are announced here one version before removal.
 
 ## Unreleased
 
+### Fixed
+- **Production `/agent-pack.zip` 404**: the zip is gitignored, so git deploys served no zip while checks stayed green (missing local zip was a vacuous pass). `vercel.json` buildCommand now zips `agent-pack/` at deploy time, `verify_zip_fidelity.py` simulates that exact command in a temp dir, and `scripts/smoke_production_zip.py` proves the live zip after deploy (no skip mode).
+
 ### Added
 - **Atlas start sheet** (`agent-pack/protocols/contribute-use-report.md`, wired into `AGENTS.md`/`BOOTSTRAP.md`): on first Atlas start the agent bundles 4 optional questions (install mode, language, anonymous report draft, attach answers) into its summary, answered with only a letter sequence (e.g. `ABSS`). "skip"/silence/task-only = defaults and it is never re-asked; no deadline/expiry/pressure, no answers pre-filled from accounts/files/location/memory, and drafting vs attaching answers need separate explicit consent before anything is sent. Do differently: ask once, lightly, then proceed either way.
 

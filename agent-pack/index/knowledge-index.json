@@ -630,9 +630,9 @@
         "atlas",
         "changelog",
         "unreleased",
+        "fixed",
         "added",
         "2026",
-        "fixed",
         "what",
         "agent",
         "should",
@@ -642,8 +642,8 @@
       "body_keywords": [
         "agent",
         "skills",
-        "2026",
         "pack",
+        "2026",
         "atlas",
         "catalog",
         "skill",
@@ -666,11 +666,11 @@
         "pinned",
         "differently",
         "install",
+        "json",
         "real",
         "bootstrap",
         "index",
         "instead",
-        "json",
         "knowledge",
         "protocols",
         "search",
@@ -683,13 +683,13 @@
       ],
       "headings": [
         "Unreleased",
+        "Fixed",
         "Added",
         "0.11.0 — 2026-12-28",
         "Added",
         "Fixed",
         "0.10.0 — 2026-12-27",
-        "Added",
-        "0.9.1 — 2026-12-25"
+        "Added"
       ],
       "sources": [
         "https://github.com/lucsdevgg/professional-standard"

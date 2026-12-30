@@ -40,6 +40,9 @@ hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
 <h1 id="atlas-changelog">ATLAS Changelog</h1>
 <p>Pack contract versions. Version source of truth: <code>agent-pack/version.json</code>. Each entry says what changed and what an agent/human should do differently. Deprecated rules are announced here one version before removal.</p>
 <h2 id="unreleased">Unreleased</h2>
+<h3 id="fixed">Fixed</h3>
+<ul><li><strong>Production <code>/agent-pack.zip</code> 404</strong>: the zip is gitignored, so git deploys served no zip while checks stayed green (missing local zip was a vacuous pass). <code>vercel.json</code> buildCommand now zips <code>agent-pack/</code> at deploy time, <code>verify_zip_fidelity.py</code> simulates that exact command in a temp dir, and <code>scripts/smoke_production_zip.py</code> proves the live zip after deploy (no skip mode).
+</li></ul>
 <h3 id="added">Added</h3>
 <ul><li><strong>Atlas start sheet</strong> (<code>agent-pack/protocols/contribute-use-report.md</code>, wired into <code>AGENTS.md</code>/<code>BOOTSTRAP.md</code>): on first Atlas start the agent bundles 4 optional questions (install mode, language, anonymous report draft, attach answers) into its summary, answered with only a letter sequence (e.g. <code>ABSS</code>). &quot;skip&quot;/silence/task-only = defaults and it is never re-asked; no deadline/expiry/pressure, no answers pre-filled from accounts/files/location/memory, and drafting vs attaching answers need separate explicit consent before anything is sent. Do differently: ask once, lightly, then proceed either way.
 </li></ul>

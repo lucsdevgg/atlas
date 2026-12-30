@@ -20,7 +20,7 @@ Everything else is derived or verified:
 | `agent-pack/README.md` | must be edited by hand; **not enforced** |
 | `agent-pack/evals/manager-cases.json` | must be edited by hand; **enforced** by the validator |
 | `package.json` (root) | must equal `version.json`; **enforced** by `scripts/check_npm_package.py` |
-| `agent-pack.zip` | local build artifact only — **not committed** (binary, unreviewable, drifts); distribution is the repo archive/clone, pack = `agent-pack/` |
+| `agent-pack.zip` | generated artifact — **not committed** (binary, unreviewable, drifts); local build creates it, Vercel buildCommand regenerates it at deploy, pack = `agent-pack/` |
 | `CHANGELOG.md` (root + pack copy) | edited by hand every release; what changed + what to do differently |
 | Site version/snapshot | injected by `build_site.py` from `version.json` (`{{PACK_VERSION}}`/`{{SNAPSHOT}}`) |
 
@@ -136,8 +136,10 @@ Enforced:
 - `version.json` has `pack`, `version`, `snapshot`.
 - `knowledge-index.json` version and snapshot equal `version.json`.
 - Any JSON file declaring `pack_version` matches `version.json`.
-- If a local `agent-pack.zip` exists, it is byte-identical to `agent-pack/`
-  (absence is fine; it is gitignored).
+- The deploy buildCommand generates a zip byte-identical to `agent-pack/`
+  (simulated in a temp dir by `verify_zip_fidelity.py` — a missing local
+  zip is no longer a vacuous pass), and a local zip, if present, matches too.
+- Production zip proof after deploy: `scripts/smoke_production_zip.py`.
 - The site catalog matches `catalog/skills.json` (JS block *and* static cards).
 
 **Not** enforced:
