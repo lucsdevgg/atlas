@@ -108,12 +108,13 @@ because the pack needs the real paths once extracted.
 
 ## 5. Deploying again
 
-There is no `git push` from this environment: any network operation performed
-by git itself (`push`, `fetch`, `ls-remote`) aborts with a glibc crash before
-reaching GitHub. `scripts/push_via_api.py` replays the local history through
-the GitHub REST API instead, preserving messages, dates and byte-identical
-blobs. Then redeploy with the Vercel REST API (`POST /v13/deployments`) or the
-Vercel CLI from a machine that has git.
+Push to `main` on GitHub: the Vercel git integration auto-deploys Production
+and the buildCommand regenerates `agent-pack.zip`. Then prove it:
+`python3 scripts/smoke_production_zip.py`. Do not deploy through the Vercel
+REST API — it ignores `vercel.json`, buildCommand included, and the zip
+404s again. (`scripts/push_via_api.py` remains as a fallback for pushing
+history through the GitHub REST API from environments where git networking
+is broken.)
 
 ## 6. Reference configuration
 
@@ -138,7 +139,7 @@ the module pages the site links to.
 
 ## 7. What is still not verified
 
-Deployment has never been performed from this repository. The checks in
-`scripts/check_all.sh` are static analysis plus local HTTP serving. Nobody has
-confirmed rendering in a real browser, in a screen reader, or on the actual
-host. Do that before announcing the site.
+Production deploy from `main` is verified live (site, llms.txt, OG image and
+`/agent-pack.zip` smoke, 2026-12-30). Still not verified: rendering in a
+real browser/screen reader on real devices — `check_all.sh` is static
+analysis plus local checks, and its browser step SKIPs without WebKitGTK.

@@ -558,8 +558,7 @@ if vercel.is_file():
             fail("deploy: vercel.json outputDirectory must be '.' for the static site")
         elif cfg.get("installCommand"):
             fail("deploy: vercel.json declares an install step; the site needs none")
-        elif not cfg.get("buildCommand") or "make_archive" not in cfg["buildCommand"] \
-                or "agent-pack" not in cfg["buildCommand"]:
+        elif cfg.get("buildCommand") != 'python3 -c "import shutil;shutil.make_archive(\'agent-pack\',\'zip\',\'agent-pack\',\'.\')"':
             # agent-pack.zip is gitignored: without this one build step the
             # git deploy serves no zip and /agent-pack.zip 404s (2026-12-30).
             fail("deploy: vercel.json buildCommand must generate agent-pack.zip "

@@ -62,13 +62,16 @@ def check_deploy_build(folder: dict) -> list:
     except Exception as exc:  # noqa: BLE001
         return [f"vercel.json unreadable: {exc}"]
     cmd = cfg.get("buildCommand")
-    if not cmd or "make_archive" not in cmd or "agent-pack" not in cmd:
-        return ["vercel.json buildCommand does not generate agent-pack.zip; "
-                "production /agent-pack.zip would 404 (zip is gitignored)"]
+    # Exact match only: this command runs with shell=True below, so a
+    # substring check would execute arbitrary extra shell commands.
+    if cmd != 'python3 -c "import shutil;shutil.make_archive(\'agent-pack\',\'zip\',\'agent-pack\',\'.\')"':
+        return ["vercel.json buildCommand must be exactly the zip-generating "
+                "command; production /agent-pack.zip would 404 (zip is gitignored)"]
     ignore = ROOT / ".vercelignore"
     if ignore.is_file():
         for line in ignore.read_text(encoding="utf-8").splitlines():
-            if line.strip() == "agent-pack.zip":
+            if line.strip() in ("agent-pack.zip", "/agent-pack.zip", "*.zip",
+                                "agent-pack.*", "agent-pack*"):
                 errors.append(".vercelignore excludes agent-pack.zip; "
                               "production /agent-pack.zip would 404")
     with tempfile.TemporaryDirectory() as tmp:

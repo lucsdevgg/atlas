@@ -19,7 +19,7 @@ ROOT_FILES = {"AGENTS.md", "README.md", "llms.txt", "CHANGELOG.md", "LICENSE", "
 
 
 def main() -> int:
-    req = urllib.request.Request(URL, headers={"User-Agent": "atlas-smoke/1"})
+    req = urllib.request.Request(URL, headers={"User-Agent": "atlas-smoke/1", "Cache-Control": "no-cache"})
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             status, ctype, data = resp.status, resp.headers.get_content_type(), resp.read()
@@ -45,6 +45,14 @@ def main() -> int:
     missing = sorted(ROOT_FILES - set(names))
     if missing:
         errors.append(f"missing root files: {', '.join(missing)}")
+    # Full file set vs the local pack: a stale same-version zip must fail.
+    pack = ROOT / "agent-pack"
+    local_files = {q.relative_to(pack).as_posix() for q in pack.rglob("*")
+                   if q.is_file() and "__pycache__" not in q.parts and q.name != ".DS_Store"}
+    if set(names) != local_files:
+        errors.append(f"file set differs from local agent-pack/ "
+                      f"(only zip: {sorted(set(names) - local_files)[:3]}, "
+                      f"only local: {sorted(local_files - set(names))[:3]})")
     local = json.loads((ROOT / "agent-pack" / "version.json").read_text(encoding="utf-8"))
     if version != local["version"]:
         errors.append(f"zip version {version!r} != local {local['version']!r}")

@@ -57,6 +57,10 @@
         {
           "key": "Content-Disposition",
           "value": "attachment; filename=\"agent-pack.zip\""
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }

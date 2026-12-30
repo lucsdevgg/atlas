@@ -54,7 +54,7 @@ def validate() -> list:
     """Return a list of problems; empty means the project is ready to publish."""
     problems = []
 
-    required = ["index.html", "agent-pack.zip", "agent-pack", "README.md", "LICENSE",
+    required = ["index.html", "agent-pack", "README.md", "LICENSE",  # zip: generated at deploy, gitignored
                 "scripts/check_all.sh", "vercel.json", ".vercelignore"]
     for rel in required:
         if not (ROOT / rel).exists():
@@ -63,7 +63,10 @@ def validate() -> list:
     try:
         cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
         if cfg.get("outputDirectory") != ".":
-            problems.append("vercel.json outputDirectory must be '.' for a no-build static site")
+            problems.append("vercel.json outputDirectory must be '.' for the static site")
+        if cfg.get("buildCommand") != 'python3 -c "import shutil;shutil.make_archive(\'agent-pack\',\'zip\',\'agent-pack\',\'.\')"':
+            problems.append("vercel.json buildCommand must generate agent-pack.zip "
+                            "at deploy (zip is gitignored, never committed)")
     except (json.JSONDecodeError, OSError) as exc:
         problems.append(f"vercel.json unreadable: {exc}")
 
