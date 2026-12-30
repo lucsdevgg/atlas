@@ -4,7 +4,7 @@
 > experimental). Guidance, protocols, skills catalog and verification rules
 > for any agent pointed here (maintained by Lucas Gabriel).
 > Start with AGENTS.md; load only
-> what the task needs. Host integrations are DEMO until tested and recorded.
+> what the task needs. Compatibility: Muse TESTED 2026-12-29; custom harness and web agent PARTIAL; other hosts DEMO (see COMPATIBILITY.md).
 
 Site (short link): https://atlas-lg.vercel.app
 Counts: 66 notes · 65 catalog · 94 sources · 37 pinned external skills.
@@ -16,7 +16,7 @@ Live clock: https://atlas-lg.vercel.app/api/now — current date/time, IANA time
 - [BOOTSTRAP.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/BOOTSTRAP.md): copy-paste phrase per host, no-web fallback, update path.
 - [agent-pack/version.json](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/version.json): single source of truth for pack version; verify before acting.
 - [CHANGELOG.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/CHANGELOG.md): what changed per version and what to do differently.
-- [COMPATIBILITY.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/COMPATIBILITY.md): dated per-host status; DEMO means not yet tested.
+- [COMPATIBILITY.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/COMPATIBILITY.md): dated per-host status; Muse TESTED 2026-12-29; custom harness and web agent PARTIAL; other hosts DEMO; DEMO means not yet tested.
 
 ## Protocols (load one, on demand)
 
@@ -71,7 +71,7 @@ Live clock: https://atlas-lg.vercel.app/api/now — current date/time, IANA time
 - [HOW-IT-WORKS.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/HOW-IT-WORKS.md): mechanism and known weak points.
 - [RELEASE.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/RELEASE.md): versioning policy for maintainers.
 - [README.pt-BR.md](https://raw.githubusercontent.com/lucsdevgg/atlas/main/README.pt-BR.md): resumo em português (pt-BR).
-- Anti-Algorithm skill: agent-pack/skills/anti-algorithm/SKILL.md
-- Site-launch protocol: agent-pack/protocols/site-launch.md
+- [Anti-Algorithm skill](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/skills/anti-algorithm/SKILL.md)
+- [Site-launch protocol](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/site-launch.md)
 - [professional-standard](https://raw.githubusercontent.com/lucsdevgg/atlas/main/agent-pack/protocols/professional-standard.md): owner shipping standard distilled; full guide https://github.com/lucsdevgg/professional-standard
-- Privacy: /privacy.html
+- [Privacy](https://atlas-lg.vercel.app/privacy.html)

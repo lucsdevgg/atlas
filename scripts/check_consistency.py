@@ -23,6 +23,14 @@ for rel in ['README.md','README.pt-BR.md','index.html','site/index.template.html
     text=(ROOT/rel).read_text(encoding='utf-8',errors='ignore')
     for stale in [r'57 catalog',r'85 sources',r'agent-pack 0\.7\.9',r'pack 0\.7\.8',r'writes to disk</span><span class="spec-val">none',r'network calls</span><span class="spec-val ok">0']:
         if re.search(stale,text): problems.append(f'{rel}: stale claim {stale}')
+for rel in ['llms.txt','agent-pack/llms.txt']:
+    text=(ROOT/rel).read_text(encoding='utf-8',errors='ignore')
+    opt=text.split('## Optional',1)[-1]
+    for line in opt.splitlines():
+        if line.startswith('- ') and not re.match(r'- \[[^\]]+\]\([^)]+\)',line):
+            problems.append(f'{rel}: Optional item without link: {line}')
+    if 'Muse TESTED 2026-12-29' not in text:
+        problems.append(f'{rel}: missing dated compatibility status')
 if problems:
     print('\n'.join(problems)); sys.exit(1)
 print(f'consistent: pack {version}, {notes} notes, {catalog} catalog, {sources} sources, {pinned} pinned')

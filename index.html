@@ -1192,7 +1192,7 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
       <p class="hero-note" style="margin-block-start:1rem">
         Machine index for agents: <a href="llms.txt">llms.txt</a> ·
         Per-host snippets and the no-web fallback: <a href="read/root/BOOTSTRAP.html">BOOTSTRAP.md</a> ·
-        Honest per-host status: <a href="read/root/COMPATIBILITY.html">COMPATIBILITY.md</a> (DEMO until a reproducible test is recorded) ·
+        Honest per-host status: <a href="read/root/COMPATIBILITY.html">COMPATIBILITY.md</a> (Muse TESTED 2026-12-29; custom harness and web agent PARTIAL; other hosts DEMO) ·
         Changes: <a href="read/root/CHANGELOG.html">CHANGELOG.md</a>
       </p>
     </div>
@@ -2248,15 +2248,17 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Compatibility · DEMO</p>
+          <p class="eyebrow">Compatibility · TESTED / PARTIAL / DEMO</p>
           <h2 class="section-title">Where it runs, honestly.</h2>
         </div>
         <div>
           <p class="section-lede">
-            Platform integrations stay labelled <strong>DEMO</strong> until someone records a
-            reproducible test on a named version, OS and plan. One file/CLI entry test is
-            recorded in COMPATIBILITY.md; MCP and the other hosts are still DEMO. MCP is a
-            protocol, not a way around a cloud sandbox boundary.
+            Dated per-host status (2026-12-29, COMPATIBILITY.md): <strong>Muse
+            (shell + files) TESTED</strong> for file/CLI/install/MCP-stdio (MCP inside a
+            host UI not tested); <strong>custom harness and web agent PARTIAL</strong>;
+            every other host stays <strong>DEMO</strong> until a reproducible test on a
+            named version, OS and plan is recorded. MCP is a protocol, not a way around
+            a cloud sandbox boundary.
           </p>
         </div>
       </div>
@@ -2267,13 +2269,14 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
           <h3>Desktop and CLI agents</h3>
           <p><strong>DEMO:</strong> Claude Code, Codex CLI, Cursor, VS Code Copilot,
              Gemini CLI, Cline, Windsurf/Cascade, Roo Code.</p>
-          <p>The host launches the read-only server over stdio. Settings differ per host;
-             none is declared verified.</p>
+          <p><strong>TESTED 2026-12-29:</strong> Muse (shell + files), file/CLI/install/
+             MCP-stdio. <strong>PARTIAL:</strong> custom harness. The DEMO hosts above are
+             not declared verified; settings differ per host.</p>
         </article>
         <article class="card">
           <span class="card-index">Remote</span>
           <h3>Web agents without a shell</h3>
-          <p><strong>DEMO / remote-only:</strong> web connectors need a reachable HTTPS
+          <p><strong>PARTIAL / remote-only (2026-12-29):</strong> web connectors need a reachable HTTPS
              endpoint. The current server is local stdio only.</p>
           <p>It cannot be reached from these services as-is. No public endpoint or tunnel
              is enabled.</p>

@@ -420,6 +420,8 @@ if not robots.is_file() or "Sitemap:" not in robots.read_text(encoding="utf-8"):
     fail("seo: robots.txt missing or does not declare the sitemap")
 elif not sitemap.is_file() or "atlas-lg.vercel.app/" not in sitemap.read_text(encoding="utf-8"):
     fail("seo: sitemap.xml missing or does not list the site")
+elif "atlas-lg.vercel.app/privacy.html" not in sitemap.read_text(encoding="utf-8"):
+    fail("seo: sitemap.xml does not list /privacy.html")
 else:
     ok("seo: robots.txt and sitemap.xml present")
 json_ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)

@@ -7,6 +7,7 @@ Deprecated rules are announced here one version before removal.
 ## Unreleased
 
 ### Fixed
+- **Stale compatibility surfaces**: homepage, `BOOTSTRAP.md`, both `llms.txt` and `README.md` now state the dated matrix (Muse TESTED 2026-12-29; custom harness and web agent PARTIAL; other hosts DEMO), BOOTSTRAP lists tag `v0.11.0` and per-host seals, sitemap lists `/privacy.html`, and llms Optional items are all links — guarded in `check_site.py`/`check_consistency.py`.
 - **Production `/agent-pack.zip` 404**: the zip is gitignored, so git deploys served no zip while checks stayed green (missing local zip was a vacuous pass). `vercel.json` buildCommand now zips `agent-pack/` at deploy time, `verify_zip_fidelity.py` simulates that exact command in a temp dir, and `scripts/smoke_production_zip.py` proves the live zip after deploy (no skip mode).
 
 ### Added

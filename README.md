@@ -34,7 +34,7 @@ in control.
 | `assets/social-preview.png` | 1200×630 link-preview card. |
 | `agent-pack/` | The normative source of truth: guidance, protocols, catalog, runtime. |
 | `AGENTS.md` / `BOOTSTRAP.md` / `llms.txt` | The single entry: bootstrap, copy-paste phrase per host, machine index. |
-| `CHANGELOG.md` / `COMPATIBILITY.md` | Version history; dated per-host status (DEMO until a reproducible test is recorded). |
+| `CHANGELOG.md` / `COMPATIBILITY.md` | Version history; dated per-host status (Muse TESTED 2026-12-29; custom harness and web agent PARTIAL; other hosts DEMO). |
 | `scripts/` | Verification. See [Verifying](#verifying). |
 | `package.json` / `bin/` | npm packaging for `atlas-agent-pack`: the manifest and thin Node wrappers around the Python CLI/MCP. |
 | `docs/archive/` | Historical documents and the earlier PT-BR catalog (`docs/archive/legacy/`). Kept for provenance, not current rules. |
@@ -109,12 +109,14 @@ commands are read-only and offline; `install` is the one command that uses
 the network and writes, and only into the skills directory you point it at.
 Nothing downloaded is ever executed.
 
-## Platform support is DEMO
+## Platform support: TESTED / PARTIAL / DEMO
 
 Local desktop/CLI agents can launch the stdio server. Web agents running in a
 provider cloud **cannot** reach your PC through stdio; they need a secured
 remote endpoint or an explicit copy of the pack in their own sandbox. None of
-that is implemented. Every platform entry stays labeled `DEMO` until a
+that is implemented. Dated status (2026-12-29, `COMPATIBILITY.md`): Muse
+(shell + files) `TESTED` for file/CLI/install/MCP-stdio; custom harness and
+web agent `PARTIAL`; every other platform entry stays labeled `DEMO` until a
 reproducible test is recorded — see
 [`agent-pack/knowledge/agent-systems/platform-support-demo.md`](agent-pack/knowledge/agent-systems/platform-support-demo.md).
 
@@ -170,4 +172,4 @@ it has no confirmed license; do not redistribute it.
 
 Pack `0.11.0`, knowledge snapshot `2026-12-28`. Experimental. The catalog has 65 entries and 94 registered sources. See
 [`CHANGELOG.md`](CHANGELOG.md) and [`COMPATIBILITY.md`](COMPATIBILITY.md)
-(host integrations stay DEMO until a reproducible test is recorded there).
+(Muse TESTED 2026-12-29; custom harness and web agent PARTIAL; other hosts DEMO).

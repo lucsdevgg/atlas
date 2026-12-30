@@ -51,7 +51,7 @@ agents bootstrapped on different days may read different rules. To pin:
 replace `main` in the raw URL with a release tag or a full commit SHA, e.g.
 `https://raw.githubusercontent.com/lucsdevgg/atlas/<tag-or-sha>/AGENTS.md`,
 and check `agent-pack/version.json` at that same ref. Release tags exist
-(`v0.7.4`, `v0.9.0`, `v0.10.0`); `v0.9.1` was never tagged, so pin
+(`v0.7.4`, `v0.9.0`, `v0.10.0`, `v0.11.0`); `v0.9.1` was never tagged, so pin
 it by commit SHA: open the repo, copy the SHA of the commit you audited, and use
 it in place of `main` everywhere. The one-line flow above stays valid for
 trying the latest; pinning is for work that must be reproducible.
@@ -84,25 +84,29 @@ with `atlas config install-mode <auto|ask|catalog>`. Non-interactive
 callers (agents, CI) get auto, because calling `install` already was the
 decision. In every mode only the audited pinned ref is fetched.
 
-### Claude Code
+### Muse agent (shell + files) — TESTED 2026-12-29
+Point it at `AGENTS.md` / `llms.txt`; file, CLI, install and MCP-stdio
+paths were exercised 2026-12-29. MCP inside a host UI was not tested.
+
+### Claude Code — DEMO
 Open/clone this repo: `CLAUDE.md` imports `AGENTS.md` (`@AGENTS.md`).
 Skills live in `agent-pack/.agents/skills/`; to use them in another project,
 copy the skill folder into that project's `.agents/skills/` (or the host's
 skill folder) and merge — never overwrite — any existing `AGENTS.md`/`CLAUDE.md`.
 
-### Codex
+### Codex — DEMO
 Reads `AGENTS.md` natively (nearest file wins). Same skill-copy rule as above.
 
-### Gemini CLI
+### Gemini CLI — DEMO
 Reads `GEMINI.md`, which points to `AGENTS.md`. If your config supports
 `context.fileName`, you may add `AGENTS.md` there instead; the pointer file
 works either way.
 
-### Cursor / Copilot / other editors
+### Cursor / Copilot / other editors — DEMO
 `AGENTS.md` is the entry; `.github/muse-instructions.md` is a thin pointer
 for Copilot. Point rules files at `AGENTS.md`, never copy its content.
 
-### Custom harness (any)
+### Custom harness (any) — PARTIAL 2026-12-29
 Contract: read `AGENTS.md`, then treat these as data APIs —
 `agent-pack/version.json` (version), `agent-pack/catalog/skills.json`
 (catalog: id, kind, trigger, license, risk, pinned_ref for externals),
@@ -112,13 +116,13 @@ summary, keywords, body_keywords, headings). Or shell out to the CLI:
 Search accepts Portuguese and English. Optional local MCP (stdio, read-only):
 `python3 agent-pack/bin/atlas.py mcp-config`.
 
-### Web agent, no shell
+### Web agent, no shell — PARTIAL 2026-12-29
 Use the copy-paste phrase above, or point it at
 https://atlas-lg.vercel.app/llms.txt and let it fetch only what the
 task needs. It cannot reach a local MCP server through stdio — that boundary
 is real, not a configuration problem.
 
-### No web, no files (chat-only / weak model)
+### No web, no files (chat-only / weak model) — DEMO
 Paste the minimal block below plus the one relevant skill/protocol file.
 The agent must work only with what was pasted and name what is missing.
 
@@ -150,9 +154,11 @@ e como vai verificar. (6) Diga o que você não sabe e o que não checou.
 
 ## Honest status
 
-Every host integration is **DEMO** until a reproducible test is recorded in
-`COMPATIBILITY.md`. This file describes the intended entry surface, not a
-measured result on any specific host version.
+Compatibility (2026-12-29, see `COMPATIBILITY.md`): **Muse (shell +
+files) TESTED** for file/CLI/install/MCP-stdio (MCP inside a host UI not
+tested); **custom harness and web agent PARTIAL**; **all other hosts DEMO**
+until a reproducible test is recorded. This file describes the intended
+entry surface, not a measured result on any other host version.
 
 ## Live clock (for web agents without a date/time)
 
