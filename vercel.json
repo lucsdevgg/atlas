@@ -64,5 +64,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/skills/:slug.zip",
+      "destination": "/api/skills/:slug"
+    }
   ]
 }

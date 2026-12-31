@@ -12,6 +12,7 @@ OUT = ROOT / "agent-pack.zip"
 subprocess.run([sys.executable, str(ROOT / "scripts" / "build_knowledge_index.py")], check=True)
 subprocess.run([sys.executable, str(ROOT / "scripts" / "sync_skill_mirror.py")], check=True)
 subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site.py")], check=True)
+subprocess.run([sys.executable, str(ROOT / "scripts" / "build_marketplace_catalog.py")], check=True)
 
 EXCLUDE_PARTS = {"__pycache__", ".DS_Store"}
 with ZipFile(OUT, "w", ZIP_DEFLATED, compresslevel=9) as archive:
