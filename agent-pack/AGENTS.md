@@ -5,6 +5,7 @@
 ## Start here
 
 1. Read this file once per task/session when your host supports `AGENTS.md`. (Repository root `AGENTS.md` is the full bootstrap; this is the pack-local copy.)
+   **Know what time it is:** offline, run `python3 bin/atlas.py now` (add `--tz <IANA zone>` or `--json`); web agents fetch https://atlas-lg.vercel.app/api/now. Reference: https://atlas-lg.vercel.app/#clock · canonical data: `clock.json`. Never guess the date/time.
 2. **Inventory yourself** with `protocols/agent-awareness.md`: capabilities, limits, budget, stop/escalation. Unknown capability counts as absent.
 3. **Check the catalog before acting** (meta-rule): scan `catalog/skills.json` triggers — or `python3 bin/atlas.py skills find "<task words>"` — and load only the matching skill/protocol. A catalog skill that is not installed yet installs with `python3 bin/atlas.py install <id>` (audited pinned ref, never latest HEAD; `--recommended` installs the core set). No match is a valid result. Search works in Portuguese and English. **Pins age:** if the entry's `reverify_due` has passed, treat it as *currentness unknown* and follow `protocols/skill-freshness.md` before relying on its behavior.
 4. Read `.agents/skills/atlas-consult/SKILL.md` when a request needs planning, research, specialized guidance, skill discovery, or verification beyond a simple answer.
@@ -47,6 +48,7 @@
 ## Pack map
 
 - `protocols/agent-awareness.md` — capability inventory, state/handoff, budget, stop/escalation (+ `templates/`).
+- `clock.json` — live-clock reference (endpoint, site anchor, commands); site, files and CLI are checked against it together.
 - `catalog/skills.json` — complete catalog: ATLAS skills, protocols, vetted externals with pinned refs.
 - `CHANGELOG.md` / `llms.txt` — version history and machine index.
 - `knowledge/index.md` — routing map for domain guidance.

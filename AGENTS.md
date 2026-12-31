@@ -19,6 +19,10 @@
    requester's IP (for a web agent, its host, not necessarily the user;
    never present it as the user's country). If it fails or reports
    `fallback-utc`, say the time is unknown — never guess it.
+   Reference (site + files + commands, kept in sync): https://atlas-lg.vercel.app/#clock
+   With the pack files, offline: `python3 agent-pack/bin/atlas.py now`
+   (add `--tz <IANA zone>` or `--json`); without cloning:
+   `npx -p atlas-agent-pack atlas now`. Canonical data: `agent-pack/clock.json`.
 3. **Check the version.** Read `agent-pack/version.json`. If it is not the
    version your human named (or 0.11.0 when none was named), report the
    mismatch before acting.
@@ -67,6 +71,7 @@
 | Creative choice without the generic pick | `agent-pack/skills/anti-algorithm/SKILL.md` |
 | Edit/generate images without losing identity | `agent-pack/.agents/skills/image-edition/SKILL.md` |
 | Sources, licenses, provenance | `agent-pack/sources/registry.md` |
+| Current date/time (live clock reference) | https://atlas-lg.vercel.app/#clock · `agent-pack/clock.json` · `python3 agent-pack/bin/atlas.py now` |
 | Copy-paste bootstrap per host, update path | `BOOTSTRAP.md` |
 | What changed between versions | `CHANGELOG.md` |
 | Which hosts are tested (honest status) | `COMPATIBILITY.md` |

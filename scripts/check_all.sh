@@ -72,6 +72,7 @@ step "12/12 Marketplace feed"
 run "check_marketplace_catalog.py" "$PY" scripts/check_marketplace_catalog.py
 if command -v node >/dev/null 2>&1; then
   run "skills-api.test.js" node tests/skills-api.test.js
+  run "now.test.js" node tests/now.test.js
 else
   printf '  \033[33mSKIP\033[0m node not available — api/skills handler tests not run\n'
 fi

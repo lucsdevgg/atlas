@@ -10,6 +10,8 @@ command that writes (and the only one that uses the network) is
 and copies it into a skills directory.
 
 Commands:
+  now                   current date/time from this machine's clock
+                        (--tz <IANA zone> to convert; live endpoint in clock.json)
   list                  list indexed pack entries (--area to filter)
   search <query>        ranked search over the local knowledge index
   read <id|path>        print one entry's full Markdown
@@ -40,6 +42,7 @@ import tarfile
 import tempfile
 import unicodedata
 import urllib.error
+from datetime import datetime, timezone
 import urllib.request
 from collections import Counter
 from pathlib import Path
@@ -95,6 +98,7 @@ REQUIRED = [
     "catalog/skills.json",
     "CHANGELOG.md",
     "llms.txt",
+    "clock.json",
     "bin/atlas.py",
     "bin/atlas-mcp.py",
     "evals/manager-cases.json",
@@ -1024,6 +1028,52 @@ def api_verify(pack: Path) -> dict:
     }
 
 
+def api_now(pack: Path, tz_name: str | None = None) -> dict:
+    """Current date/time from this machine's clock — offline, never guessed.
+
+    The live web endpoint (for agents without a local clock) is read from
+    clock.json, the single source the site and pack files are checked
+    against, so every surface points at the same place.
+    """
+    clock_ref = {}
+    try:
+        clock_ref = json.loads((pack / "clock.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        clock_ref = {}
+    now_utc = datetime.now(timezone.utc)
+    if tz_name:
+        try:
+            from zoneinfo import ZoneInfo
+            local = now_utc.astimezone(ZoneInfo(tz_name))
+            zone_label, source = tz_name, "requested --tz"
+        except Exception:
+            raise ValueError(f"unknown IANA timezone '{tz_name}'")
+    else:
+        local = now_utc.astimezone()
+        # stdlib cannot portably name the machine's IANA zone; never invent it.
+        zone_label = None
+        source = "machine"
+    offset = local.strftime("%z")
+    offset = f"{offset[:3]}:{offset[3:]}" if len(offset) == 5 else offset
+    return {
+        "now_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "unix_ms": int(now_utc.timestamp() * 1000),
+        "date": local.strftime("%Y-%m-%d"),
+        "time": local.strftime("%H:%M:%S"),
+        "weekday": local.strftime("%A"),
+        "timezone": zone_label,
+        "tz_abbrev": local.tzname(),
+        "country": None,
+        "utc_offset": offset,
+        "iso_local": local.isoformat(timespec="seconds"),
+        "timezone_source": source,
+        "clock_source": "this machine's clock at request time (offline)",
+        "note": "Machine clock where this agent runs, not necessarily the user's timezone; pass --tz with the user's IANA zone, or use the live endpoint.",
+        "live_endpoint": clock_ref.get("endpoint", ""),
+        "site_reference": clock_ref.get("site_reference", ""),
+    }
+
+
 # ---------------------------------------------------------------------------
 # Human-readable CLI output
 # ---------------------------------------------------------------------------
@@ -1139,6 +1189,8 @@ def build_parser() -> argparse.ArgumentParser:
         sp.add_argument("--pack", default=None, help=argparse.SUPPRESS)
         return sp
 
+    sp = base("now", "current date/time from this machine's clock (offline)")
+    sp.add_argument("--tz", default=None, help="IANA timezone to convert to, e.g. America/Sao_Paulo")
     sp = base("list", "list indexed pack entries (--area to filter)"); sp.add_argument("--area", default=None, help="area prefix filter, e.g. protocol, knowledge, profession")
     sp = base("search", "ranked search over the local knowledge index"); sp.add_argument("query", help="search terms"); sp.add_argument("--limit", type=int, default=8, help="max results (default 8)"); sp.add_argument("--area", default=None, help="area prefix filter, e.g. protocol, knowledge, profession")
     sp = base("read", "print one entry's full Markdown"); sp.add_argument("ref")
@@ -1215,6 +1267,25 @@ def main(argv=None) -> int:
     if not pack.is_dir():
         print(f"error: pack root not found: {pack}", file=sys.stderr)
         return 2
+
+    if args.command == "now":
+        try:
+            payload = api_now(pack, getattr(args, "tz", None))
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        if args.json:
+            emit(payload, True)
+        else:
+            zone = payload['timezone'] or payload['tz_abbrev'] or 'local'
+            print(f"{payload['weekday']} {payload['date']} {payload['time']} "
+                  f"{zone} (UTC{payload['utc_offset']})")
+            print(f"now_utc: {payload['now_utc']} · source: {payload['clock_source']}")
+            if payload["live_endpoint"]:
+                print(f"live clock for web agents: {payload['live_endpoint']}")
+            if payload["site_reference"]:
+                print(f"reference: {payload['site_reference']}")
+        return 0
 
     if args.command == "list":
         if not check_area(pack, getattr(args, "area", None)):

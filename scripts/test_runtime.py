@@ -168,7 +168,7 @@ class TestCliJsonContract(PackFixture):
 
     def test_all_commands_json(self) -> None:
         for args in (["list"], ["search", "web studio"], ["read", "knowledge/index"],
-                     ["sources"], ["verify"], ["mcp-config"], ["version"]):
+                     ["now"], ["sources"], ["verify"], ["mcp-config"], ["version"]):
             with self.subTest(command=" ".join(args)):
                 result = self.cli(*args, "--json")
                 self.assertEqual(result.returncode, 0, f"{args}: {result.stderr}")

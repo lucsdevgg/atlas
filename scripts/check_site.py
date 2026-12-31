@@ -305,10 +305,14 @@ else:
 if re.search(r'id="skillSearch"', source):
     if "PACK_INDEX" not in source:
         fail("purpose: search input exists but no embedded index — the demo would be fake")
-    elif "fetch(" in source or "XMLHttpRequest" in source:
-        fail("purpose: the page makes network calls, but claims to work offline")
+    elif "XMLHttpRequest" in source or any(
+            m.group(1) not in ("'/api/now'", '"/api/now"')
+            for m in re.finditer(r"fetch\(\s*('[^']*'|\"[^\"]*\")", source)):
+        # Sole allowed call: the live-clock reference fetching its own
+        # same-origin /api/now. Search itself stays fully embedded/offline.
+        fail("purpose: the page makes network calls beyond /api/now, but claims to work offline")
     else:
-        ok("purpose: search demo is live and fully embedded (no network)")
+        ok("purpose: search demo is live and fully embedded (only network call: /api/now clock)")
 else:
     fail("purpose: the live search demo is gone; the page's central claim is now unbacked")
 

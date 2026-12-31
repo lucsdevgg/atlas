@@ -1,0 +1,13 @@
+{
+    "commands": {
+        "curl": "curl https://atlas-lg.vercel.app/api/now",
+        "curl_text": "curl \"https://atlas-lg.vercel.app/api/now?format=text\"",
+        "local": "python3 agent-pack/bin/atlas.py now",
+        "local_in_pack": "python3 bin/atlas.py now",
+        "npm": "npx -p atlas-agent-pack atlas now"
+    },
+    "endpoint": "https://atlas-lg.vercel.app/api/now",
+    "notes": "Single source for the live-clock reference. Site, pack files and CLI commands are checked against this file by scripts/check_consistency.py; update them together.",
+    "site_reference": "https://atlas-lg.vercel.app/#clock",
+    "text_endpoint": "https://atlas-lg.vercel.app/api/now?format=text"
+}

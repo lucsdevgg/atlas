@@ -112,7 +112,7 @@ Contract: read `AGENTS.md`, then treat these as data APIs —
 (catalog: id, kind, trigger, license, risk, pinned_ref for externals),
 `agent-pack/index/knowledge-index.json` (entries: id, title, area, path,
 summary, keywords, body_keywords, headings). Or shell out to the CLI:
-`python3 agent-pack/bin/atlas.py search|read|list|skills|install|sources|verify|version --json`.
+`python3 agent-pack/bin/atlas.py now|search|read|list|skills|install|sources|verify|version --json`.
 Search accepts Portuguese and English. Optional local MCP (stdio, read-only):
 `python3 agent-pack/bin/atlas.py mcp-config`.
 
@@ -176,3 +176,10 @@ carry `Cache-Control: no-store`. No city, coordinates or IP are read or
 returned by the handler.
 If the endpoint fails, the agent must say the current time is unknown and
 ask — never guess a date, timezone or country.
+
+Same reference everywhere, updated together: site
+https://atlas-lg.vercel.app/#clock · files `agent-pack/clock.json`,
+`AGENTS.md` step 2, `llms.txt` · commands
+`python3 agent-pack/bin/atlas.py now` (offline; `--tz <IANA zone>`,
+`--json`), `npx -p atlas-agent-pack atlas now`,
+`curl https://atlas-lg.vercel.app/api/now`.

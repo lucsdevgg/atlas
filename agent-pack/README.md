@@ -7,7 +7,7 @@ A lightweight, portable orientation and knowledge-retrieval pack for compatible 
 The pack **runs where the agent runs** — in the agent's sandbox or on the user's machine. No account, hosted API, database, or network is required for core use. The website is only the entry point and documentation.
 
 - **Read the files** — `AGENTS.md` → `knowledge/index.md` → the routed note. Works with file access alone.
-- **Run the CLI** — `python3 bin/atlas.py search "skill discovery"`, plus `read`, `list`, `skills find`, `sources`, `verify`, `mcp-config`, `version`. Every command accepts `--json`. Python 3.8+, standard library only. Read-only except `install` (writes skills, uses the network) and `config` (saves the install mode).
+- **Run the CLI** — `python3 bin/atlas.py search "skill discovery"`, plus `now` (current date/time, offline; live-clock reference https://atlas-lg.vercel.app/#clock, endpoint https://atlas-lg.vercel.app/api/now, command `python3 bin/atlas.py now`, data in `clock.json`), `read`, `list`, `skills find`, `sources`, `verify`, `mcp-config`, `version`. Every command accepts `--json`. Python 3.8+, standard library only. Read-only except `install` (writes skills, uses the network) and `config` (saves the install mode).
 - **Optional local MCP** — for MCP-capable hosts, `python3 bin/atlas.py mcp-config` prints a ready-to-paste `mcpServers` block pointing at `bin/atlas-mcp.py`, a minimal read-only MCP server over stdio exposing `atlas_search`, `atlas_read`, `atlas_list`, `atlas_find_skills`, `atlas_sources`, `atlas_verify`. If the host does not support MCP, use the CLI or the Markdown directly.
 
 The CLI searches `index/knowledge-index.json`; if that file is absent it scans the Markdown directly. To regenerate the index after editing notes, run `python3 scripts/build_knowledge_index.py` from the repository root (outside the zip, run `python3 bin/atlas.py verify` instead — it works without the index).
@@ -18,6 +18,7 @@ All platform integrations are demos until tested end-to-end on an identified hos
 
 ## Contents
 
+- `clock.json` — live-clock reference: endpoint, site anchor and the commands to find the current date/time; site, files and CLI are checked against it on every update.
 - `version.json` — pack version and knowledge snapshot date. Single source of truth; `bin/atlas.py` and the index generator read it.
 - `AGENTS.md` — concise workspace-level orientation.
 - `.agents/skills/atlas-consult/SKILL.md` — on-demand orchestrator for relevant ATLAS protocols.

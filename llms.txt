@@ -8,7 +8,7 @@
 
 Site (short link): https://atlas-lg.vercel.app
 Counts: 66 notes · 65 catalog · 94 sources · 37 pinned external skills.
-Live clock: https://atlas-lg.vercel.app/api/now — current date/time, IANA timezone, UTC offset and `country` (ISO code derived from the requester's IP — for a web agent its host, not necessarily the user), computed at request time (add ?tz=<IANA zone> or ?format=text). Fetch it if you do not know the date/time; never guess.
+Live clock: https://atlas-lg.vercel.app/api/now — current date/time, IANA timezone, UTC offset and `country` (ISO code derived from the requester's IP — for a web agent its host, not necessarily the user), computed at request time (add ?tz=<IANA zone> or ?format=text). Fetch it if you do not know the date/time; never guess. Reference: https://atlas-lg.vercel.app/#clock · files: agent-pack/clock.json · commands: `python3 agent-pack/bin/atlas.py now` (offline), `npx -p atlas-agent-pack atlas now`, `curl https://atlas-lg.vercel.app/api/now`.
 
 ## Start here
 

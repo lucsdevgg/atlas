@@ -962,6 +962,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
       <nav class="nav-links" id="site-nav" aria-label="Sections">
         <a href="#demo">Note search</a>
         <a href="#start">Start</a>
+        <a href="#clock">Clock</a>
         <a href="#layers">Architecture</a>
         <a href="#protocols">Method</a>
         <a href="#professions">Professions</a>
@@ -1067,6 +1068,7 @@ td strong { color: var(--text-primary); font-weight: 600; }
             <div class="spec-row"><span class="spec-key">network calls</span><span class="spec-val">queries 0 · install fetches</span></div>
             <div class="spec-row"><span class="spec-key">writes to disk</span><span class="spec-val">only on atlas install</span></div>
             <div class="spec-row"><span class="spec-key">MCP transport</span><span class="spec-val">stdio (local)</span></div>
+            <div class="spec-row"><span class="spec-key">live clock</span><span class="spec-val"><a href="#clock">/api/now</a></span></div>
           </div>
         </div>
       </div>
@@ -1195,6 +1197,56 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
         Honest per-host status: <a href="read/root/COMPATIBILITY.html">COMPATIBILITY.md</a> (Muse TESTED 2026-12-29; custom harness and web agent PARTIAL; other hosts DEMO) ·
         Changes: <a href="read/root/CHANGELOG.html">CHANGELOG.md</a>
       </p>
+    </div>
+  </section>
+
+  <!-- ============ LIVE CLOCK (reference) ============ -->
+  <section class="section reveal" id="clock">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Reference · live clock</p>
+          <h2 class="section-title">What time is it, exactly?</h2>
+        </div>
+        <div>
+          <p class="section-lede">
+            Agents often do not know the current date/time. ATLAS keeps one
+            reference for it, here and in the pack files, so nobody has to
+            guess: a live endpoint for web agents and an offline command for
+            agents running on a machine. Both are checked against
+            <code>agent-pack/clock.json</code> on every update, so the site,
+            the files and the commands always point to the same place.
+          </p>
+        </div>
+      </div>
+
+      <div class="cmd-copy">
+        <h3>Live now</h3>
+        <p id="clockNow" role="status" aria-live="polite">Loading the live clock… without JavaScript, open
+          <a href="https://atlas-lg.vercel.app/api/now">https://atlas-lg.vercel.app/api/now</a>.</p>
+        <p>Endpoint: <a href="https://atlas-lg.vercel.app/api/now">https://atlas-lg.vercel.app/api/now</a>
+          · one line: <a href="https://atlas-lg.vercel.app/api/now?format=text">?format=text</a>
+          · your timezone: <code>?tz=America/Sao_Paulo</code> (any IANA zone).
+          It answers at request time with date, time, weekday, IANA timezone,
+          UTC offset and the requester's country code — for a web agent that
+          is its host, not necessarily the user. If it fails or says
+          <code>fallback-utc</code>, the time is unknown: never guess it.</p>
+      </div>
+
+      <div class="cmd-copy">
+        <h3>Commands to find it</h3>
+        <p>With the pack files (offline, this machine's clock):
+          <code>python3 agent-pack/bin/atlas.py now</code> ·
+          inside the pack: <code>python3 bin/atlas.py now</code> ·
+          add <code>--tz America/Manaus</code> or <code>--json</code>.</p>
+        <p>Without cloning: <code>npx -p atlas-agent-pack atlas now</code></p>
+        <p>From anywhere with web access:
+          <code>curl https://atlas-lg.vercel.app/api/now</code> ·
+          <code>curl "https://atlas-lg.vercel.app/api/now?format=text"</code></p>
+        <p class="hero-note">Same reference in the files:
+          <code>agent-pack/clock.json</code>, <code>AGENTS.md</code> step 2,
+          <code>BOOTSTRAP.md</code> “Live clock”, and <code>llms.txt</code>.</p>
+      </div>
     </div>
   </section>
 
@@ -1518,7 +1570,7 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
       <div class="section-head">
         <div>
           <p class="eyebrow">Runtime</p>
-          <h2 class="section-title">Eight commands, no magic.</h2>
+          <h2 class="section-title">Nine commands, no magic.</h2>
         </div>
         <div>
           <p class="section-lede">
@@ -1529,6 +1581,7 @@ Tarefa: &lt;descreva a tarefa&gt;</pre>
       </div>
 
       <pre><span class="c"># Python 3.8+ · standard library only · queries offline, install fetches pinned refs</span>
+python3 bin/atlas.py now                          <span class="c"># current date/time, offline (--tz, --json)</span>
 python3 bin/atlas.py install --recommended        <span class="c"># core skills, audited pinned refs</span>
 python3 bin/atlas.py search <span class="s">"skill discovery"</span>   <span class="c"># ranked hits from the index</span>
 python3 bin/atlas.py read protocols/skill-discovery
@@ -2191,6 +2244,20 @@ python3 bin/atlas.py mcp-config                     <span class="c"># prints a p
       });
       btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
     });
+  }
+
+  /* ---- live clock reference --------------------------------------------- */
+  const clockNow = $('#clockNow');
+  if (clockNow && window.fetch) {
+    fetch('/api/now', { headers: { 'Accept': 'application/json' } })
+      .then((r) => { if (!r.ok) throw new Error('clock ' + r.status); return r.json(); })
+      .then((d) => {
+        clockNow.textContent = d.weekday + ' ' + d.date + ' ' + d.time + ' ' +
+          d.timezone + ' (UTC' + d.utc_offset + ') · ' + d.now_utc;
+      })
+      .catch(() => {
+        clockNow.textContent = 'Live clock unavailable right now — the time is unknown, do not guess it. Endpoint: https://atlas-lg.vercel.app/api/now';
+      });
   }
 
   /* ---- pack status in the hero spec panel ------------------------------- */
