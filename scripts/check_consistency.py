@@ -35,7 +35,7 @@ for rel in ['llms.txt','agent-pack/llms.txt']:
 # with agent-pack/clock.json (single source) on every update.
 clock=json.loads((ROOT/'agent-pack/clock.json').read_text())
 endpoint=clock['endpoint']; anchor=clock['site_reference']
-for rel in ['site/index.template.html','AGENTS.md','agent-pack/AGENTS.md','BOOTSTRAP.md','llms.txt','agent-pack/llms.txt','agent-pack/README.md']:
+for rel in ['site/index.template.html','AGENTS.md','agent-pack/AGENTS.md','BOOTSTRAP.md','llms.txt','agent-pack/llms.txt','agent-pack/README.md','README.md','README.pt-BR.md']:
     text=(ROOT/rel).read_text(encoding='utf-8',errors='ignore')
     if endpoint not in text: problems.append(f'{rel}: clock endpoint missing (clock.json)')
     if anchor not in text and 'id="clock"' not in text: problems.append(f'{rel}: clock site reference missing')

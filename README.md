@@ -22,6 +22,8 @@ in control.
 
 **See it:** https://atlas-lg.vercel.app (or open `index.html` directly).
 **How it works:** [HOW-IT-WORKS.md](HOW-IT-WORKS.md) — the mechanism, and its weak points.
+**Live clock:** https://atlas-lg.vercel.app/#clock · endpoint https://atlas-lg.vercel.app/api/now · offline command `python3 agent-pack/bin/atlas.py now`.
+
 **Point an agent here:** copy the phrase in [`BOOTSTRAP.md`](BOOTSTRAP.md) — one entry (`AGENTS.md`) for Claude Code, Codex, Gemini, a custom harness, or a web agent via [`llms.txt`](llms.txt).
 **Get the pack:** download the repository archive from GitHub (Code → Download ZIP), clone it (the pack is the `agent-pack/` folder), or use the npm package — `npx -p atlas-agent-pack atlas version` or `npm install -g atlas-agent-pack`. No account, no build.
 

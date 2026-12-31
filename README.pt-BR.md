@@ -25,7 +25,7 @@ mais recente. O agente que você já usa continua no controle.
 pontos fracos.
 **Aponte um agente para cá:** copie a frase de [`BOOTSTRAP.md`](BOOTSTRAP.md)
 — uma entrada única (`AGENTS.md`) para Claude Code, Codex, Gemini, harness
-próprio ou agente web via [`llms.txt`](llms.txt). A busca entende português:
+próprio ou agente web via [`llms.txt`](llms.txt). Relógio ao vivo: https://atlas-lg.vercel.app/#clock · endpoint https://atlas-lg.vercel.app/api/now · comando offline `python3 agent-pack/bin/atlas.py now`. A busca entende português:
 `python3 agent-pack/bin/atlas.py search "verificação"`.
 **Baixe o pacote:** archive do repositório no GitHub (Code → Download ZIP),
 clone (o pacote é a pasta `agent-pack/`) ou use o pacote npm —
